@@ -12,3 +12,21 @@
 @media (max-width:720px){
   .disc{grid-template-columns:1fr}
 }
+
+/* ---------- email delivery states ---------- */
+.hp{display:none!important}
+.form__msg{margin-top:14px;font-size:13px;line-height:1.75;color:#8A2B2B;background:#FDF3F3;border:1px solid #EBCFCF;padding:11px 14px}
+html[lang="en"] .form__msg{font-size:12.5px}
+.emaildone{margin-top:18px;padding:20px 22px;border:1px solid var(--line-gold);background:#FBF7EF;text-align:start}
+.emaildone h4{margin:0 0 8px;font-size:17px;color:var(--ink)}
+html[lang="en"] .emaildone h4{font-family:var(--serif);font-weight:400;font-size:20px}
+.emaildone p{font-size:13px;line-height:1.85;color:#3F4B57}
+.emaildone .btn{margin-top:14px}
+
+/* email route row (FormSubmit) */
+.form__alt{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.form__alt .btn{margin-top:0}
+.form__alt button{text-decoration:none;font-weight:400}
+.form__alt .btn{font-weight:700}
+.field input[type="file"]{padding:11px 12px;font-size:13px;background:#fff}
+html[lang="en"] .field input[type="file"]{font-size:12.5px}

@@ -155,13 +155,19 @@
       </div>
 
       <div class="cnote">
-        <p data-en="This page does not upload files and nothing is stored on a server. The application is prepared as one WhatsApp message that you review and send — then you attach your CV (PDF or Word) in the same chat. Not on WhatsApp? Use the email button below the form.">
-          الصفحة دي مش بترفع ملفات، ومفيش بيانات بتتخزن على سيرفر. التقديم بيتجهز رسالة واتساب واحدة انت تراجعها وتبعتها — وبعدها ترفق ملف السيرة الذاتية (PDF أو Word) في نفس المحادثة. مش على واتساب؟ استخدم زرار الإيميل اللي تحت الفورم.
+        <p data-en="Two ways to apply. WhatsApp: the application is prepared as one message you review and send, then you attach your CV in the same chat. Email: the button below the form sends your details and the CV file you choose straight to the company email (isbuiltofficial@gmail.com), through a form-delivery service.">
+          في طريقتين للتقديم. واتساب: التقديم بيتجهز رسالة واحدة انت تراجعها وتبعتها، وبعدها ترفق السيرة الذاتية في نفس المحادثة. إيميل: الزرار اللي تحت الفورم بيبعت بياناتك وملف السيرة اللي تختاره على إيميل الشركة مباشرة (isbuiltofficial@gmail.com)، عن طريق خدمة إرسال نماذج.
         </p>
       </div>
     </section>
 
-    <form id="careersForm" novalidate>
+    <form id="careersForm" action="https://formsubmit.co/isbuiltofficial@gmail.com" method="POST" enctype="multipart/form-data" novalidate>
+      <!-- hidden fields for the email route (FormSubmit) -->
+      <input type="hidden" name="_subject" value="Job application — IS BUILT">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_next" id="nextUrl" value="">
+      <!-- honeypot: hidden from people, filled only by bots -->
+      <input type="text" name="_honey" id="honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 
       <!-- your details -->
       <section class="panel">
@@ -232,10 +238,11 @@
           </div>
         </div>
 
-        <div class="field" id="f-cv">
-          <label for="cv" data-en="CV link (optional)">لينك السيرة الذاتية (اختياري)</label>
-          <input id="cv" name="cv" type="url" inputmode="url" dir="ltr" placeholder="https://drive.google.com/..." style="text-align:start">
-          <p class="field__hint" data-en="Google Drive, LinkedIn or any link — make sure it is open to view.">Google Drive أو LinkedIn أو أي لينك — بس خليه مفتوح للعرض.</p>
+        <div class="field" id="f-file">
+          <label for="cvfile" data-en="CV file — PDF or Word, up to 10 MB (optional)">ملف السيرة الذاتية — PDF أو Word، لحد 10 ميجا (اختياري)</label>
+          <input id="cvfile" name="attachment" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+          <p class="field__hint" data-en="With the email button the file goes attached to the company email. With WhatsApp you attach it in the chat.">مع زرار الإيميل، الملف بيتبعت مرفق على إيميل الشركة. ومع واتساب، بترفقه في المحادثة.</p>
+          <p class="err" id="fileErr"></p>
         </div>
 
         <div class="field">
@@ -247,13 +254,22 @@
       <!-- submit -->
       <div class="submitblock">
         <p class="form__err" id="formErr" role="alert"></p>
-        <button class="btn btn--gold" type="submit">
+        <button class="btn btn--gold" type="button" id="waBtn">
           <span data-en="Prepare the application message">جهّز رسالة التقديم</span>
         </button>
-        <p class="submitblock__note" data-en="The message opens in WhatsApp — you review it and press send. Remember to attach your CV file in that chat. Nothing is sent automatically and nothing is stored.">
-          الرسالة بتفتح في واتساب، وانت اللي تراجعها وتضغط إرسال. متنساش ترفق ملف السيرة الذاتية في المحادثة. مفيش حاجة بتتبعت لوحدها ومفيش بيانات بتتخزن.
+        <p class="submitblock__note" data-en="The button above opens WhatsApp with the message ready — you review it and press send, then attach your CV in that chat. The email button below sends the form and the CV file to the company email, then brings you back to this page with a confirmation.">
+          الزرار اللي فوق بيفتح واتساب والرسالة جاهزة — تراجعها وتضغط إرسال، وبعدها ترفق السيرة في المحادثة. وزرار الإيميل اللي تحت بيبعت الفورم وملف السيرة على إيميل الشركة، وبعدها بيرجعك على نفس الصفحة برسالة تأكيد.
         </p>
-        <p class="form__alt" id="formAlt" hidden><span data-en="Not on WhatsApp?">مش على واتساب؟</span> <button type="button" id="emailBtn" data-en="Send the same details by email">ابعت نفس البيانات على الإيميل</button></p>
+        <div class="form__alt" id="formAlt"><span data-en="Or send it straight to the company email, CV attached:">أو ابعته على إيميل الشركة مباشرة بالسيرة مرفقة:</span> <button class="btn btn--ghost" type="submit" id="emailBtn" data-en="Send by email">ابعت على الإيميل</button></div>
+        <p class="form__msg" id="emailMsg" role="alert" hidden></p>
+
+        <div class="emaildone" id="emailDone" hidden role="status">
+          <h4 data-en="Your application was sent ✓">تم إرسال طلبك ✓</h4>
+          <p data-en="Your details and CV reached the company email. We will review them and call you on the mobile number you wrote.">
+            وصلت بياناتك والسيرة الذاتية على إيميل الشركة. هنراجعها ونكلمك على الموبايل اللي كتبته.
+          </p>
+          <a class="btn btn--ghost" id="emailWa" href="#" target="_blank" rel="noopener" data-en="Or send it on WhatsApp too">أو ابعتها على واتساب كمان</a>
+        </div>
 
         <div class="vresult" id="cresult" hidden aria-live="polite">
           <div class="result show">
@@ -261,7 +277,6 @@
             <pre id="preview"></pre>
             <div class="result__row">
               <a class="btn btn--solid" id="waLink" href="#" target="_blank" rel="noopener" data-en="Open WhatsApp">افتح واتساب</a>
-              <a class="btn btn--ghost" id="mailLink" href="#" hidden data-en="Send by email">ابعت على الإيميل</a>
               <button class="btn btn--ghost" type="button" id="copyBtn" data-en="Copy the text">انسخ النص</button>
             </div>
             <p class="form__note" style="text-align:start" data-en="Now attach your CV file in the WhatsApp chat. If WhatsApp did not open, use the button above.">دلوقتي ارفق ملف السيرة الذاتية في محادثة واتساب. ولو واتساب مش فتح، اضغط الزرار اللي فوق.</p>

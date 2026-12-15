@@ -1,5 +1,9 @@
 /* IS BUILT — careers page content. Edit here, nothing else. */
 window.ISB_CAREERS = {
+  /* رابط إرسال طلبات الوظائف على إيميل الشركة (FormSubmit).
+     ده المكان الوحيد اللي بيتغير فيه: لما يوصلك الـ alias من FormSubmit بعد أول تفعيل،
+     استبدل الإيميل اللي في آخر السطر بالـ alias، وبس. */
+  formAction: 'https://formsubmit.co/isbuiltofficial@gmail.com',
   disciplines: [
     { ar: 'التصميم المدني والإنشائي', en: 'Civil & structural design',
       da: 'تصميم إنشائي ورسومات خرسانة وحديد، ومراجعة تفاصيل التنفيذ.',

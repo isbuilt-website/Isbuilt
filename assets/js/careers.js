@@ -59,6 +59,42 @@
     return q.length ? h + '?' + q.join('&') : h;
   }
   function mailSubject() { return isEn() ? 'Job application — IS BUILT' : 'تقديم على وظيفة — IS BUILT'; }
+  /* ---- email delivery: real form POST to FormSubmit, with the CV attached ---- */
+  var MAX_FILE_BYTES = 10 * 1024 * 1024; /* 10 MB, FormSubmit's total limit */
+  var ALLOWED_FILE = /\.(pdf|doc|docx)$/i;
+
+  function formAction() { return (C && C.formAction) ? String(C.formAction).trim() : ''; }
+
+  function setFileErr(text) {
+    var box = $('#fileErr'), f = $('#f-file');
+    if (box) { box.textContent = text || ''; }
+    if (f) { f.classList.toggle('bad', !!text); f.classList.toggle('field--err', !!text); }
+  }
+
+  function checkFile() {
+    var inp = $('#cvfile');
+    if (!inp || !inp.files || !inp.files.length) { setFileErr(''); return true; }
+    var f = inp.files[0];
+    if (!ALLOWED_FILE.test(f.name)) {
+      setFileErr(t('الملف لازم يكون PDF أو Word (doc أو docx).', 'The file must be PDF or Word (doc or docx).'));
+      return false;
+    }
+    if (f.size > MAX_FILE_BYTES) {
+      setFileErr(t('حجم الملف أكبر من 10 ميجا. صغّر الملف، أو ابعت السيرة على واتساب من الزرار اللي فوق.',
+                   'The file is larger than 10 MB. Compress it, or send the CV on WhatsApp with the button above.'));
+      return false;
+    }
+    setFileErr('');
+    return true;
+  }
+
+  function markSending() {
+    var btn = $('#emailBtn');
+    if (!btn) { return; }
+    btn.disabled = true;
+    btn.textContent = t('بيبعت…', 'Sending…');
+  }
+
   function waHref(text) {
     var base = 'https://wa.me/' + String(ISB.whatsapp).replace(/\D/g, '');
     return text ? base + '?text=' + encodeURIComponent(text) : base;
@@ -116,7 +152,7 @@
 
   function setErr(id, on) {
     var f = $('#f-' + id);
-    if (f) { f.classList.toggle('bad', !!on); }
+    if (f) { f.classList.toggle('bad', !!on); f.classList.toggle('field--err', !!on); }
   }
   function validate() {
     var ok = true, first = null, missing = [];
@@ -152,7 +188,6 @@
     var city  = $('#city').value.trim();
     var role  = findRow(C.roles, $('#role').value);
     var exp   = findRow(C.exp, $('#exp').value);
-    var cv    = $('#cv').value.trim();
     var notes = $('#notes').value.trim();
 
     var lines = [];
@@ -171,7 +206,9 @@
 
     lines.push('');
     lines.push(L ? '*3. CV & notes*' : '*٣. السيرة الذاتية والملاحظات*');
-    lines.push('• ' + (L ? 'CV link: ' : 'لينك السيرة: ') + (cv || (L ? 'not attached — will send the file in this chat' : 'مش مرفق — هبعت الملف في نفس المحادثة')));
+    var fileInp = $('#cvfile');
+    var fileName = (fileInp && fileInp.files && fileInp.files.length) ? fileInp.files[0].name : '';
+    lines.push('• ' + (L ? 'CV file: ' : 'ملف السيرة: ') + (fileName || (L ? 'will attach it in this chat' : 'هرفقه في نفس المحادثة')));
     if (notes) lines.push('• ' + (L ? 'Notes: ' : 'ملاحظات: ') + notes);
 
     lines.push('━━━━━━━━━━━━━━');
@@ -190,6 +227,24 @@
     }
     box.hidden = false;
     box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function showSentState() {
+    var form = $('#careersForm'), done = $('#emailDone');
+    if (form) {
+      $$('.panel, #formAlt, .submitblock > .btn, .submitblock__note, #emailMsg', form).forEach(function (el) {
+        el.style.display = 'none';
+      });
+    }
+    var wa = $('#emailWa');
+    if (wa) {
+      wa.href = waHref(t('مرحبًا، بقدم على وظيفة في IS BUILT. هبعت السيرة الذاتية هنا.',
+                         'Hello, I am applying for a job at IS BUILT. I will send my CV here.'));
+    }
+    if (done) { done.hidden = false; }
+    var head = $('#cresult');
+    if (head) { head.hidden = true; }
+    if (done) { done.scrollIntoView({ behavior: 'auto', block: 'center' }); }
   }
 
   function send() {
@@ -212,7 +267,18 @@
 
   function bindEvents() {
     var f = $('#careersForm');
-    if (f) { f.addEventListener('submit', function (e) { e.preventDefault(); send(); }); }
+    if (f) {
+      f.addEventListener('submit', function (e) {
+        if (!validate() || !checkFile() || !formAction()) { e.preventDefault(); return; }
+        var next = $('#nextUrl');
+        if (next) { next.value = window.location.origin + window.location.pathname + '?sent=1'; }
+        markSending();
+      });
+    }
+    var waBtn = $('#waBtn');
+    if (waBtn) { waBtn.addEventListener('click', function () { send(); }); }
+    var fileInp = $('#cvfile');
+    if (fileInp) { fileInp.addEventListener('change', function () { checkFile(); }); }
 
     var copy = $('#copyBtn');
     if (copy) {
@@ -230,15 +296,6 @@
       });
     }
 
-    var emailBtn = $('#emailBtn');
-    if (emailBtn) {
-      emailBtn.addEventListener('click', function () {
-        if (!validate()) { return; }
-        var msg = composeMessage();
-        showResult(msg);
-        window.location.href = mailHref(mailSubject(), msg);
-      });
-    }
 
     ['name', 'phone', 'email', 'role'].forEach(function (id) {
       var el = $('#' + id);
@@ -274,8 +331,9 @@
     initLang();
     initDrawer();
     bindEvents();
-    var alt = $('#formAlt');
-    if (alt) { alt.hidden = !hasEmail(); }
+    var f = $('#careersForm');
+    if (f && formAction()) { f.setAttribute('action', formAction()); }
+    if (/[?&]sent=1\b/.test(window.location.search)) { showSentState(); }
     var tel = intlPhone();
     $$('a[href^="tel:"]').forEach(function (a) { a.href = 'tel:' + tel; });
   }
