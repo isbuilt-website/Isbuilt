@@ -271,7 +271,7 @@
       f.addEventListener('submit', function (e) {
         if (!validate() || !checkFile() || !formAction()) { e.preventDefault(); return; }
         var next = $('#nextUrl');
-        if (next) { next.value = window.location.origin + window.location.pathname + '?sent=1'; }
+        if (next && !next.value) { next.value = window.location.origin + window.location.pathname + '?sent=1'; }
         markSending();
       });
     }
