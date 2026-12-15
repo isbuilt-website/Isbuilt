@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://isbuilt-website.github.io/Isbuilt/sitemap.xml
