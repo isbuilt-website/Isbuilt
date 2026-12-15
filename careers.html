@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-en="Careers — IS BUILT">وظائف — IS BUILT</title>
+<meta name="description" content="التخصصات اللي بنشتغل فيها في IS BUILT، وفورم تقديم بسيط بيجهّز رسالة واحدة على واتساب مع السيرة الذاتية.">
+<meta name="theme-color" content="#0A1A2A">
+<meta property="og:title" content="وظائف — IS BUILT">
+<meta property="og:description" content="مهندسين وفنيين في التصميم والإنشائي والمكتب الفني والإشراف والتشطيبات وBIM والتخطيط.">
+<meta property="og:image" content="assets/img/logo.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/favicon.png">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/visit.css">
+<link rel="stylesheet" href="assets/css/careers.css">
+<script>
+(function(){
+  var l='ar', fromUrl=false;
+  try{
+    var q=new URLSearchParams(location.search).get('lang');
+    if(q==='ar'||q==='en'){ l=q; fromUrl=true; localStorage.setItem('isbuilt-lang',q); }
+    else { var st=localStorage.getItem('isbuilt-lang'); l = st || ((navigator.language||'ar').slice(0,2).toLowerCase()==='ar'?'ar':'en'); }
+  }catch(e){}
+  window.__isbFromUrl=fromUrl;
+  var d=document.documentElement;
+  d.lang=l; d.dir=(l==='ar'?'rtl':'ltr');
+  if(l!=='ar'){ d.className+=' i18n-pending'; setTimeout(function(){ d.className=d.className.replace(' i18n-pending',''); },800); }
+  window.__isbLang=l;
+})();
+</script>
+</head>
+<body>
+
+<a class="skip" href="#form" style="position:absolute;inset-inline-start:-9999px">المحتوى</a>
+
+<!-- ================= HEADER ================= -->
+<header class="header">
+  <div class="wrap header__inner">
+    <a class="brand" href="index.html" aria-label="IS BUILT">
+      <img src="assets/img/logo-mark-128.png" alt="شعار IS BUILT" width="42" height="42">
+      <span class="brand__txt">
+        <span class="brand__name">IS BUILT</span>
+        <span class="brand__sub" data-en="Interior · Finishing · Construction">ديكور · تشطيبات · مقاولات</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="روابط الموقع">
+      <a href="index.html#services" data-en="Services">الخدمات</a>
+      <a href="index.html#projects" data-en="Work">أعمالنا</a>
+      <a href="index.html#about" data-en="About">عن الشركة</a>
+      <a href="careers.html" aria-current="page" data-en="Careers">وظائف</a>
+      <a href="index.html#contact" data-en="Contact">تواصل</a>
+    </nav>
+    <div class="header__actions">
+      <button class="lang" id="langBtn" type="button" aria-label="تغيير اللغة">EN</button>
+      <a class="btn btn--solid" href="#form" data-en="Apply now">قدّم الآن</a>
+      <button class="burger" id="burger" type="button" aria-label="القائمة" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- ================= MOBILE DRAWER ================= -->
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer__top">
+    <span class="drawer__brand">IS BUILT</span>
+    <button class="drawer__close" id="drawerClose" type="button" aria-label="إغلاق">&times;</button>
+  </div>
+  <nav aria-label="روابط الموقع">
+    <a href="index.html" data-en="Home">الرئيسية</a>
+    <a href="index.html#services" data-en="Services">الخدمات</a>
+    <a href="index.html#projects" data-en="Work">أعمالنا</a>
+    <a href="index.html#about" data-en="About">عن الشركة</a>
+    <a href="careers.html" data-en="Careers">وظائف</a>
+    <a href="index.html#contact" data-en="Contact">تواصل</a>
+  </nav>
+  <div class="drawer__foot">
+    <a class="btn btn--gold btn--block" href="index.html" data-en="Back to the site">رجوع للموقع</a>
+    <a class="drawer__tel" href="tel:+201271179643" dir="ltr">0127 117 9643</a>
+  </div>
+</div>
+
+<main id="main">
+
+<!-- ================= HERO ================= -->
+<section class="vhero">
+  <div class="wrap vhero__in">
+    <div>
+      <a class="vhero__back" href="index.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 18l-6-6 6-6"/></svg>
+        <span data-en="Back to the site">رجوع للموقع</span>
+      </a>
+      <p class="eyebrow" data-en="Careers">وظائف</p>
+      <h1 class="display" data-en="Work with us.">اشتغل معانا.</h1>
+      <p class="lead vhero__lead" data-en="IS BUILT is an Egyptian company for interior design, finishing and construction, working in Sadat City and 6th of October. We take projects from design to handover, and we hire across the disciplines below. If your discipline is not listed, apply anyway and write it in the notes.">
+        IS BUILT شركة مصرية للتصميم الداخلي والتشطيبات والمقاولات، وشغلها في مدينة السادات و6 أكتوبر. بنمسك المشروع من التصميم للتسليم، وبنشتغل بفريق في التخصصات اللي تحت. لو تخصصك مش مكتوب، ابعت برضه واكتبه في الملاحظات.
+      </p>
+    </div>
+    <div class="vhero__steps">
+      <div class="vstep">
+        <b>01</b>
+        <p data-en="Fill the form, send the message on WhatsApp, and attach your CV file in the same chat.">تملأ الفورم، وتبعت الرسالة على واتساب، وترفق ملف السيرة الذاتية في نفس المحادثة.</p>
+      </div>
+      <div class="vstep">
+        <b>02</b>
+        <p data-en="We read the applications and call the people who fit the work we have.">بنراجع الطلبات، وبنكلم اللي مناسب للشغل المتاح.</p>
+      </div>
+      <div class="vstep">
+        <b>03</b>
+        <p data-en="A short interview at the office, and then we tell you the decision.">مقابلة قصيرة في المكتب، وبعدها بنقولك القرار.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BODY ================= -->
+<div class="vbody" id="form">
+  <div class="wrap careers-layout">
+
+    <!-- disciplines -->
+    <section class="panel">
+      <div class="panel__head">
+        <span class="panel__num">01</span>
+        <div>
+          <p class="panel__t" data-en="The disciplines we hire for">التخصصات اللي بنشتغل فيها</p>
+          <p class="panel__s" data-en="Engineering and site roles, at different levels.">وظائف هندسية وموقعية، على مستويات مختلفة.</p>
+        </div>
+      </div>
+
+      <div class="disc">
+        <div class="disc__i">
+          <p class="disc__t"><b>01</b><span data-en="Civil &amp; structural design">التصميم المدني والإنشائي</span></p>
+          <p class="disc__d" data-en="Structural design, concrete and reinforcement drawings, and review of execution details.">تصميم إنشائي ورسومات خرسانة وحديد، ومراجعة تفاصيل التنفيذ.</p>
+        </div>
+        <div class="disc__i">
+          <p class="disc__t"><b>02</b><span data-en="Technical office">المكتب الفني</span></p>
+          <p class="disc__d" data-en="Shop drawings, architectural details and coordination between disciplines.">رسومات تنفيذية وتفاصيل معمارية وتنسيق بين التخصصات.</p>
+        </div>
+        <div class="disc__i">
+          <p class="disc__t"><b>03</b><span data-en="Site supervision">الإشراف على التنفيذ</span></p>
+          <p class="disc__d" data-en="Site follow-up, quality checks and daily and weekly reporting.">متابعة الموقع والجودة والتقارير اليومية والأسبوعية.</p>
+        </div>
+        <div class="disc__i">
+          <p class="disc__t"><b>04</b><span data-en="Finishing">التشطيبات</span></p>
+          <p class="disc__d" data-en="Architectural finishing, paint, joinery and aluminium works.">تنفيذ التشطيبات المعمارية والدهانات والنجارة والألوميتال.</p>
+        </div>
+        <div class="disc__i">
+          <p class="disc__t"><b>05</b><span data-en="BIM">BIM</span></p>
+          <p class="disc__d" data-en="BIM models for the structure and coordination between disciplines.">موديلات BIM للمنشأ والتنسيق بين التخصصات.</p>
+        </div>
+        <div class="disc__i">
+          <p class="disc__t"><b>06</b><span data-en="Planning &amp; scheduling">التخطيط والجداول الزمنية</span></p>
+          <p class="disc__d" data-en="Project programmes and progress tracking.">برامج زمنية ومتابعة تقدم المشروعات.</p>
+        </div>
+      </div>
+
+      <div class="cnote">
+        <p data-en="This page does not upload files and nothing is stored on a server. The application is prepared as one WhatsApp message that you review and send — then you attach your CV (PDF or Word) in the same chat. Not on WhatsApp? Use the email button below the form.">
+          الصفحة دي مش بترفع ملفات، ومفيش بيانات بتتخزن على سيرفر. التقديم بيتجهز رسالة واتساب واحدة انت تراجعها وتبعتها — وبعدها ترفق ملف السيرة الذاتية (PDF أو Word) في نفس المحادثة. مش على واتساب؟ استخدم زرار الإيميل اللي تحت الفورم.
+        </p>
+      </div>
+    </section>
+
+    <form id="careersForm" novalidate>
+
+      <!-- your details -->
+      <section class="panel">
+        <div class="panel__head">
+          <span class="panel__num">02</span>
+          <div>
+            <p class="panel__t" data-en="Your details">بياناتك</p>
+            <p class="panel__s" data-en="So we can reach you if the role fits.">عشان نقدر نوصلك لو الوظيفة مناسبة.</p>
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div class="field" id="f-name">
+            <label for="name"><span data-en="Full name">الاسم بالكامل</span> <span class="req">*</span></label>
+            <input id="name" name="name" type="text" autocomplete="name" placeholder="مثال: أحمد محمود" data-en-ph="e.g. Ahmed Mahmoud">
+            <p class="err" data-en="Please write your name.">اكتب اسمك من فضلك.</p>
+          </div>
+          <div class="field" id="f-phone">
+            <label for="phone"><span data-en="Mobile / WhatsApp">الموبايل / واتساب</span> <span class="req">*</span></label>
+            <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="01xxxxxxxxx" style="text-align:start">
+            <p class="err" data-en="Enter a valid Egyptian mobile number.">اكتب رقم موبايل مصري صحيح.</p>
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div class="field" id="f-email">
+            <label for="email" data-en="Email">الإيميل</label>
+            <input id="email" name="email" type="email" inputmode="email" autocomplete="email" dir="ltr" placeholder="name@example.com" style="text-align:start">
+            <p class="err" data-en="Check the email address.">راجع صيغة الإيميل.</p>
+          </div>
+          <div class="field" id="f-city">
+            <label for="city" data-en="Current location">المكان الحالي</label>
+            <input id="city" name="city" type="text" placeholder="مثال: 6 أكتوبر، الجيزة" data-en-ph="e.g. 6th of October, Giza">
+          </div>
+        </div>
+      </section>
+
+      <!-- the role -->
+      <section class="panel">
+        <div class="panel__head">
+          <span class="panel__num">03</span>
+          <div>
+            <p class="panel__t" data-en="The role">الوظيفة</p>
+            <p class="panel__s" data-en="What you are applying for, and how long you have worked in it.">بتقدم على إيه، وشغلت فيه قد إيه.</p>
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div class="field" id="f-role">
+            <label for="role"><span data-en="Role applied for">الوظيفة المطلوبة</span> <span class="req">*</span></label>
+            <select id="role" name="role"></select>
+            <p class="err" data-en="Choose the role.">اختار الوظيفة.</p>
+          </div>
+          <div class="field" id="f-exp">
+            <label for="exp" data-en="Years of experience">سنين الخبرة</label>
+            <select id="exp" name="exp"></select>
+          </div>
+        </div>
+      </section>
+
+      <!-- cv + notes -->
+      <section class="panel">
+        <div class="panel__head">
+          <span class="panel__num">04</span>
+          <div>
+            <p class="panel__t" data-en="CV &amp; notes">السيرة الذاتية والملاحظات</p>
+            <p class="panel__s" data-en="A link is enough — the file itself goes on WhatsApp.">لينك كفاية — الملف نفسه بيتبعت على واتساب.</p>
+          </div>
+        </div>
+
+        <div class="field" id="f-cv">
+          <label for="cv" data-en="CV link (optional)">لينك السيرة الذاتية (اختياري)</label>
+          <input id="cv" name="cv" type="url" inputmode="url" dir="ltr" placeholder="https://drive.google.com/..." style="text-align:start">
+          <p class="field__hint" data-en="Google Drive, LinkedIn or any link — make sure it is open to view.">Google Drive أو LinkedIn أو أي لينك — بس خليه مفتوح للعرض.</p>
+        </div>
+
+        <div class="field">
+          <label for="notes" data-en="Anything else we should know">أي حاجة تانية تحب نقولها</label>
+          <textarea id="notes" name="notes" placeholder="مثال: تخصصي مش في القائمة، أو مشروع اشتغلت عليه، أو ميعاد مناسب للمقابلة" data-en-ph="e.g. my discipline is not on the list, a project you worked on, or a good time for an interview"></textarea>
+        </div>
+      </section>
+
+      <!-- submit -->
+      <div class="submitblock">
+        <p class="form__err" id="formErr" role="alert"></p>
+        <button class="btn btn--gold" type="submit">
+          <span data-en="Prepare the application message">جهّز رسالة التقديم</span>
+        </button>
+        <p class="submitblock__note" data-en="The message opens in WhatsApp — you review it and press send. Remember to attach your CV file in that chat. Nothing is sent automatically and nothing is stored.">
+          الرسالة بتفتح في واتساب، وانت اللي تراجعها وتضغط إرسال. متنساش ترفق ملف السيرة الذاتية في المحادثة. مفيش حاجة بتتبعت لوحدها ومفيش بيانات بتتخزن.
+        </p>
+        <p class="form__alt" id="formAlt" hidden><span data-en="Not on WhatsApp?">مش على واتساب؟</span> <button type="button" id="emailBtn" data-en="Send the same details by email">ابعت نفس البيانات على الإيميل</button></p>
+
+        <div class="vresult" id="cresult" hidden aria-live="polite">
+          <div class="result show">
+            <h4 data-en="Your application is ready">تقديمك جاهز</h4>
+            <pre id="preview"></pre>
+            <div class="result__row">
+              <a class="btn btn--solid" id="waLink" href="#" target="_blank" rel="noopener" data-en="Open WhatsApp">افتح واتساب</a>
+              <a class="btn btn--ghost" id="mailLink" href="#" hidden data-en="Send by email">ابعت على الإيميل</a>
+              <button class="btn btn--ghost" type="button" id="copyBtn" data-en="Copy the text">انسخ النص</button>
+            </div>
+            <p class="form__note" style="text-align:start" data-en="Now attach your CV file in the WhatsApp chat. If WhatsApp did not open, use the button above.">دلوقتي ارفق ملف السيرة الذاتية في محادثة واتساب. ولو واتساب مش فتح، اضغط الزرار اللي فوق.</p>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <div class="footer__brand">
+      <img src="assets/img/logo-mark-128.png" alt="" width="34" height="34" loading="lazy">
+      <b>IS BUILT</b>
+    </div>
+    <nav aria-label="روابط">
+      <a href="index.html" data-en="Home">الرئيسية</a>
+      <a href="index.html#services" data-en="Services">الخدمات</a>
+      <a href="index.html#projects" data-en="Work">أعمالنا</a>
+      <a href="index.html#about" data-en="About">عن الشركة</a>
+      <a href="careers.html" data-en="Careers">وظائف</a>
+      <a href="index.html#contact" data-en="Contact">تواصل</a>
+    </nav>
+    <a class="footer__tel" href="tel:+201271179643">0127 117 9643</a>
+    <div class="social" data-social data-social-label="none" hidden></div>
+    <div class="footer__copy">
+      <span class="footer__loc" data-en="Sadat City · 6th of October · Egypt">مدينة السادات · 6 أكتوبر · مصر</span>
+      <span class="footer__rights" data-en="© 2026 IS BUILT. All rights reserved.">© 2026 IS BUILT. كل الحقوق محفوظة.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/careers-config.js"></script>
+<script src="assets/js/social.js" defer></script>
+<script src="assets/js/careers.js" defer></script>
+</body>
+</html>

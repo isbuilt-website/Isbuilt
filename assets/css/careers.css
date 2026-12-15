@@ -1,0 +1,14 @@
+/* IS BUILT — careers page (uses styles.css + visit.css) */
+.careers-layout{max-width:880px;margin:0 auto}
+.careers-lead{margin-top:16px;max-width:60ch}
+.disc{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);border-inline-start:1px solid var(--line);margin-top:clamp(22px,3vw,32px)}
+.disc__i{padding:clamp(16px,2vw,22px) clamp(16px,2vw,22px);border-bottom:1px solid var(--line);border-inline-end:1px solid var(--line);background:var(--paper)}
+.disc__t{display:flex;align-items:baseline;gap:10px;font-weight:700;font-size:14.5px;line-height:1.45}
+.disc__t b{font-family:var(--serif);font-size:12px;letter-spacing:.14em;color:var(--gold-dp);font-weight:600}
+.disc__d{margin-top:7px;font-size:12.5px;line-height:1.75;color:var(--muted)}
+.cnote{margin-top:16px;padding:13px 15px;border:1px solid var(--line-gold);background:#FBF7EF}
+.cnote p{font-size:12.5px;line-height:1.8;color:#3F4B57}
+.cnote b{color:var(--ink)}
+@media (max-width:720px){
+  .disc{grid-template-columns:1fr}
+}

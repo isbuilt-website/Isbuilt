@@ -8,14 +8,18 @@ A plain static site. No build step, no framework, no backend.
 ```
 index.html            الصفحة الرئيسية (عربي افتراضيًا + إنجليزي)
 visit.html            صفحة طلب الزيارة الكاملة (بنود التشطيب + ملخص حي)
+careers.html          صفحة الوظائف (التخصصات + فورم تقديم بيجهّز رسالة واتساب)
 .nojekyll             مطلوب لـ GitHub Pages
 assets/css/styles.css التنسيقات
 assets/css/fonts.css  الخطوط (محليّة، مفيش Google Fonts)
-assets/css/visit.css  تنسيقات صفحة طلب الزيارة
+assets/css/visit.css  تنسيقات صفحة طلب الزيارة (وبتخدم صفحة الوظائف كمان)
+assets/css/careers.css تنسيقات خاصة بصفحة الوظائف
 assets/js/config.js   ← الإعدادات: الرقم، الإيميل، السوشيال، المحافظات، المشاريع
 assets/js/social.js   أيقونات فيسبوك/إنستجرام (بتظهر بس لو فيه لينك في config.js)
 assets/js/visit-config.js ← بنود التشطيب ونطاق التعاقد وأسعاره (نصوص عربي/إنجليزي)
 assets/js/visit.js    تشغيل صفحة طلب الزيارة
+assets/js/careers-config.js ← الوظائف وسنين الخبرة في صفحة الوظائف (عربي/إنجليزي)
+assets/js/careers.js  تشغيل صفحة الوظائف
 assets/js/app.js      تشغيل الموقع (اللغة، الفورم، جاليري المشاريع)
 assets/img/           اللوجو والأيقونات
 assets/img/projects/  ← حط صور المشاريع هنا
@@ -37,6 +41,8 @@ assets/img/projects/  ← حط صور المشاريع هنا
 - `governorates` و `projectTypes` — قوائم الفورم.
 - `projects` — صور وأسماء المشاريع.
 - `social` — لينكات فيسبوك وإنستجرام (أي خانة فاضية = الأيقونة مش بتظهر خالص).
+
+صفحة الوظائف: أسماء الوظائف وخيارات سنين الخبرة في `assets/js/careers-config.js`، وقائمة التخصصات المكتوبة في `careers.html` جوه قسم `disc`. التقديم بيتبعت رسالة واتساب واحدة (مفيش رفع ملفات ولا سيرفر) والمتقدم بيرفق السيرة الذاتية بنفسه في المحادثة.
 
 ## إضافة صور المشاريع / Adding project photos
 

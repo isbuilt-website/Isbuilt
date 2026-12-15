@@ -75,15 +75,13 @@
     if (wa) { wa.href = waHref(hello); }
 
     /* email is optional: shown only when ISB.email is filled in config.js */
-    var card = $('#emailCard'), md = $('#mailDirect'), loc = $('#locationCard'), alt = $('#formAlt');
+    var card = $('#emailCard'), md = $('#mailDirect'), alt = $('#formAlt');
     if (hasEmail()) {
       if (card) { card.hidden = false; }
-      if (loc) { loc.classList.remove('ccard--wide'); }
       if (alt) { alt.hidden = false; }
       if (md) { md.href = mailHref((lang === 'en') ? 'Website enquiry' : 'استفسار من الموقع', hello); md.textContent = ISB.email; }
     } else {
       if (card) { card.hidden = true; }
-      if (loc) { loc.classList.add('ccard--wide'); }
       if (alt) { alt.hidden = true; }
     }
 

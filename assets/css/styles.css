@@ -321,15 +321,21 @@ html[lang="ar"] .about__panel .s{letter-spacing:0;font-size:12px}
 .contact .eyebrow{color:var(--gold-lt)}
 .contact .eyebrow::before{background:var(--gold-lt)}
 .contact__grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,5vw,70px);align-items:center;position:relative;z-index:1}
-.contact__cards{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,.12);margin-top:30px;border:1px solid rgba(255,255,255,.12)}
-.ccard{background:var(--navy-2);padding:20px}
-.ccard--wide{grid-column:1/-1}
-.ccard span{display:block;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-lt);font-weight:700}
-html[lang="ar"] .ccard span{letter-spacing:0;font-size:11.5px;font-weight:500}
-.ccard a,.ccard p{display:block;margin-top:8px;font-size:15px;color:#fff;line-height:1.6;word-break:break-word}
-.ccard a:hover{color:var(--gold-lt)}
-.ccard .ltr{direction:ltr;unicode-bidi:isolate;text-align:start}
-html[dir="rtl"] .ccard .ltr{text-align:right}
+.clist{margin-top:clamp(22px,3vw,32px);display:grid}
+.clist__i{
+  display:grid;grid-template-columns:22px auto minmax(0,1fr);align-items:center;
+  column-gap:clamp(12px,1.6vw,20px);padding:15px 0;
+  border-bottom:1px solid rgba(255,255,255,.10);
+}
+.clist__i:first-child{border-top:1px solid rgba(255,255,255,.10)}
+.clist__ic{color:var(--gold-lt);display:flex;align-items:center;justify-content:center}
+.clist__ic svg{width:20px;height:20px;display:block}
+.clist__k{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-lt);font-weight:700;white-space:nowrap}
+html[lang="ar"] .clist__k{letter-spacing:0;font-size:11.5px;font-weight:500}
+.clist__v{font-size:15.5px;color:#fff;line-height:1.6;word-break:break-word;min-width:0;justify-self:start;max-width:100%}
+.clist__v:hover{color:var(--gold-lt)}
+.clist__v.ltr{direction:ltr;unicode-bidi:isolate;text-align:start}
+html[dir="rtl"] .clist__v.ltr{text-align:right}
 .contact__cta{text-align:center;padding:clamp(26px,3.4vw,42px)}
 .contact__cta p{color:rgba(255,255,255,.75);font-size:14px;margin-top:10px}
 .contact__cta .btn{margin-top:22px}
@@ -394,7 +400,6 @@ html[lang="en"] .footer__loc{letter-spacing:.06em}
   .gallery{grid-template-columns:1fr;gap:12px}
   .tile{aspect-ratio:4/3}
   .grid2{grid-template-columns:1fr}
-  .contact__cards{grid-template-columns:1fr}
   .footer__inner{gap:16px}
   .footer nav{width:100%}
   .visit__grid{gap:26px}
