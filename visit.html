@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-en="Request a site visit &amp; preliminary estimate — IS BUILT">طلب زيارة ومقايسة أولية — IS BUILT</title>
+<meta name="description" content="املأ تفاصيل وحدتك وبنود التشطيب المطلوبة، وهنبعت طلبك كامل على واتساب لتحديد ميعاد المعاينة وإعداد المقايسة.">
+<meta name="theme-color" content="#0A1A2A">
+<meta property="og:title" content="طلب زيارة ومقايسة أولية — IS BUILT">
+<meta property="og:description" content="تفاصيل الوحدة، نطاق التعاقد، وبنود التشطيب بالكميات — في طلب واحد.">
+<meta property="og:image" content="assets/img/logo.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/favicon.png">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/visit.css">
+<script>
+(function(){
+  var l='ar', fromUrl=false;
+  try{
+    var q=new URLSearchParams(location.search).get('lang');
+    if(q==='ar'||q==='en'){ l=q; fromUrl=true; localStorage.setItem('isbuilt-lang',q); }
+    else { var st=localStorage.getItem('isbuilt-lang'); l = st || ((navigator.language||'ar').slice(0,2).toLowerCase()==='ar'?'ar':'en'); }
+  }catch(e){}
+  window.__isbFromUrl=fromUrl;
+  var d=document.documentElement;
+  d.lang=l; d.dir=(l==='ar'?'rtl':'ltr');
+  if(l!=='ar'){ d.className+=' i18n-pending'; setTimeout(function(){ d.className=d.className.replace(' i18n-pending',''); },800); }
+  window.__isbLang=l;
+})();
+</script>
+</head>
+<body>
+
+<a class="skip" href="#form" style="position:absolute;inset-inline-start:-9999px">المحتوى</a>
+
+<!-- ================= HEADER ================= -->
+<header class="header">
+  <div class="wrap header__inner">
+    <a class="brand" href="index.html" aria-label="IS BUILT">
+      <img src="assets/img/logo-160.jpg" alt="شعار IS BUILT" width="42" height="42">
+      <span class="brand__txt">
+        <span class="brand__name">IS BUILT</span>
+        <span class="brand__sub" data-en="Interior · Finishing · Construction">ديكور · تشطيبات · مقاولات</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="روابط الموقع">
+      <a href="index.html#services" data-en="Services">الخدمات</a>
+      <a href="index.html#projects" data-en="Work">أعمالنا</a>
+      <a href="index.html#about" data-en="About">عن الشركة</a>
+      <a href="index.html#contact" data-en="Contact">تواصل</a>
+    </nav>
+    <div class="header__actions">
+      <button class="lang" id="langBtn" type="button" aria-label="تغيير اللغة">EN</button>
+      <a class="btn btn--solid" href="#form" data-en="Start the request">ابدأ الطلب</a>
+      <button class="burger" id="burger" type="button" aria-label="القائمة" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer__top">
+    <span class="drawer__brand">IS BUILT</span>
+    <button class="drawer__close" id="drawerClose" type="button" aria-label="إغلاق">&times;</button>
+  </div>
+  <nav aria-label="روابط الموقع">
+    <a href="index.html" data-en="Home">الرئيسية</a>
+    <a href="index.html#services" data-en="Services">الخدمات</a>
+    <a href="index.html#projects" data-en="Work">أعمالنا</a>
+    <a href="index.html#about" data-en="About">عن الشركة</a>
+    <a href="index.html#contact" data-en="Contact">تواصل</a>
+  </nav>
+  <div class="drawer__foot">
+    <a class="btn btn--gold btn--block" href="index.html" data-en="Back to the site">رجوع للموقع</a>
+    <a class="drawer__tel" href="tel:+201271179643" dir="ltr">0127 117 9643</a>
+  </div>
+</div>
+
+<main id="main">
+
+<!-- ================= HERO ================= -->
+<section class="vhero">
+  <div class="wrap vhero__in">
+    <div>
+      <a class="vhero__back" href="index.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 18l-6-6 6-6"/></svg>
+        <span data-en="Back to the site">رجوع للموقع</span>
+      </a>
+      <p class="eyebrow" data-en="Site visit · Preliminary estimate">زيارة موقع · مقايسة أولية</p>
+      <h1 class="display" data-en="Tell us about the unit and the work you want, and we come ready.">قولنا عن الوحدة والشغل اللي محتاجه، ونوصلك جاهزين.</h1>
+      <p class="lead vhero__lead" data-en="The more you fill in here, the closer the first estimate is. Nothing is stored on a server — the request is prepared as one WhatsApp message that you review and send.">
+        كل ما تملأ تفاصيل أكتر، كل ما المقايسة الأولى تبقى أقرب. مفيش بيانات بتتخزن على سيرفر — الطلب بيتجهز رسالة واتساب واحدة، انت تراجعها وتبعتها.
+      </p>
+    </div>
+    <div class="vhero__steps">
+      <div class="vstep">
+        <b>01</b>
+        <p data-en="You fill the request: your details, contract scope, unit, and the work items with quantities.">تملأ الطلب: بياناتك، نطاق التعاقد، الوحدة، والبنود بالكميات.</p>
+      </div>
+      <div class="vstep">
+        <b>02</b>
+        <p data-en="We call you on WhatsApp to agree a time for the visit.">بنكلمك على واتساب ونحدد ميعاد الزيارة.</p>
+      </div>
+      <div class="vstep">
+        <b>03</b>
+        <p data-en="We visit, measure, and send a written offer with price and duration.">بنزور ونقيس، ونبعتلك عرض مكتوب بالسعر والمدة.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FORM ================= -->
+<div class="vbody" id="form">
+  <div class="wrap vlayout">
+    <form id="visitForm" novalidate>
+
+      <!-- 1 -->
+      <section class="panel" id="p1">
+        <div class="panel__head">
+          <span class="panel__num">01</span>
+          <div>
+            <p class="panel__t" data-en="Your details">بياناتك</p>
+            <p class="panel__s" data-en="So we can reach you and agree the visit.">عشان نقدر نوصلك ونحدد الميعاد.</p>
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div class="field" id="f-name">
+            <label for="name"><span data-en="Full name">الاسم بالكامل</span> <span class="req">*</span></label>
+            <input id="name" name="name" type="text" autocomplete="name" placeholder="مثال: أحمد محمود" data-en-ph="e.g. Ahmed Mahmoud">
+            <p class="err" data-en="Please write your name.">اكتب اسمك من فضلك.</p>
+          </div>
+          <div class="field" id="f-phone">
+            <label for="phone"><span data-en="Mobile / WhatsApp">الموبايل / واتساب</span> <span class="req">*</span></label>
+            <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="01xxxxxxxxx" style="text-align:start">
+            <p class="err" data-en="Enter a valid Egyptian mobile number.">اكتب رقم موبايل مصري صحيح.</p>
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div class="field" id="f-gov">
+            <label for="gov"><span data-en="Governorate">المحافظة</span> <span class="req">*</span></label>
+            <select id="gov" name="gov"></select>
+            <p class="err" data-en="Choose your governorate.">اختار المحافظة.</p>
+          </div>
+          <div class="field">
+            <label for="date" data-en="Preferred visit date">الميعاد المفضل للزيارة</label>
+            <input id="date" name="date" type="date">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="notes" data-en="Anything else we should know">أي حاجة تانية تحب نقولها</label>
+          <textarea id="notes" name="notes" placeholder="مواعيد التواصل المناسبة، أو أي طلب خاص" data-en-ph="Best times to call, or any special request"></textarea>
+        </div>
+      </section>
+
+      <!-- 2 -->
+      <section class="panel" id="p2">
+        <div class="panel__head">
+          <span class="panel__num">02</span>
+          <div>
+            <p class="panel__t" data-en="Contract scope">نطاق التعاقد</p>
+            <p class="panel__s" data-en="Do you want us to execute the work, or supervise it only?">عايزنا ننفذ الشغل، ولا نشرف عليه بس؟</p>
+          </div>
+        </div>
+
+        <div class="choices choices--2" id="scopeChoices"></div>
+
+        <div id="pricingWrap" style="margin-top:18px">
+          <p class="panel__s" style="margin-bottom:10px" data-en="How would you like the execution priced?">نظام المحاسبة في التنفيذ يكون إزاي؟</p>
+          <div class="choices choices--2" id="pricingChoices"></div>
+        </div>
+
+        <div id="supNote" hidden style="margin-top:16px;padding:13px 15px;border:1px solid var(--line-gold);background:#FBF7EF">
+          <p style="font-size:12.5px;line-height:1.75;color:#3F4B57" data-en="With supervision only, the number of visits is agreed up front — one at the start, and one to sign off each item as it is finished. Execution and materials stay with your contractor.">
+            في الإشراف فقط، عدد الزيارات بيتفق عليه من الأول: زيارة في البداية، وزيارة لاستلام كل بند لما يخلص. التنفيذ والخامات بيفضلوا مع مقاولك.
+          </p>
+        </div>
+      </section>
+
+      <!-- 3 -->
+      <section class="panel" id="p3">
+        <div class="panel__head">
+          <span class="panel__num">03</span>
+          <div>
+            <p class="panel__t" data-en="3D design (optional)">التصميم ثلاثي الأبعاد (اختياري)</p>
+            <p class="panel__s" data-en="See the space finished before anything is built.">شوف الوحدة متشطبة قبل ما يتنفذ أي حاجة.</p>
+          </div>
+        </div>
+
+        <label class="toggle">
+          <input type="checkbox" id="d3on">
+          <span class="toggle__sw"></span>
+          <span class="toggle__txt">
+            <span data-en="Add 3D design">أضف تصميم 3D</span>
+            <small data-en="Furniture layout, lighting, colours and realistic views.">توزيع الأثاث، الإضاءة، الألوان، ولقطات واقعية.</small>
+          </span>
+        </label>
+
+        <div id="designPanel" hidden>
+          <div class="choices choices--2" id="designChoices" style="margin-bottom:16px"></div>
+          <div class="field" style="margin-bottom:8px">
+            <label data-en="Preferred interior style">الطراز المفضل</label>
+            <div class="chips" id="styleChips"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4 -->
+      <section class="panel" id="p4">
+        <div class="panel__head">
+          <span class="panel__num">04</span>
+          <div>
+            <p class="panel__t" data-en="The unit">بيانات الوحدة</p>
+            <p class="panel__s" data-en="Where it is, and what state it is in today.">مكانها، وحالتها دلوقتي.</p>
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div class="field" id="f-place">
+            <label for="place"><span data-en="Location (city / district / compound)">مكان الوحدة (المدينة / الحي / الكمبوند)</span> <span class="req">*</span></label>
+            <input id="place" name="place" type="text" placeholder="مثال: 6 أكتوبر — الحي المتميز" data-en-ph="e.g. 6th of October — Hay El Motamayez">
+            <p class="err" data-en="Tell us where the unit is.">اكتب مكان الوحدة.</p>
+          </div>
+          <div class="field">
+            <label for="type" data-en="Project type">نوع المشروع</label>
+            <select id="type" name="type"></select>
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div class="field">
+            <label for="floor" data-en="Floor">الدور</label>
+            <input id="floor" name="floor" type="text" placeholder="مثال: الثالث / أرضي" data-en-ph="e.g. third / ground">
+          </div>
+          <div class="field">
+            <label data-en="Working lift in the building?">أسانسير شغال في العمارة؟</label>
+            <div class="chips" id="liftChips"></div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label data-en="Utilities already connected">الخدمات الواصلة</label>
+          <div class="chips" id="utilChips"></div>
+        </div>
+
+        <div class="field" id="f-area">
+          <label for="areaNum"><span data-en="Total area">المساحة الإجمالية</span> <span class="req">*</span></label>
+          <div class="area">
+            <input type="range" id="areaRange" min="30" max="1000" step="5" value="150" aria-label="المساحة">
+            <div class="area__val">
+              <input id="areaNum" type="number" inputmode="numeric" min="30" max="2000" step="1" value="150">
+              <span data-en="m²">م²</span>
+            </div>
+            <div class="area__scale"><span>30</span><span>250</span><span>500</span><span>1000+</span></div>
+          </div>
+          <p class="err" data-en="Enter the area in square metres.">اكتب المساحة بالمتر المربع.</p>
+        </div>
+
+        <div class="grid2">
+          <div class="field">
+            <label for="cond" data-en="Current condition">حالة الاستلام</label>
+            <select id="cond" name="cond"></select>
+          </div>
+          <div class="field">
+            <label for="rooms" data-en="Bedrooms &amp; living">عدد الغرف والريسبشن</label>
+            <select id="rooms" name="rooms"></select>
+          </div>
+        </div>
+
+        <div class="field" style="margin-bottom:0">
+          <label for="baths" data-en="Bathrooms">عدد الحمامات</label>
+          <select id="baths" name="baths"></select>
+        </div>
+      </section>
+
+      <!-- 5 -->
+      <section class="panel" id="p5">
+        <div class="panel__head">
+          <span class="panel__num">05</span>
+          <div>
+            <p class="panel__t" data-en="Finishing work items">بنود التشطيب</p>
+            <p class="panel__s" data-en="Tick what you need and write the quantity. Leave the rest empty.">علّم على اللي محتاجه واكتب الكمية. سيب الباقي فاضي.</p>
+          </div>
+        </div>
+        <div class="items" id="items"></div>
+        <div class="items__tools">
+          <button type="button" id="allBtn" data-en="Select all">تحديد الكل</button>
+          <button type="button" id="noneBtn" data-en="Clear">مسح</button>
+          <span id="itemCount" data-en="0 selected">0 بند مختار</span>
+        </div>
+      </section>
+
+      <div class="submitblock" id="submitblock">
+        <div class="formerr" id="formErr"></div>
+        <button class="btn btn--gold" type="submit" id="submitBtn">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15L2 22l5.1-1.3A10 10 0 1012 2zm0 2a8 8 0 11-4.2 14.8l-.4-.2-3 .8.8-2.9-.2-.4A8 8 0 0112 4zm-3 4c-.3 0-.6.1-.8.4-.3.3-.9.9-.9 2s.9 2.3 1 2.5c.1.2 1.7 2.7 4.2 3.7 2 .8 2.4.7 2.9.6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3l-1.6-.8c-.2-.1-.4-.1-.6.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 01-1.9-1.2 7 7 0 01-1.3-1.6c-.1-.2 0-.4.1-.5l.5-.6c.1-.2.1-.3.2-.5 0-.2 0-.3-.1-.5l-.6-1.5c-.2-.4-.3-.4-.5-.4z"/></svg>
+          <span data-en="Prepare the WhatsApp request">جهّز الطلب على واتساب</span>
+        </button>
+        <p class="submitblock__note" data-en="The message opens in WhatsApp — you review it and press send. Nothing is sent automatically and nothing is stored.">
+          الرسالة بتفتح في واتساب، وانت اللي تراجعها وتضغط إرسال. مفيش حاجة بتتبعت لوحدها ومفيش بيانات بتتخزن.
+        </p>
+
+        <div class="vresult" id="vresult" hidden aria-live="polite">
+          <div class="result show">
+            <h4 data-en="Your request is ready">طلبك جاهز</h4>
+            <pre id="preview"></pre>
+            <div class="result__row">
+              <a class="btn btn--solid" id="waLink" href="#" target="_blank" rel="noopener" data-en="Open WhatsApp">افتح واتساب</a>
+              <button class="btn btn--ghost" type="button" id="copyBtn" data-en="Copy the text">انسخ النص</button>
+            </div>
+            <p class="form__note" style="text-align:start" data-en="If WhatsApp did not open, use the button above.">لو واتساب مش فتح، اضغط الزرار اللي فوق.</p>
+          </div>
+        </div>
+      </div>
+    </form>
+
+    <!-- SUMMARY -->
+    <aside class="summary" id="summary" aria-live="polite">
+      <div class="summary__top">
+        <b data-en="Request summary">ملخص الطلب</b>
+        <span class="summary__count" id="sumCount">0</span>
+      </div>
+      <dl>
+        <dt data-en="Scope">التعاقد</dt><dd id="sumScope" class="empty">—</dd>
+        <dt data-en="Pricing">المحاسبة</dt><dd id="sumPricing" class="empty">—</dd>
+        <dt data-en="3D design">تصميم 3D</dt><dd id="sum3d" class="empty">—</dd>
+        <dt data-en="Unit">الوحدة</dt><dd id="sumUnit" class="empty">—</dd>
+        <dt data-en="Area &amp; state">المساحة والحالة</dt><dd id="sumArea" class="empty">—</dd>
+        <dt data-en="Rooms">التقسيم</dt><dd id="sumRooms" class="empty">—</dd>
+      </dl>
+      <div class="summary__items">
+        <h4 data-en="Work items">البنود المختارة</h4>
+        <ul class="summary__list" id="sumList"></ul>
+        <p class="summary__empty" id="sumEmpty" data-en="Nothing chosen yet.">لسه مفيش بنود مختارة.</p>
+      </div>
+      <div class="summary__submit">
+        <button class="btn btn--gold" type="button" id="submitTop" data-en="Prepare the WhatsApp request">جهّز الطلب على واتساب</button>
+        <p class="summary__note" data-en="You review the message in WhatsApp before sending.">بتراجع الرسالة في واتساب قبل ما تبعتها.</p>
+      </div>
+    </aside>
+  </div>
+</div>
+
+</main>
+
+<div class="mbar" id="mbar">
+  <span class="mbar__t" id="mbarTxt"></span>
+  <button class="btn btn--gold" type="button" id="mbarBtn" data-en="Summary">الملخص</button>
+</div>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <div class="footer__brand">
+      <img src="assets/img/logo-160.jpg" alt="" width="34" height="34" loading="lazy">
+      <b>IS BUILT</b>
+    </div>
+    <nav aria-label="روابط">
+      <a href="index.html" data-en="Home">الرئيسية</a>
+      <a href="index.html#services" data-en="Services">الخدمات</a>
+      <a href="index.html#projects" data-en="Work">أعمالنا</a>
+      <a href="index.html#about" data-en="About">عن الشركة</a>
+      <a href="index.html#contact" data-en="Contact">تواصل</a>
+    </nav>
+    <a class="footer__tel" href="tel:+201271179643">0127 117 9643</a>
+    <div class="footer__copy">
+      <span data-en="© 2026 IS BUILT. All rights reserved.">© 2026 IS BUILT. كل الحقوق محفوظة.</span>
+      <span data-en="Sadat City · 6th of October · Egypt">مدينة السادات · 6 أكتوبر · مصر</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/visit-config.js"></script>
+<script src="assets/js/visit.js" defer></script>
+</body>
+</html>

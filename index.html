@@ -51,7 +51,7 @@
     </nav>
     <div class="header__actions">
       <button class="lang" id="langBtn" type="button" aria-label="تغيير اللغة">EN</button>
-      <a class="btn btn--solid" href="#visit" data-en="Book a visit">احجز زيارة</a>
+      <a class="btn btn--solid" href="visit.html" data-en="Book a visit">احجز زيارة</a>
       <button class="burger" id="burger" type="button" aria-label="القائمة" aria-expanded="false"><span></span></button>
     </div>
   </div>
@@ -67,11 +67,11 @@
     <a href="#services" data-en="Services">الخدمات</a>
     <a href="#projects" data-en="Work">أعمالنا</a>
     <a href="#about" data-en="About">عن الشركة</a>
-    <a href="#visit" data-en="Book a visit">احجز زيارة</a>
+    <a href="visit.html" data-en="Book a visit">احجز زيارة</a>
     <a href="#contact" data-en="Contact">تواصل</a>
   </nav>
   <div class="drawer__foot">
-    <a class="btn btn--gold btn--block" href="#visit" data-en="Request a site visit">اطلب زيارة موقع</a>
+    <a class="btn btn--gold btn--block" href="visit.html" data-en="Request a site visit">اطلب زيارة موقع</a>
     <a class="drawer__tel" href="tel:+201271179643" dir="ltr">0127 117 9643</a>
   </div>
 </div>
@@ -88,7 +88,7 @@
         IS BUILT شركة مصرية للتصميم الداخلي والتشطيبات والمقاولات. بنمسك المشروع من الرسمة والترخيص، مرورًا بحصر الكميات والجدول الزمني، لحد التنفيذ والتسليم — بفريق واحد مسؤول عن النتيجة.
       </p>
       <div class="hero__cta">
-        <a class="btn btn--solid" href="#visit" data-en="Request a site visit">اطلب زيارة موقع</a>
+        <a class="btn btn--solid" href="visit.html" data-en="Request a site visit">اطلب زيارة موقع</a>
         <a class="btn btn--ghost" href="#services" data-en="What we do">شوف خدماتنا</a>
       </div>
       <div class="hero__meta">
@@ -199,14 +199,14 @@
   </div>
 </section>
 
-<!-- ================= VISIT FORM ================= -->
+<!-- ================= VISIT REQUEST ================= -->
 <section class="section visit" id="visit">
   <div class="wrap visit__grid">
     <div class="visit__copy">
       <p class="eyebrow" data-en="Site visit">زيارة موقع</p>
       <h2 class="display" data-en="Book a visit to your project.">احجز زيارة لمشروعك.</h2>
-      <p data-en="Fill in the details and we will call you on WhatsApp to confirm the time. The visit is by appointment, and we come with the drawings and a tape measure.">
-        املأ البيانات وهنكلمك على واتساب لتأكيد الميعاد. الزيارة بموعد مسبق، وبنوصل ومعانا المخططات والمقاسات.
+      <p data-en="We ask a few questions before we come, so the first estimate is close to the real number. The visit is by appointment, and we arrive with the drawings and a tape measure.">
+        بنسأل شوية أسئلة قبل ما نيجي، عشان أول مقايسة تبقى قريبة من الرقم الحقيقي. الزيارة بموعد مسبق، وبنوصل ومعانا المخططات والمقاسات.
       </p>
       <ul class="visit__list">
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 6L9 17l-5-5"/></svg><span data-en="Site inspection and measurements">معاينة المكان وأخذ المقاسات</span></li>
@@ -219,58 +219,22 @@
       </a>
     </div>
 
-    <form class="form" id="visitForm" novalidate>
+    <div class="form visitcard">
       <p class="form__title" data-en="Request a site visit">طلب زيارة موقع</p>
-      <p class="form__hint" data-en="Takes less than a minute. We reply on WhatsApp.">مش هياخد دقيقة. بنرد على واتساب.</p>
-
-      <div class="field" id="f-name">
-        <label for="name"><span data-en="Full name">الاسم بالكامل</span> <span class="req">*</span></label>
-        <input id="name" name="name" type="text" autocomplete="name" placeholder="مثال: أحمد محمود" data-en-ph="e.g. Ahmed Mahmoud">
-        <p class="err" data-en="Please write your name.">اكتب اسمك من فضلك.</p>
-      </div>
-
-      <div class="grid2">
-        <div class="field" id="f-phone">
-          <label for="phone"><span data-en="Mobile number">رقم الموبايل</span> <span class="req">*</span></label>
-          <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="01xxxxxxxxx" data-en-ph="01xxxxxxxxx" style="text-align:start">
-          <p class="err" data-en="Enter a valid Egyptian mobile number.">اكتب رقم موبايل مصري صحيح.</p>
-        </div>
-        <div class="field" id="f-gov">
-          <label for="gov"><span data-en="Governorate">المحافظة</span> <span class="req">*</span></label>
-          <select id="gov" name="gov"><option value="" data-en="Choose">اختر المحافظة</option></select>
-          <p class="err" data-en="Choose your governorate.">اختار المحافظة.</p>
-        </div>
-      </div>
-
-      <div class="field">
-        <label for="type" data-en="Project type">نوع المشروع</label>
-        <select id="type" name="type"><option value="" data-en="Choose">اختر النوع</option></select>
-      </div>
-
-      <div class="field">
-        <label for="notes" data-en="Notes">ملاحظات</label>
-        <textarea id="notes" name="notes" placeholder="المساحة، المكان، وميعاد الزيارة اللي يناسبك" data-en-ph="Area, location, and a time that suits you"></textarea>
-      </div>
-
-      <div class="form__actions">
-        <button class="btn btn--gold btn--block" type="submit" id="submitBtn">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15L2 22l5.1-1.3A10 10 0 1012 2zm0 2a8 8 0 11-4.2 14.8l-.4-.2-3 .8.8-2.9-.2-.4A8 8 0 0112 4zm-3 4c-.3 0-.6.1-.8.4-.3.3-.9.9-.9 2s.9 2.3 1 2.5c.1.2 1.7 2.7 4.2 3.7 2 .8 2.4.7 2.9.6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3l-1.6-.8c-.2-.1-.4-.1-.6.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 01-1.9-1.2 7 7 0 01-1.3-1.6c-.1-.2 0-.4.1-.5l.5-.6c.1-.2.1-.3.2-.5 0-.2 0-.3-.1-.5l-.6-1.5c-.2-.4-.3-.4-.5-.4z"/></svg>
-          <span data-en="Send on WhatsApp">أرسل الطلب على واتساب</span>
-        </button>
-        <p class="form__alt" id="formAlt" hidden><span data-en="Not on WhatsApp?">مش على واتساب؟</span> <button type="button" id="emailBtn" data-en="Send the same details by email">ابعت نفس البيانات على الإيميل</button></p>
-        <p class="form__note" data-en="The message is prepared in WhatsApp — you review it and press send. Nothing is sent automatically.">الرسالة بتتجهز في واتساب وانت اللي بتبعتها. مفيش حاجة بتتبعت لوحدها.</p>
-      </div>
-
-      <div class="result" id="result" aria-live="polite">
-        <h4 data-en="Your message is ready">رسالتك جاهزة</h4>
-        <pre id="preview"></pre>
-        <div class="result__row">
-          <a class="btn btn--solid" id="waLink" href="#" target="_blank" rel="noopener" data-en="Open WhatsApp">افتح واتساب</a>
-          <a class="btn btn--ghost" id="mailLink" href="#" hidden data-en="Send by email">ابعت على الإيميل</a>
-        </div>
-        <p class="form__note" style="text-align:start" data-en="If WhatsApp did not open, use the button above.">لو واتساب مش فتح، اضغط الزرار اللي فوق.</p>
-      </div>
-    </form>
+      <p class="form__hint" data-en="One page, about two minutes. At the end the request opens as a single WhatsApp message you review and send.">
+        صفحة واحدة، دقيقتين تقريبًا. في الآخر الطلب بيفتح رسالة واتساب واحدة تراجعها وتبعتها.
+      </p>
+      <ul class="visit__points">
+        <li data-en="Your details and the date that suits you">بياناتك والميعاد اللي يناسبك</li>
+        <li data-en="Full execution or supervision only, and how the work is priced">تنفيذ متكامل أو إشراف فقط، ونظام المحاسبة</li>
+        <li data-en="Optional 3D design and the style you prefer">تصميم 3D اختياري والطراز اللي تحبه</li>
+        <li data-en="The unit: location, floor, lift, utilities, area, state, rooms and bathrooms">الوحدة: المكان، الدور، الأسانسير، الخدمات، المساحة، الحالة، الغرف والحمامات</li>
+        <li data-en="A checklist of finishing items with a quantity for each">قائمة بنود التشطيب بكمية لكل بند</li>
+        <li data-en="A live summary of the whole request as you fill it">ملخص بيتحدّث معاك وانت بتملأ</li>
+      </ul>
+      <a class="btn btn--gold btn--block" href="visit.html" data-en="Start the visit request">ابدأ طلب الزيارة</a>
+      <p class="form__note" data-en="Nothing is sent automatically, and nothing is stored on a server.">مفيش حاجة بتتبعت لوحدها، ومفيش بيانات بتتخزن على سيرفر.</p>
+    </div>
   </div>
 </section>
 
@@ -329,7 +293,7 @@
       <img src="assets/img/logo-160.jpg" alt="" width="88" height="88" loading="lazy">
       <p style="color:#fff;font-size:1.05rem;margin-top:0" data-en="Book a site visit">احجز زيارة موقع</p>
       <p data-en="Send us your project details and we will call you on WhatsApp.">ابعتلنا بيانات مشروعك وهنكلمك على واتساب.</p>
-      <a class="btn btn--gold" href="#visit" data-en="Request a visit">اطلب زيارة</a>
+      <a class="btn btn--gold" href="visit.html" data-en="Request a visit">اطلب زيارة</a>
     </div>
   </div>
 </section>
@@ -347,7 +311,7 @@
       <a href="#services" data-en="Services">الخدمات</a>
       <a href="#projects" data-en="Work">أعمالنا</a>
       <a href="#about" data-en="About">عن الشركة</a>
-      <a href="#visit" data-en="Book a visit">احجز زيارة</a>
+      <a href="visit.html" data-en="Book a visit">احجز زيارة</a>
     </nav>
     <a class="footer__tel" href="tel:+201271179643">0127 117 9643</a>
     <div class="footer__copy">

@@ -344,6 +344,10 @@ html[dir="rtl"] .ccard .ltr{text-align:right}
 }
 @media (max-width:720px){
   body{font-size:15.5px;line-height:1.8}
+  .header__inner{gap:14px}
+  .header__actions{gap:10px}
+  .brand__sub{display:none}
+  .brand__name{font-size:17px;letter-spacing:.14em}
   .hero{padding-top:26px}
   .hero__mark{aspect-ratio:1/.78}
   .hero__mark img{width:42%;max-width:160px}
@@ -366,3 +370,10 @@ html[dir="rtl"] .ccard .ltr{text-align:right}
   .reveal{opacity:1;transform:none;transition:none}
   .tile img,.btn{transition:none}
 }
+
+/* ---------- visit request teaser (homepage) ---------- */
+.visitcard .btn{margin-top:4px}
+.visit__points{list-style:none;padding:0;margin:16px 0 20px;border-top:1px solid var(--line)}
+.visit__points li{position:relative;padding:11px 0;padding-inline-start:26px;font-size:13.5px;line-height:1.7;color:#3A4754;border-bottom:1px solid var(--line)}
+.visit__points li::before{content:"";position:absolute;inset-inline-start:0;top:20px;width:11px;height:1px;background:var(--gold)}
+html[lang="en"] .visit__points li{font-size:13px}

@@ -1,0 +1,729 @@
+/* IS BUILT — صفحة طلب الزيارة / visit request page (no framework, no build step) */
+(function () {
+  'use strict';
+
+  var root = document.documentElement;
+  var $  = function (s, c) { return (c || document).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+  var LANG_KEY = 'isbuilt-lang';
+  var V = (typeof ISB_VISIT !== 'undefined') ? ISB_VISIT : { items: [], units: {}, scope: [], pricing: [], design: [], styles: [], conditions: [], rooms: [], bathrooms: [], utilities: [] };
+  var lang = 'ar';
+
+  function isEn() { return lang === 'en'; }
+  function t(ar, en) { return isEn() ? en : ar; }
+  function txt(o) { return o ? (isEn() ? o.en : o.ar) : ''; }
+
+  /* ---------- state (source of truth, survives language switch) ---------- */
+  var S = {
+    scope: 'full',
+    pricing: 'costplus',
+    d3: false,
+    design: 'with_exec',
+    style: 'modern',
+    lift: 'yes',
+    utils: [],
+    area: 150,
+    items: {}
+  };
+  (V.items || []).forEach(function (it) {
+    S.items[it.id] = { on: false, qty: '', spec: '', note: '' };
+  });
+
+  /* =================================================================
+     1. Bilingual text (Arabic in the HTML, English in data-en)
+     ================================================================= */
+  function applyText() {
+    root.lang = lang;
+    root.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+
+    $$('[data-en]').forEach(function (el) {
+      var isHtml = el.hasAttribute('data-html');
+      if (!el.hasAttribute('data-ar')) {
+        el.setAttribute('data-ar', isHtml ? el.innerHTML : el.textContent);
+      }
+      var v = isEn() ? el.getAttribute('data-en') : el.getAttribute('data-ar');
+      if (isHtml) { el.innerHTML = v; } else { el.textContent = v; }
+    });
+
+    $$('[data-en-ph]').forEach(function (el) {
+      if (!el.hasAttribute('data-ar-ph')) {
+        el.setAttribute('data-ar-ph', el.getAttribute('placeholder') || '');
+      }
+      el.setAttribute('placeholder', isEn() ? el.getAttribute('data-en-ph') : el.getAttribute('data-ar-ph'));
+    });
+
+    var btn = $('#langBtn');
+    if (btn) {
+      btn.textContent = isEn() ? 'ع' : 'EN';
+      btn.setAttribute('aria-label', isEn() ? 'التبديل إلى العربية' : 'Switch to English');
+    }
+    document.title = isEn()
+      ? 'Request a site visit & preliminary estimate — IS BUILT'
+      : 'طلب زيارة ومقايسة أولية — IS BUILT';
+  }
+
+  /* =================================================================
+     2. Contact helpers
+     ================================================================= */
+  function intlPhone() {
+    var d = String(ISB.phone).replace(/\D/g, '');
+    if (d.indexOf('00') === 0) { d = d.slice(2); }
+    if (d.charAt(0) === '0') { d = '20' + d.slice(1); }
+    return '+' + d;
+  }
+  function waHref(text) {
+    var base = 'https://wa.me/' + String(ISB.whatsapp).replace(/\D/g, '');
+    return text ? base + '?text=' + encodeURIComponent(text) : base;
+  }
+  function toLatinDigits(s) {
+    return String(s || '').replace(/[\u0660-\u0669\u06F0-\u06F9]/g, function (ch) {
+      var code = ch.charCodeAt(0);
+      return String((code >= 0x06F0) ? code - 0x06F0 : code - 0x0660);
+    });
+  }
+  function normalizePhone(raw) {
+    var d = toLatinDigits(raw).replace(/\D/g, '');
+    if (d.indexOf('0020') === 0) { d = d.slice(4); }
+    else if (d.indexOf('20') === 0 && d.length === 12) { d = d.slice(2); }
+    if (d.length === 10 && d.charAt(0) === '1') { d = '0' + d; }
+    return d;
+  }
+  function validPhone(p) { return /^01[0125]\d{8}$/.test(p); }
+
+  /* =================================================================
+     3. Renderers
+     ================================================================= */
+  function optionRow(label) {
+    var o = document.createElement('option');
+    o.value = label.v !== undefined ? label.v : '';
+    o.textContent = txt(label);
+    return o;
+  }
+
+  function fillSelect(sel, rows, firstAr, firstEn, keepValue) {
+    if (!sel) return;
+    var cur = keepValue ? sel.value : '';
+    sel.innerHTML = '';
+    var o = document.createElement('option');
+    o.value = '';
+    o.textContent = isEn() ? firstEn : firstAr;
+    sel.appendChild(o);
+    rows.forEach(function (r) { sel.appendChild(optionRow(r)); });
+    if (cur) { sel.value = cur; }
+  }
+
+  function buildSelects() {
+    var govs = (ISB.governorates || []).map(function (g) { return { v: g[0], ar: g[0], en: g[1] }; });
+    var types = (ISB.projectTypes || []).map(function (g) { return { v: g[0], ar: g[0], en: g[1] }; });
+    fillSelect($('#gov'), govs, 'اختر المحافظة', 'Choose governorate', true);
+    fillSelect($('#type'), types, 'اختر النوع', 'Choose type', true);
+    fillSelect($('#cond'), V.conditions || [], 'اختر الحالة', 'Choose condition', true);
+    fillSelect($('#rooms'), V.rooms || [], 'اختر التقسيم', 'Choose layout', true);
+    fillSelect($('#baths'), V.bathrooms || [], 'اختر العدد', 'Choose number', true);
+  }
+
+  function choiceCard(name, value, title, desc, checked, type) {
+    var l = document.createElement('label');
+    l.className = 'choice';
+    l.innerHTML =
+      '<input type="' + (type || 'radio') + '" name="' + name + '" value="' + value + '"' + (checked ? ' checked' : '') + '>' +
+      '<span class="choice__box"><b>' + title + '</b>' + (desc ? '<small>' + desc + '</small>' : '') + '</span>';
+    return l;
+  }
+
+  function buildChoices() {
+    var sc = $('#scopeChoices');
+    if (sc) {
+      sc.innerHTML = '';
+      (V.scope || []).forEach(function (o) {
+        sc.appendChild(choiceCard('scope', o.v, txt(o), txt({ ar: o.arD, en: o.enD }), S.scope === o.v));
+      });
+    }
+    var pr = $('#pricingChoices');
+    if (pr) {
+      pr.innerHTML = '';
+      (V.pricing || []).forEach(function (o) {
+        pr.appendChild(choiceCard('pricing', o.v, txt(o), txt({ ar: o.arD, en: o.enD }), S.pricing === o.v));
+      });
+    }
+    var ds = $('#designChoices');
+    if (ds) {
+      ds.innerHTML = '';
+      (V.design || []).forEach(function (o) {
+        ds.appendChild(choiceCard('design', o.v, txt(o), txt({ ar: o.arD, en: o.enD }), S.design === o.v));
+      });
+    }
+    var st = $('#styleChips');
+    if (st) {
+      st.innerHTML = '';
+      (V.styles || []).forEach(function (o) {
+        var l = document.createElement('label');
+        l.className = 'chip';
+        l.innerHTML = '<input type="radio" name="style" value="' + o.v + '"' + (S.style === o.v ? ' checked' : '') + '><span>' + txt(o) + '</span>';
+        st.appendChild(l);
+      });
+    }
+    var lf = $('#liftChips');
+    if (lf) {
+      lf.innerHTML = '';
+      [{ v: 'yes', ar: 'يوجد', en: 'Yes' }, { v: 'no', ar: 'مفيش', en: 'No' }].forEach(function (o) {
+        var l = document.createElement('label');
+        l.className = 'chip';
+        l.innerHTML = '<input type="radio" name="lift" value="' + o.v + '"' + (S.lift === o.v ? ' checked' : '') + '><span>' + txt(o) + '</span>';
+        lf.appendChild(l);
+      });
+    }
+    var ut = $('#utilChips');
+    if (ut) {
+      ut.innerHTML = '';
+      var rows = (V.utilities || []).concat([{ v: 'none', ar: 'لا توجد خدمات', en: 'None connected' }]);
+      rows.forEach(function (o) {
+        var on = (o.v === 'none') ? (S.utils.indexOf('none') > -1) : (S.utils.indexOf(o.v) > -1);
+        var l = document.createElement('label');
+        l.className = 'chip';
+        l.innerHTML = '<input type="checkbox" name="util" value="' + o.v + '"' + (on ? ' checked' : '') + '><span>' + txt(o) + '</span>';
+        ut.appendChild(l);
+      });
+    }
+  }
+
+  function buildItems() {
+    var box = $('#items');
+    if (!box) return;
+    box.innerHTML = '';
+    (V.items || []).forEach(function (it, i) {
+      var st = S.items[it.id];
+      var unit = txt(V.units[it.unit] || { ar: '', en: '' });
+      var row = document.createElement('div');
+      row.className = 'item' + (st.on ? ' on' : '');
+      row.setAttribute('data-id', it.id);
+
+      var head = '' +
+        '<div class="item__row" data-act="toggle">' +
+          '<span class="item__chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span>' +
+          '<span class="item__name">' + (i + 1) + '. ' + txt(it) + '</span>' +
+          '<span class="item__qty" data-qtybadge></span>' +
+        '</div>';
+
+      var body = '<div class="item__body"' + (st.on ? '' : ' hidden') + '>' +
+          '<div class="field">' +
+            '<label>' + t('الكمية', 'Quantity') + '</label>' +
+            '<div class="qtywrap">' +
+              '<input type="number" min="0" step="1" inputmode="numeric" data-k="qty" value="' + (st.qty || '') + '" placeholder="0">' +
+              '<span class="unit">' + unit + '</span>' +
+            '</div>' +
+          '</div>';
+
+      if (it.spec) {
+        body += '<div class="field"><label>' + txt(it.spec) + '</label><select data-k="spec">';
+        body += '<option value="">' + t('اختر', 'Choose') + '</option>';
+        (it.spec.opts || []).forEach(function (o, oi) {
+          body += '<option value="' + oi + '"' + (String(st.spec) === String(oi) ? ' selected' : '') + '>' + txt(o) + '</option>';
+        });
+        body += '</select></div>';
+      } else if (it.note) {
+        body += '<div class="field"><label>' + t('تفاصيل مختصرة', 'Short details') + '</label>' +
+                '<input type="text" data-k="note" value="' + (st.note || '').replace(/"/g, '&quot;') + '" placeholder="' +
+                t('مثال: فتح مطبخ أمريكان', 'e.g. open up the kitchen') + '"></div>';
+      }
+      if (it.spec && it.note) {
+        body += '<div class="field full"><label>' + t('تفاصيل مختصرة', 'Short details') + '</label>' +
+                '<input type="text" data-k="note" value="' + (st.note || '').replace(/"/g, '&quot;') + '"></div>';
+      }
+      body += '</div>';
+
+      row.innerHTML = head + body;
+      box.appendChild(row);
+    });
+    syncItemBadges();
+  }
+
+  function syncItemBadges() {
+    var n = 0;
+    (V.items || []).forEach(function (it) {
+      var st = S.items[it.id];
+      var row = $('.item[data-id="' + it.id + '"]');
+      if (!row) return;
+      if (st.on) n++;
+      row.classList.toggle('on', !!st.on);
+      var body = $('.item__body', row);
+      if (body) { if (st.on) { body.removeAttribute('hidden'); } else { body.setAttribute('hidden', ''); } }
+      var badge = $('[data-qtybadge]', row);
+      if (badge) {
+        var unit = txt(V.units[it.unit] || { ar: '', en: '' });
+        badge.textContent = (st.on && st.qty) ? (st.qty + ' ' + unit) : (st.on ? t('مختار', 'Selected') : '');
+      }
+    });
+    var cnt = $('#itemCount');
+    if (cnt) cnt.textContent = isEn() ? (n + ' selected') : (n + ' بند مختار');
+  }
+
+  /* =================================================================
+     4. Summary
+     ================================================================= */
+  function findRow(list, v) {
+    var out = null;
+    (list || []).forEach(function (o) { if (o.v === v) { out = o; } });
+    return out;
+  }
+
+  function unitOf(it) { return txt(V.units[it.unit] || { ar: '', en: '' }); }
+
+  function updateSummary() {
+    var scopeRow = findRow(V.scope, S.scope);
+    var priceRow = findRow(V.pricing, S.pricing);
+    var designRow = findRow(V.design, S.design);
+    var styleRow = findRow(V.styles, S.style);
+
+    setDD('#sumScope', scopeRow ? txt(scopeRow) : '');
+    setDD('#sumPricing', (S.scope === 'full' && priceRow)
+      ? txt(priceRow)
+      : t('إشراف فقط — الزيارات بالاتفاق', 'Supervision only — visits agreed'));
+
+    var d3 = '—';
+    if (S.d3) { d3 = (designRow ? txt(designRow) : '') + (styleRow ? ' — ' + txt(styleRow) : ''); }
+    setDD('#sum3d', S.d3 ? d3 : t('غير مطلوب', 'Not requested'));
+
+    var place = ($('#place') ? $('#place').value.trim() : '');
+    var floor = ($('#floor') ? $('#floor').value.trim() : '');
+    var typeSel = $('#type');
+    var typeTxt = typeSel && typeSel.value ? typeSel.options[typeSel.selectedIndex].text : '';
+    var unitBits = [];
+    if (place) unitBits.push(place);
+    if (floor) unitBits.push(t('دور ', 'floor ') + floor);
+    if (typeTxt) unitBits.push(typeTxt);
+    setDD('#sumUnit', unitBits.length ? unitBits.join(' · ') : '');
+
+    var condSel = $('#cond');
+    var condTxt = condSel && condSel.value ? condSel.options[condSel.selectedIndex].text : '';
+    var areaTxt = S.area ? (S.area + ' ' + t('م²', 'm²')) : '';
+    setDD('#sumArea', [areaTxt, condTxt].filter(Boolean).join(' — '));
+
+    var roomsSel = $('#rooms'), bathsSel = $('#baths');
+    var roomsTxt = roomsSel && roomsSel.value ? roomsSel.options[roomsSel.selectedIndex].text : '';
+    var bathsTxt = bathsSel && bathsSel.value ? bathsSel.options[bathsSel.selectedIndex].text : '';
+    setDD('#sumRooms', [roomsTxt, bathsTxt].filter(Boolean).join(' · '));
+
+    var chosen = (V.items || []).filter(function (it) { return S.items[it.id] && S.items[it.id].on; });
+    var list = $('#sumList');
+    if (list) {
+      list.innerHTML = '';
+      chosen.forEach(function (it) {
+        var st = S.items[it.id];
+        var li = document.createElement('li');
+        var right = st.qty ? (st.qty + ' ' + unitOf(it)) : t('بدون كمية', 'no qty');
+        li.innerHTML = '<span>' + txt(it) + '</span><span>' + right + '</span>';
+        list.appendChild(li);
+      });
+    }
+    var empty = $('#sumEmpty');
+    if (empty) { if (chosen.length) { empty.setAttribute('hidden', ''); } else { empty.removeAttribute('hidden'); } }
+
+    var count = $('#sumCount');
+    if (count) count.textContent = String(chosen.length);
+    var mb = $('#mbarTxt');
+    if (mb) {
+      mb.innerHTML = '<b>' + chosen.length + '</b> ' + t('بند', 'items') + ' · <b>' + (S.area || 0) + '</b> ' + t('م²', 'm²');
+    }
+  }
+
+  function setDD(sel, value) {
+    var el = $(sel);
+    if (!el) return;
+    if (value) { el.textContent = value; el.classList.remove('empty'); }
+    else { el.textContent = '—'; el.classList.add('empty'); }
+  }
+
+  /* =================================================================
+     5. Compose the WhatsApp message
+     ================================================================= */
+  function selText(id) {
+    var el = document.getElementById(id);
+    if (!el || !el.value || el.selectedIndex < 0) return '';
+    return el.options[el.selectedIndex].text;
+  }
+
+  function composeMessage() {
+    var name = $('#name').value.trim();
+    var phone = normalizePhone($('#phone').value);
+    var gov = selText('gov');
+    var dateVal = $('#date').value || '';
+    var notes = $('#notes').value.trim();
+    var place = $('#place').value.trim();
+    var floor = $('#floor').value.trim();
+    var type = selText('type');
+    var cond = selText('cond');
+    var rooms = selText('rooms');
+    var baths = selText('baths');
+    var scopeRow = findRow(V.scope, S.scope);
+    var priceRow = findRow(V.pricing, S.pricing);
+    var designRow = findRow(V.design, S.design);
+    var styleRow = findRow(V.styles, S.style);
+    var liftRow = findRow([{ v: 'yes', ar: 'يوجد', en: 'Yes' }, { v: 'no', ar: 'مفيش', en: 'No' }], S.lift);
+    var utilsTxt = S.utils.map(function (v) {
+      var r = findRow((V.utilities || []).concat([{ v: 'none', ar: 'لا توجد خدمات', en: 'None connected' }]), v);
+      return r ? txt(r) : '';
+    }).filter(Boolean).join(t('، ', ', ')) || t('غير محدد', 'not specified');
+
+    var chosen = (V.items || []).filter(function (it) { return S.items[it.id] && S.items[it.id].on; });
+    var dash = '—';
+    var lines = [];
+    var L = isEn();
+
+    lines.push(L ? '*Site visit request — IS BUILT*' : '*طلب زيارة موقع — IS BUILT*');
+    lines.push('━━━━━━━━━━━━━━');
+    lines.push(L ? '*1. Client*' : '*١. بيانات العميل*');
+    lines.push('• ' + (L ? 'Name: ' : 'الاسم: ') + name);
+    lines.push('• ' + (L ? 'Mobile: ' : 'الموبايل: ') + phone);
+    lines.push('• ' + (L ? 'Governorate: ' : 'المحافظة: ') + (gov || dash));
+    if (dateVal) lines.push('• ' + (L ? 'Preferred date: ' : 'الميعاد المفضل: ') + dateVal);
+    if (notes) lines.push('• ' + (L ? 'Notes: ' : 'ملاحظات: ') + notes);
+
+    lines.push('');
+    lines.push(L ? '*2. Contract*' : '*٢. نطاق التعاقد*');
+    var scopeLine = scopeRow ? txt(scopeRow) : dash;
+    if (S.scope === 'full' && priceRow) scopeLine += ' — ' + txt(priceRow);
+    lines.push('• ' + scopeLine);
+
+    lines.push('');
+    lines.push(L ? '*3. 3D design*' : '*٣. التصميم 3D*');
+    if (S.d3) {
+      lines.push('• ' + (designRow ? txt(designRow) : '') + (styleRow ? ' — ' + txt(styleRow) : ''));
+    } else {
+      lines.push('• ' + (L ? 'Not requested' : 'غير مطلوب'));
+    }
+
+    lines.push('');
+    lines.push(L ? '*4. The unit*' : '*٤. بيانات الوحدة*');
+    lines.push('• ' + (L ? 'Location: ' : 'المكان: ') + (place || dash) + (floor ? ' — ' + (L ? 'floor ' : 'دور ') + floor : ''));
+    if (type) lines.push('• ' + (L ? 'Project type: ' : 'نوع المشروع: ') + type);
+    lines.push('• ' + (L ? 'Lift: ' : 'أسانسير: ') + (liftRow ? txt(liftRow) : dash));
+    lines.push('• ' + (L ? 'Utilities: ' : 'الخدمات: ') + utilsTxt);
+    lines.push('• ' + (L ? 'Area: ' : 'المساحة: ') + (S.area || 0) + (L ? ' m²' : ' م²') + (cond ? ' — ' + cond : ''));
+    var layoutBits = [rooms, baths].filter(Boolean).join(' — ');
+    lines.push('• ' + (L ? 'Layout: ' : 'التقسيم: ') + (layoutBits || dash));
+
+    lines.push('');
+    lines.push((L ? '*5. Work items (' : '*٥. البنود المطلوبة (') + chosen.length + ')*');
+    if (!chosen.length) {
+      lines.push('• ' + (L ? 'No items ticked — to be agreed on site.' : 'مفيش بنود متعلمة — تتحدد في الزيارة.'));
+    } else {
+      chosen.forEach(function (it, i) {
+        var st = S.items[it.id];
+        var parts = [];
+        if (st.qty) parts.push(st.qty + ' ' + unitOf(it));
+        if (st.spec !== '' && st.spec != null && it.spec && it.spec.opts && it.spec.opts[st.spec]) {
+          parts.push(txt(it.spec.opts[st.spec]));
+        }
+        if (st.note) parts.push(st.note);
+        lines.push((i + 1) + '. ' + txt(it) + (parts.length ? ' — ' + parts.join(' — ') : ''));
+      });
+    }
+    lines.push('');
+    lines.push(L ? 'Sent from the IS BUILT website' : 'مرسل من موقع IS BUILT');
+    return lines.join('\n');
+  }
+
+  /* =================================================================
+     6. Validation
+     ================================================================= */
+  function setErr(id, on) {
+    var f = document.getElementById('f-' + id);
+    if (!f) return;
+    f.classList.toggle('field--err', !!on);
+  }
+
+  function validate() {
+    var ok = true, first = null, missing = [];
+    var name = $('#name').value.trim();
+    var phone = normalizePhone($('#phone').value);
+    var gov = $('#gov').value;
+    var place = $('#place').value.trim();
+
+    if (name.length < 2) { setErr('name', true); ok = false; first = first || $('#name'); missing.push(t('الاسم', 'name')); } else { setErr('name', false); }
+    if (!validPhone(phone)) { setErr('phone', true); ok = false; first = first || $('#phone'); missing.push(t('رقم موبايل صحيح', 'a valid mobile number')); } else { setErr('phone', false); }
+    if (!gov) { setErr('gov', true); ok = false; first = first || $('#gov'); missing.push(t('المحافظة', 'governorate')); } else { setErr('gov', false); }
+    if (place.length < 2) { setErr('place', true); ok = false; first = first || $('#place'); missing.push(t('مكان الوحدة', 'unit location')); } else { setErr('place', false); }
+    if (!(S.area >= 10)) { setErr('area', true); ok = false; first = first || $('#areaNum'); missing.push(t('المساحة', 'area')); } else { setErr('area', false); }
+
+    var box = $('#formErr');
+    if (box) {
+      if (!ok) {
+        box.textContent = t('ناقص: ', 'Missing: ') + missing.join(t('، ', ', '));
+        box.classList.add('show');
+      } else {
+        box.classList.remove('show');
+      }
+    }
+    if (!ok && first) first.focus();
+    return ok;
+  }
+
+  /* =================================================================
+     7. Submit
+     ================================================================= */
+  function showResult(msg) {
+    var box = $('#vresult');
+    if (!box) return;
+    box.removeAttribute('hidden');
+    $('#preview').textContent = msg;
+    $('#waLink').href = waHref(msg);
+  }
+
+  function send() {
+    if (!validate()) {
+      var err = $('#formErr');
+      if (err) err.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    var msg = composeMessage();
+    showResult(msg);
+    var url = waHref(msg);
+    var win = window.open(url, '_blank', 'noopener');
+    if (!win) { /* popup blocked — the panel button is the fallback */ }
+    var res = $('#vresult');
+    if (res) res.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  /* =================================================================
+     8. Wiring
+     ================================================================= */
+  function bindEvents() {
+    var form = $('#visitForm');
+    if (form) {
+      form.addEventListener('submit', function (e) { e.preventDefault(); send(); });
+      form.addEventListener('change', function (e) {
+        var el = e.target;
+        if (!el) return;
+        if (el.name === 'scope') { S.scope = el.value; togglePricing(); }
+        else if (el.name === 'pricing') { S.pricing = el.value; }
+        else if (el.name === 'design') { S.design = el.value; }
+        else if (el.name === 'style') { S.style = el.value; }
+        else if (el.name === 'lift') { S.lift = el.value; }
+        else if (el.name === 'util') {
+          var v = el.value;
+          if (v === 'none') {
+            S.utils = el.checked ? ['none'] : [];
+            buildChoices();
+          } else {
+            S.utils = S.utils.filter(function (x) { return x !== 'none'; });
+            if (el.checked) { if (S.utils.indexOf(v) < 0) S.utils.push(v); }
+            else { S.utils = S.utils.filter(function (x) { return x !== v; }); }
+            var noneBox = $('input[name="util"][value="none"]');
+            if (noneBox) noneBox.checked = false;
+          }
+        }
+        updateSummary();
+      });
+
+      form.addEventListener('input', function (e) {
+        var el = e.target;
+        if (!el) return;
+        if (el.id === 'areaRange' || el.id === 'areaNum') {
+          var v = parseInt(el.value, 10);
+          if (isNaN(v)) { v = 0; }
+          S.area = v;
+          if (el.id === 'areaRange') { $('#areaNum').value = v; }
+          else { if (v >= 30 && v <= 1000) { $('#areaRange').value = v; } }
+          setErr('area', !(v >= 10));
+          updateSummary();
+          return;
+        }
+        if (el.id === 'name') { setErr('name', false); }
+        if (el.id === 'phone') { setErr('phone', false); }
+        if (el.id === 'place') { setErr('place', false); }
+        updateSummary();
+      });
+    }
+
+    var d3 = $('#d3on');
+    if (d3) {
+      d3.addEventListener('change', function () {
+        S.d3 = d3.checked;
+        var p = $('#designPanel');
+        if (p) { if (S.d3) { p.removeAttribute('hidden'); } else { p.setAttribute('hidden', ''); } }
+        updateSummary();
+      });
+    }
+
+    var items = $('#items');
+    if (items) {
+      items.addEventListener('click', function (e) {
+        var row = e.target.closest ? e.target.closest('.item') : null;
+        if (!row) return;
+        var act = e.target.closest('[data-act="toggle"]');
+        if (!act) return;
+        var id = row.getAttribute('data-id');
+        S.items[id].on = !S.items[id].on;
+        syncItemBadges();
+        updateSummary();
+      });
+      items.addEventListener('input', function (e) {
+        var row = e.target.closest ? e.target.closest('.item') : null;
+        if (!row) return;
+        var k = e.target.getAttribute('data-k');
+        if (!k) return;
+        var id = row.getAttribute('data-id');
+        S.items[id][k] = e.target.value;
+        syncItemBadges();
+        updateSummary();
+      });
+      items.addEventListener('change', function (e) {
+        var row = e.target.closest ? e.target.closest('.item') : null;
+        if (!row) return;
+        var k = e.target.getAttribute('data-k');
+        if (!k) return;
+        S.items[row.getAttribute('data-id')][k] = e.target.value;
+        syncItemBadges();
+        updateSummary();
+      });
+    }
+
+    var allBtn = $('#allBtn');
+    if (allBtn) {
+      allBtn.addEventListener('click', function () {
+        (V.items || []).forEach(function (it) { S.items[it.id].on = true; });
+        syncItemBadges(); updateSummary();
+      });
+    }
+    var noneBtn = $('#noneBtn');
+    if (noneBtn) {
+      noneBtn.addEventListener('click', function () {
+        (V.items || []).forEach(function (it) { S.items[it.id].on = false; });
+        syncItemBadges(); updateSummary();
+      });
+    }
+
+    var top = $('#submitTop');
+    if (top) {
+      top.addEventListener('click', function () {
+        var f = $('#visitForm');
+        if (f && f.requestSubmit) { f.requestSubmit(); } else { send(); }
+      });
+    }
+
+    var copy = $('#copyBtn');
+    if (copy) {
+      copy.addEventListener('click', function () {
+        var text = $('#preview').textContent;
+        function done() { copy.textContent = t('اتنسخ ✓', 'Copied ✓'); setTimeout(function () { copy.textContent = t('انسخ النص', 'Copy the text'); }, 1800); }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () {});
+        } else {
+          var ta = document.createElement('textarea');
+          ta.value = text; document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); done(); } catch (err) {}
+          document.body.removeChild(ta);
+        }
+      });
+    }
+
+    var mb = $('#mbarBtn');
+    if (mb) {
+      mb.addEventListener('click', function () {
+        var s = $('#summary');
+        if (s) s.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+  }
+
+  function togglePricing() {
+    var wrap = $('#pricingWrap'), note = $('#supNote');
+    if (S.scope === 'full') {
+      if (wrap) wrap.removeAttribute('hidden');
+      if (note) note.setAttribute('hidden', '');
+    } else {
+      if (wrap) wrap.setAttribute('hidden', '');
+      if (note) note.removeAttribute('hidden');
+    }
+  }
+
+  function initDrawer() {
+    var d = $('#drawer'), b = $('#burger'), c = $('#drawerClose');
+    if (!d || !b) return;
+    function open() { d.classList.add('open'); d.setAttribute('aria-hidden', 'false'); b.setAttribute('aria-expanded', 'true'); document.body.style.overflow = 'hidden'; }
+    function close() { d.classList.remove('open'); d.setAttribute('aria-hidden', 'true'); b.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; }
+    b.addEventListener('click', open);
+    if (c) c.addEventListener('click', close);
+    $$('a', d).forEach(function (a) { a.addEventListener('click', close); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  }
+
+  function initMbar() {
+    var bar = $('#mbar');
+    if (!bar) return;
+    var summ = $('#summary');
+    function upd() {
+      var show = window.innerWidth <= 1024 && window.scrollY > 260;
+      if (summ && show) {
+        var r = summ.getBoundingClientRect();
+        if (r.top < window.innerHeight && r.bottom > 0) { show = false; }
+      }
+      bar.classList.toggle('show', !!show);
+      document.body.classList.toggle('has-mbar', !!show);
+    }
+    window.addEventListener('scroll', upd, { passive: true });
+    window.addEventListener('resize', upd);
+    upd();
+  }
+
+  /* =================================================================
+     9. Boot
+     ================================================================= */
+  function renderAll() {
+    applyText();
+    buildSelects();
+    buildChoices();
+    buildItems();
+    togglePricing();
+    var p = $('#designPanel');
+    if (p) { if (S.d3) { p.removeAttribute('hidden'); } else { p.setAttribute('hidden', ''); } }
+    var d3 = $('#d3on');
+    if (d3) d3.checked = !!S.d3;
+    if ($('#areaNum')) $('#areaNum').value = S.area;
+    if ($('#areaRange')) $('#areaRange').value = Math.min(1000, Math.max(30, S.area || 30));
+    updateSummary();
+  }
+
+  function initLang() {
+    var start = window.__isbLang || root.lang || 'ar';
+    if (!window.__isbFromUrl) {
+      try { start = localStorage.getItem(LANG_KEY) || start; } catch (e) {}
+    }
+    if (start !== 'ar' && start !== 'en') start = 'ar';
+    lang = start;
+    renderAll();
+
+    var btn = $('#langBtn');
+    if (btn) {
+      btn.addEventListener('click', function () {
+        lang = isEn() ? 'ar' : 'en';
+        try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+        renderAll();
+      });
+    }
+    root.classList.remove('i18n-pending');
+    setTimeout(function () { root.classList.remove('i18n-pending'); }, 300);
+  }
+
+  function init() {
+    initLang();
+    initDrawer();
+    bindEvents();
+    initMbar();
+    var tel = intlPhone();
+    $$('a[href^="tel:"]').forEach(function (a) { a.href = 'tel:' + tel; });
+    var dateEl = $('#date');
+    if (dateEl) {
+      var d = new Date();
+      var iso = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      dateEl.min = iso;
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
