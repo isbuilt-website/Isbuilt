@@ -7,7 +7,7 @@
 <meta name="description" content="املأ تفاصيل وحدتك وبنود التشطيب المطلوبة، وهنبعت طلبك كامل على واتساب لتحديد ميعاد المعاينة وإعداد المقايسة.">
 <meta name="theme-color" content="#0A1A2A">
 <meta property="og:title" content="طلب زيارة ومقايسة أولية — IS BUILT">
-<meta property="og:description" content="تفاصيل الوحدة، نطاق التعاقد، وبنود التشطيب بالكميات — في طلب واحد.">
+<meta property="og:description" content="تفاصيل الوحدة، نطاق التعاقد، وبنود التشطيب اللي محتاجها — في طلب واحد.">
 <meta property="og:image" content="assets/img/logo.jpg">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/img/favicon.png" type="image/png">
@@ -38,7 +38,7 @@
 <header class="header">
   <div class="wrap header__inner">
     <a class="brand" href="index.html" aria-label="IS BUILT">
-      <img src="assets/img/logo-160.jpg" alt="شعار IS BUILT" width="42" height="42">
+      <img src="assets/img/logo-mark-128.png" alt="شعار IS BUILT" width="42" height="42">
       <span class="brand__txt">
         <span class="brand__name">IS BUILT</span>
         <span class="brand__sub" data-en="Interior · Finishing · Construction">ديكور · تشطيبات · مقاولات</span>
@@ -95,7 +95,7 @@
     <div class="vhero__steps">
       <div class="vstep">
         <b>01</b>
-        <p data-en="You fill the request: your details, contract scope, unit, and the work items with quantities.">تملأ الطلب: بياناتك، نطاق التعاقد، الوحدة، والبنود بالكميات.</p>
+        <p data-en="You fill the request: your details, contract scope, unit, and the work you need.">تملأ الطلب: بياناتك، نطاق التعاقد، الوحدة، والبنود اللي محتاجها.</p>
       </div>
       <div class="vstep">
         <b>02</b>
@@ -145,7 +145,8 @@
           </div>
           <div class="field">
             <label for="date" data-en="Preferred visit date">الميعاد المفضل للزيارة</label>
-            <input id="date" name="date" type="date">
+            <select id="date" name="date"></select>
+            <p class="field__hint" data-en="We confirm the exact time with you on WhatsApp.">بنأكد الميعاد النهائي معاك على واتساب.</p>
           </div>
         </div>
 
@@ -281,7 +282,7 @@
           <span class="panel__num">05</span>
           <div>
             <p class="panel__t" data-en="Finishing work items">بنود التشطيب</p>
-            <p class="panel__s" data-en="Tick what you need and write the quantity. Leave the rest empty.">علّم على اللي محتاجه واكتب الكمية. سيب الباقي فاضي.</p>
+            <p class="panel__s" data-en="Tick what you need. Leave the rest unticked.">علّم على اللي محتاجه، وسيب الباقي من غير علامة.</p>
           </div>
         </div>
         <div class="items" id="items"></div>
@@ -301,6 +302,7 @@
         <p class="submitblock__note" data-en="The message opens in WhatsApp — you review it and press send. Nothing is sent automatically and nothing is stored.">
           الرسالة بتفتح في واتساب، وانت اللي تراجعها وتضغط إرسال. مفيش حاجة بتتبعت لوحدها ومفيش بيانات بتتخزن.
         </p>
+        <p class="form__alt" id="formAlt" hidden><span data-en="Not on WhatsApp?">مش على واتساب؟</span> <button type="button" id="emailBtn" data-en="Send the same details by email">ابعت نفس البيانات على الإيميل</button></p>
 
         <div class="vresult" id="vresult" hidden aria-live="polite">
           <div class="result show">
@@ -308,6 +310,7 @@
             <pre id="preview"></pre>
             <div class="result__row">
               <a class="btn btn--solid" id="waLink" href="#" target="_blank" rel="noopener" data-en="Open WhatsApp">افتح واتساب</a>
+              <a class="btn btn--ghost" id="mailLink" href="#" hidden data-en="Send by email">ابعت على الإيميل</a>
               <button class="btn btn--ghost" type="button" id="copyBtn" data-en="Copy the text">انسخ النص</button>
             </div>
             <p class="form__note" style="text-align:start" data-en="If WhatsApp did not open, use the button above.">لو واتساب مش فتح، اضغط الزرار اللي فوق.</p>
@@ -354,7 +357,7 @@
 <footer class="footer">
   <div class="wrap footer__inner">
     <div class="footer__brand">
-      <img src="assets/img/logo-160.jpg" alt="" width="34" height="34" loading="lazy">
+      <img src="assets/img/logo-mark-128.png" alt="" width="34" height="34" loading="lazy">
       <b>IS BUILT</b>
     </div>
     <nav aria-label="روابط">
@@ -365,15 +368,17 @@
       <a href="index.html#contact" data-en="Contact">تواصل</a>
     </nav>
     <a class="footer__tel" href="tel:+201271179643">0127 117 9643</a>
+    <div class="social" data-social data-social-label="none" hidden></div>
     <div class="footer__copy">
-      <span data-en="© 2026 IS BUILT. All rights reserved.">© 2026 IS BUILT. كل الحقوق محفوظة.</span>
-      <span data-en="Sadat City · 6th of October · Egypt">مدينة السادات · 6 أكتوبر · مصر</span>
+      <span class="footer__loc" data-en="Sadat City · 6th of October · Egypt">مدينة السادات · 6 أكتوبر · مصر</span>
+      <span class="footer__rights" data-en="© 2026 IS BUILT. All rights reserved.">© 2026 IS BUILT. كل الحقوق محفوظة.</span>
     </div>
   </div>
 </footer>
 
 <script src="assets/js/config.js"></script>
 <script src="assets/js/visit-config.js"></script>
+<script src="assets/js/social.js" defer></script>
 <script src="assets/js/visit.js" defer></script>
 </body>
 </html>

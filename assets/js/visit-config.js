@@ -7,14 +7,6 @@
 
 const ISB_VISIT = {
 
-  /* ---------- وحدات الكميات / QUANTITY UNITS ---------- */
-  units: {
-    m2:    { ar: "م²",       en: "m²" },
-    count: { ar: "عدد",      en: "pcs" },
-    ml:    { ar: "متر طول",  en: "m" },
-    point: { ar: "نقطة",     en: "pts" }
-  },
-
   /* ---------- نطاق التعاقد / CONTRACT SCOPE ---------- */
   scope: [
     { v: "full",       ar: "تنفيذ متكامل", en: "Full execution",
@@ -81,75 +73,69 @@ const ISB_VISIT = {
   ],
 
   /* ---------- بنود التشطيب / FINISHING WORK ITEMS ----------
-     id      : مفتاح داخلي
-     unit    : m2 | count | ml | point
-     spec    : اختياري — قائمة اختيار واحدة لكل بند
-     note    : true لو محتاج خانة وصف حر
+     البند بيتعلّم أو لأ — مفيش كميات. الاسم بلغة العميل مش لغة الصنايعية.
+     spec اختياري: بس الاختيارات اللي العميل هو اللي بيقررها (خامة، مستوى، شكل).
+     note: true بتضيف خانة «تفاصيل مختصرة» لو البند محتاج توضيح.
      ------------------------------------------- */
   items: [
-    { id: "masonry", ar: "أعمال مباني وتعديلات معمارية", en: "Masonry & layout alterations", unit: "m2", note: true },
-    { id: "plumbing_rough", ar: "تأسيس السباكة", en: "Plumbing first fix", unit: "point",
-      spec: { ar: "نظام التأسيس", en: "Piping route", opts: [
-        { ar: "دفن في الحوائط", en: "Buried in walls" },
-        { ar: "خارجي (ظاهر)", en: "Surface mounted" },
-        { ar: "مختلط", en: "Mixed" } ] } },
-    { id: "elec_rough", ar: "تأسيس الكهرباء", en: "Electrical first fix", unit: "point",
-      spec: { ar: "المستوى المطلوب", en: "Level", opts: [
-        { ar: "أساسي", en: "Basic" },
-        { ar: "سمارت هوم", en: "Smart home" },
-        { ar: "داتا وكاميرات", en: "Data & cameras" } ] } },
-    { id: "hvac", ar: "تأسيس التكييفات (فريون وصرف)", en: "A/C first fix (pipes & drainage)", unit: "count", note: true },
-    { id: "windows", ar: "شبابيك وأبواب خارجية", en: "Windows & external doors", unit: "count",
-      spec: { ar: "نوع القطاع", en: "Frame type", opts: [
+    { id: "masonry", ar: "فتح وقفل حوائط وتعديل التقسيم", en: "Moving or closing walls, changing the layout", note: true },
+    { id: "plumbing_rough", ar: "تأسيس مواسير المياه والصرف", en: "New water and drainage pipes" },
+    { id: "elec_rough", ar: "تأسيس الكهرباء", en: "New electrical wiring",
+      spec: { ar: "نوع الكهرباء", en: "Electrical level", opts: [
+        { ar: "عادية", en: "Standard" },
+        { ar: "سمارت هوم", en: "Smart home" } ] } },
+    { id: "hvac", ar: "تجهيز مواسير التكييف", en: "A/C piping and drainage", note: true },
+    { id: "windows", ar: "شبابيك وأبواب البلكونة", en: "Windows and balcony doors",
+      spec: { ar: "الخامة", en: "Material", opts: [
         { ar: "ألوميتال", en: "Aluminium" },
         { ar: "UPVC", en: "UPVC" },
         { ar: "خشب", en: "Timber" } ] } },
-    { id: "plaster", ar: "بياض محارة ومصيص", en: "Plastering & rendering", unit: "m2" },
-    { id: "gypsum", ar: "جبسمبورد وأسقف معلقة", en: "Gypsum & suspended ceilings", unit: "m2",
-      spec: { ar: "نوع التصميم", en: "Design type", opts: [
+    { id: "plaster", ar: "محارة وتجليس الحوائط والأسقف", en: "Plastering walls and ceilings" },
+    { id: "gypsum", ar: "أسقف جبس بورد", en: "Gypsum board ceilings",
+      spec: { ar: "الشكل", en: "Style", opts: [
         { ar: "فلات", en: "Flat" },
-        { ar: "بيت نور", en: "Cove lighting" },
+        { ar: "بيت نور", en: "With cove lighting" },
         { ar: "الاتنين مع بعض", en: "Both" } ] } },
-    { id: "doors", ar: "أبواب داخلية", en: "Internal doors", unit: "count",
+    { id: "doors", ar: "أبواب الغرف", en: "Room doors",
       spec: { ar: "النوع", en: "Type", opts: [
         { ar: "جاهزة", en: "Ready-made" },
-        { ar: "عمولة نجارة", en: "Custom joinery" } ] } },
-    { id: "paint", ar: "دهانات", en: "Painting", unit: "m2",
-      spec: { ar: "نظام الدهان", en: "Paint system", opts: [
-        { ar: "تأسيس وتشطيب اقتصادي", en: "Standard primer & topcoat" },
+        { ar: "تفصيل نجارة", en: "Made to order" } ] } },
+    { id: "paint", ar: "دهان الحوائط والأسقف", en: "Painting walls and ceilings",
+      spec: { ar: "مستوى الدهان", en: "Paint grade", opts: [
+        { ar: "اقتصادي", en: "Standard" },
         { ar: "جوتن", en: "Jotun" },
         { ar: "GLC", en: "GLC" } ] } },
-    { id: "wall_decor", ar: "ديكورات جدارية وورق حائط", en: "Wall decor & wallpaper", unit: "m2", note: true },
-    { id: "floor_ceramic", ar: "سيراميك وبورسلين الأرضيات", en: "Floor ceramic & porcelain", unit: "m2",
+    { id: "wall_decor", ar: "ديكورات وورق حائط", en: "Wall decor and wallpaper", note: true },
+    { id: "floor_ceramic", ar: "أرضيات سيراميك أو بورسلين", en: "Ceramic or porcelain floors",
       spec: { ar: "المقاس", en: "Size", opts: [
         { ar: "60×60", en: "60×60" },
         { ar: "60×120", en: "60×120" },
         { ar: "أكبر من كده", en: "Larger" } ] } },
-    { id: "wall_ceramic", ar: "سيراميك الحوائط (حمامات ومطبخ)", en: "Wall ceramic (baths & kitchen)", unit: "m2",
+    { id: "wall_ceramic", ar: "سيراميك حوائط الحمامات والمطبخ", en: "Wall tiles for bathrooms and kitchen",
       spec: { ar: "المقاس", en: "Size", opts: [
         { ar: "30×60", en: "30×60" },
         { ar: "30×75", en: "30×75" },
         { ar: "60×120", en: "60×120" } ] } },
-    { id: "kitchen_marble", ar: "رخام المطبخ (كونتر ووزر)", en: "Kitchen counter & backsplash", unit: "ml",
+    { id: "kitchen_marble", ar: "سطح المطبخ (رخام أو جرانيت)", en: "Kitchen counter top",
       spec: { ar: "الخامة", en: "Material", opts: [
-        { ar: "جرانيت أسود", en: "Black granite" },
+        { ar: "جرانيت", en: "Granite" },
         { ar: "كوارتز", en: "Quartz" },
         { ar: "رخام", en: "Marble" } ] } },
-    { id: "floor_marble", ar: "رخام الأرضيات والعتب", en: "Floor marble & thresholds", unit: "ml" },
-    { id: "sanitary", ar: "أطقم صحية وتشطيب سباكة", en: "Sanitary ware & plumbing final", unit: "count",
+    { id: "floor_marble", ar: "رخام الأرضيات ومداخل الغرف", en: "Marble floors and room thresholds" },
+    { id: "sanitary", ar: "تركيب الأدوات الصحية", en: "Fitting sanitary ware",
       spec: { ar: "الماركة", en: "Brand", opts: [
         { ar: "إيديال ستاندرد", en: "Ideal Standard" },
         { ar: "دورافيت", en: "Duravit" },
         { ar: "سانيبيور", en: "Sanipure" },
         { ar: "أخرى (تتحدد في الزيارة)", en: "Other (decide on site)" } ] } },
-    { id: "elec_finish", ar: "تشطيب الكهرباء والإضاءة", en: "Electrical final & lighting", unit: "point",
-      spec: { ar: "المفاتيح", en: "Switches", opts: [
+    { id: "elec_finish", ar: "تركيب المفاتيح والإضاءة", en: "Switches and lighting",
+      spec: { ar: "نوع المفاتيح", en: "Switch brand", opts: [
         { ar: "شنايدر", en: "Schneider" },
         { ar: "فينوس", en: "Venus" },
         { ar: "بيانو", en: "Piano" } ] } },
-    { id: "kitchen", ar: "مطبخ (تصميم وتنفيذ)", en: "Kitchen (design & build)", unit: "ml", note: true },
-    { id: "joinery", ar: "نجارة ودريسينج", en: "Wardrobes & joinery", unit: "count", note: true },
-    { id: "ac_units", ar: "توريد وتركيب تكييفات", en: "A/C supply & install", unit: "count" },
-    { id: "cleaning", ar: "تنظيف بعد التشطيب", en: "Post-construction cleaning", unit: "m2" }
+    { id: "kitchen", ar: "تصميم وتنفيذ المطبخ", en: "Kitchen design and build", note: true },
+    { id: "joinery", ar: "دواليب ودريسنج", en: "Wardrobes and dressing units", note: true },
+    { id: "ac_units", ar: "توريد وتركيب التكييفات", en: "A/C supply and install" },
+    { id: "cleaning", ar: "تنظيف بعد التشطيب", en: "Cleaning after the works" }
   ]
 };

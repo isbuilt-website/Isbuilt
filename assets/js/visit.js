@@ -26,7 +26,7 @@
     items: {}
   };
   (V.items || []).forEach(function (it) {
-    S.items[it.id] = { on: false, qty: '', spec: '', note: '' };
+    S.items[it.id] = { on: false, spec: '', note: '' };
   });
 
   /* =================================================================
@@ -60,6 +60,8 @@
     document.title = isEn()
       ? 'Request a site visit & preliminary estimate — IS BUILT'
       : 'طلب زيارة ومقايسة أولية — IS BUILT';
+
+    if (window.ISB_socialRender) { window.ISB_socialRender(); }
   }
 
   /* =================================================================
@@ -70,6 +72,17 @@
     if (d.indexOf('00') === 0) { d = d.slice(2); }
     if (d.charAt(0) === '0') { d = '20' + d.slice(1); }
     return '+' + d;
+  }
+  function hasEmail() { return !!(ISB.email && String(ISB.email).indexOf('@') > 0); }
+  function mailHref(subject, body) {
+    var h = 'mailto:' + ISB.email;
+    var q = [];
+    if (subject) q.push('subject=' + encodeURIComponent(subject));
+    if (body) q.push('body=' + encodeURIComponent(body));
+    return q.length ? h + '?' + q.join('&') : h;
+  }
+  function mailSubject() {
+    return isEn() ? 'Site visit request — IS BUILT' : 'طلب زيارة موقع — IS BUILT';
   }
   function waHref(text) {
     var base = 'https://wa.me/' + String(ISB.whatsapp).replace(/\D/g, '');
@@ -120,6 +133,35 @@
     fillSelect($('#cond'), V.conditions || [], 'اختر الحالة', 'Choose condition', true);
     fillSelect($('#rooms'), V.rooms || [], 'اختر التقسيم', 'Choose layout', true);
     fillSelect($('#baths'), V.bathrooms || [], 'اختر العدد', 'Choose number', true);
+  }
+
+  function buildDateOptions() {
+    var sel = $('#date');
+    if (!sel) return;
+    var cur = sel.value;
+    sel.innerHTML = '';
+    var o0 = document.createElement('option');
+    o0.value = '';
+    o0.textContent = isEn() ? 'Any day that suits you' : 'أي ميعاد يناسبكم';
+    sel.appendChild(o0);
+
+    var fmt;
+    try {
+      fmt = new Intl.DateTimeFormat(isEn() ? 'en-GB' : 'ar-EG-u-nu-latn',
+        { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    } catch (e) { fmt = null; }
+
+    var base = new Date();
+    base.setHours(12, 0, 0, 0);
+    for (var i = 1; i <= 90; i++) {
+      var d = new Date(base.getTime() + i * 86400000);
+      var iso = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      var o = document.createElement('option');
+      o.value = iso;
+      o.textContent = fmt ? fmt.format(d) : iso;
+      sel.appendChild(o);
+    }
+    if (cur) { sel.value = cur; }
   }
 
   function choiceCard(name, value, title, desc, checked, type) {
@@ -193,7 +235,6 @@
     box.innerHTML = '';
     (V.items || []).forEach(function (it, i) {
       var st = S.items[it.id];
-      var unit = txt(V.units[it.unit] || { ar: '', en: '' });
       var row = document.createElement('div');
       row.className = 'item' + (st.on ? ' on' : '');
       row.setAttribute('data-id', it.id);
@@ -202,43 +243,34 @@
         '<div class="item__row" data-act="toggle">' +
           '<span class="item__chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span>' +
           '<span class="item__name">' + (i + 1) + '. ' + txt(it) + '</span>' +
-          '<span class="item__qty" data-qtybadge></span>' +
         '</div>';
 
-      var body = '<div class="item__body"' + (st.on ? '' : ' hidden') + '>' +
-          '<div class="field">' +
-            '<label>' + t('الكمية', 'Quantity') + '</label>' +
-            '<div class="qtywrap">' +
-              '<input type="number" min="0" step="1" inputmode="numeric" data-k="qty" value="' + (st.qty || '') + '" placeholder="0">' +
-              '<span class="unit">' + unit + '</span>' +
-            '</div>' +
-          '</div>';
-
-      if (it.spec) {
-        body += '<div class="field"><label>' + txt(it.spec) + '</label><select data-k="spec">';
-        body += '<option value="">' + t('اختر', 'Choose') + '</option>';
-        (it.spec.opts || []).forEach(function (o, oi) {
-          body += '<option value="' + oi + '"' + (String(st.spec) === String(oi) ? ' selected' : '') + '>' + txt(o) + '</option>';
-        });
-        body += '</select></div>';
-      } else if (it.note) {
-        body += '<div class="field"><label>' + t('تفاصيل مختصرة', 'Short details') + '</label>' +
-                '<input type="text" data-k="note" value="' + (st.note || '').replace(/"/g, '&quot;') + '" placeholder="' +
-                t('مثال: فتح مطبخ أمريكان', 'e.g. open up the kitchen') + '"></div>';
+      var body = '';
+      if (it.spec || it.note) {
+        body = '<div class="item__body"' + (st.on ? '' : ' hidden') + '>';
+        if (it.spec) {
+          body += '<div class="field"><label>' + txt(it.spec) + '</label><select data-k="spec">';
+          body += '<option value="">' + t('اختر', 'Choose') + '</option>';
+          (it.spec.opts || []).forEach(function (o, oi) {
+            body += '<option value="' + oi + '"' + (String(st.spec) === String(oi) ? ' selected' : '') + '>' + txt(o) + '</option>';
+          });
+          body += '</select></div>';
+        }
+        if (it.note) {
+          body += '<div class="field"><label>' + t('تفاصيل مختصرة (اختياري)', 'Short details (optional)') + '</label>' +
+                  '<input type="text" data-k="note" value="' + (st.note || '').replace(/"/g, '&quot;') + '" placeholder="' +
+                  t('مثال: فتح المطبخ على الريسبشن', 'e.g. open the kitchen to the living room') + '"></div>';
+        }
+        body += '</div>';
       }
-      if (it.spec && it.note) {
-        body += '<div class="field full"><label>' + t('تفاصيل مختصرة', 'Short details') + '</label>' +
-                '<input type="text" data-k="note" value="' + (st.note || '').replace(/"/g, '&quot;') + '"></div>';
-      }
-      body += '</div>';
 
       row.innerHTML = head + body;
       box.appendChild(row);
     });
-    syncItemBadges();
+    syncItems();
   }
 
-  function syncItemBadges() {
+  function syncItems() {
     var n = 0;
     (V.items || []).forEach(function (it) {
       var st = S.items[it.id];
@@ -248,11 +280,6 @@
       row.classList.toggle('on', !!st.on);
       var body = $('.item__body', row);
       if (body) { if (st.on) { body.removeAttribute('hidden'); } else { body.setAttribute('hidden', ''); } }
-      var badge = $('[data-qtybadge]', row);
-      if (badge) {
-        var unit = txt(V.units[it.unit] || { ar: '', en: '' });
-        badge.textContent = (st.on && st.qty) ? (st.qty + ' ' + unit) : (st.on ? t('مختار', 'Selected') : '');
-      }
     });
     var cnt = $('#itemCount');
     if (cnt) cnt.textContent = isEn() ? (n + ' selected') : (n + ' بند مختار');
@@ -266,8 +293,6 @@
     (list || []).forEach(function (o) { if (o.v === v) { out = o; } });
     return out;
   }
-
-  function unitOf(it) { return txt(V.units[it.unit] || { ar: '', en: '' }); }
 
   function updateSummary() {
     var scopeRow = findRow(V.scope, S.scope);
@@ -309,10 +334,8 @@
     if (list) {
       list.innerHTML = '';
       chosen.forEach(function (it) {
-        var st = S.items[it.id];
         var li = document.createElement('li');
-        var right = st.qty ? (st.qty + ' ' + unitOf(it)) : t('بدون كمية', 'no qty');
-        li.innerHTML = '<span>' + txt(it) + '</span><span>' + right + '</span>';
+        li.textContent = txt(it);
         list.appendChild(li);
       });
     }
@@ -347,7 +370,7 @@
     var name = $('#name').value.trim();
     var phone = normalizePhone($('#phone').value);
     var gov = selText('gov');
-    var dateVal = $('#date').value || '';
+    var dateVal = selText('date');
     var notes = $('#notes').value.trim();
     var place = $('#place').value.trim();
     var floor = $('#floor').value.trim();
@@ -411,7 +434,6 @@
       chosen.forEach(function (it, i) {
         var st = S.items[it.id];
         var parts = [];
-        if (st.qty) parts.push(st.qty + ' ' + unitOf(it));
         if (st.spec !== '' && st.spec != null && it.spec && it.spec.opts && it.spec.opts[st.spec]) {
           parts.push(txt(it.spec.opts[st.spec]));
         }
@@ -468,6 +490,11 @@
     box.removeAttribute('hidden');
     $('#preview').textContent = msg;
     $('#waLink').href = waHref(msg);
+    var mail = $('#mailLink');
+    if (mail) {
+      if (hasEmail()) { mail.hidden = false; mail.href = mailHref(mailSubject(), msg); }
+      else { mail.hidden = true; }
+    }
   }
 
   function send() {
@@ -555,7 +582,7 @@
         if (!act) return;
         var id = row.getAttribute('data-id');
         S.items[id].on = !S.items[id].on;
-        syncItemBadges();
+        syncItems();
         updateSummary();
       });
       items.addEventListener('input', function (e) {
@@ -565,7 +592,7 @@
         if (!k) return;
         var id = row.getAttribute('data-id');
         S.items[id][k] = e.target.value;
-        syncItemBadges();
+        syncItems();
         updateSummary();
       });
       items.addEventListener('change', function (e) {
@@ -574,7 +601,7 @@
         var k = e.target.getAttribute('data-k');
         if (!k) return;
         S.items[row.getAttribute('data-id')][k] = e.target.value;
-        syncItemBadges();
+        syncItems();
         updateSummary();
       });
     }
@@ -583,14 +610,14 @@
     if (allBtn) {
       allBtn.addEventListener('click', function () {
         (V.items || []).forEach(function (it) { S.items[it.id].on = true; });
-        syncItemBadges(); updateSummary();
+        syncItems(); updateSummary();
       });
     }
     var noneBtn = $('#noneBtn');
     if (noneBtn) {
       noneBtn.addEventListener('click', function () {
         (V.items || []).forEach(function (it) { S.items[it.id].on = false; });
-        syncItemBadges(); updateSummary();
+        syncItems(); updateSummary();
       });
     }
 
@@ -673,6 +700,7 @@
   function renderAll() {
     applyText();
     buildSelects();
+    buildDateOptions();
     buildChoices();
     buildItems();
     togglePricing();
@@ -711,14 +739,19 @@
     initDrawer();
     bindEvents();
     initMbar();
+    var alt = $('#formAlt');
+    if (alt) { if (hasEmail()) { alt.hidden = false; } else { alt.hidden = true; } }
+    var emailBtn = $('#emailBtn');
+    if (emailBtn && hasEmail()) {
+      emailBtn.addEventListener('click', function () {
+        if (!validate()) { return; }
+        var msg = composeMessage();
+        showResult(msg);
+        window.location.href = mailHref(mailSubject(), msg);
+      });
+    }
     var tel = intlPhone();
     $$('a[href^="tel:"]').forEach(function (a) { a.href = 'tel:' + tel; });
-    var dateEl = $('#date');
-    if (dateEl) {
-      var d = new Date();
-      var iso = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-      dateEl.min = iso;
-    }
   }
 
   if (document.readyState === 'loading') {

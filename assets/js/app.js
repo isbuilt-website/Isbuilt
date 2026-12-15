@@ -40,6 +40,7 @@
       : 'IS BUILT — تصميم داخلي وتشطيبات ومقاولات في مصر';
 
     setContactLinks(lang);
+    if (window.ISB_socialRender) { window.ISB_socialRender(); }
   }
 
   /* ---------------------------------------------------------------
