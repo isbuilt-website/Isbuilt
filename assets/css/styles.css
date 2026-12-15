@@ -436,3 +436,15 @@ html[lang="ar"] .social__label{letter-spacing:0;font-size:11.5px;font-weight:500
 .footer .social__link{width:34px;height:34px;color:rgba(226,198,141,.72)}
 .footer .social__link svg{width:16px;height:16px}
 .footer .social__link:hover,.footer .social__link:focus-visible{color:#fff}
+
+/* ---------- careers band (homepage) ---------- */
+.cband{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(26px,3.4vw,40px) 0}
+.cband__in{display:flex;align-items:center;justify-content:space-between;gap:clamp(18px,3vw,44px);flex-wrap:wrap}
+.cband__txt{display:flex;flex-direction:column;gap:10px}
+.cband__line{font-size:clamp(15px,1.5vw,17.5px);line-height:1.6;color:var(--ink);max-width:56ch}
+html[lang="en"] .cband__line{font-size:clamp(15px,1.4vw,17px)}
+.cband .btn{flex:none}
+@media (max-width:720px){
+  .cband__in{gap:18px}
+  .cband .btn{width:100%}
+}
