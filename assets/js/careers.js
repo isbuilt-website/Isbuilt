@@ -6,7 +6,7 @@
   var $  = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
   var LANG_KEY = 'isbuilt-lang';
-  var C = (typeof ISB_CAREERS !== 'undefined') ? ISB_CAREERS : { disciplines: [], roles: [], exp: [] };
+  var C = (typeof ISB_CAREERS !== 'undefined') ? ISB_CAREERS : { disciplines: [], roles: [], engineeringDisciplines: [], exp: [] };
   var lang = 'ar';
 
   function isEn() { return lang === 'en'; }
@@ -130,6 +130,20 @@
       });
       role.value = cur || '';
     }
+    var discipline = $('#discipline');
+    if (discipline) {
+      var current = discipline.value;
+      discipline.innerHTML = '';
+      var placeholder = document.createElement('option');
+      placeholder.value = ''; placeholder.textContent = t('اختار التخصص', 'Choose the discipline');
+      discipline.appendChild(placeholder);
+      (C.engineeringDisciplines || []).forEach(function (r) {
+        var o = document.createElement('option');
+        o.value = r.v; o.textContent = txt(r);
+        discipline.appendChild(o);
+      });
+      discipline.value = current || '';
+    }
     var exp = $('#exp');
     if (exp) {
       var cur2 = exp.value;
@@ -160,11 +174,17 @@
     var phone = normalizePhone($('#phone').value);
     var email = $('#email').value.trim();
     var role = $('#role').value;
+    var discipline = $('#discipline');
 
     if (name.length < 3) { setErr('name', true); ok = false; first = first || $('#name'); missing.push(t('الاسم', 'name')); } else { setErr('name', false); }
     if (!validPhone(phone)) { setErr('phone', true); ok = false; first = first || $('#phone'); missing.push(t('رقم موبايل صحيح', 'a valid mobile number')); } else { setErr('phone', false); }
     if (email && !validEmail(email)) { setErr('email', true); ok = false; first = first || $('#email'); missing.push(t('إيميل صحيح', 'a valid email')); } else { setErr('email', false); }
     if (!role) { setErr('role', true); ok = false; first = first || $('#role'); missing.push(t('الوظيفة', 'the role')); } else { setErr('role', false); }
+
+    if (discipline) {
+      if (!discipline.value) { setErr('discipline', true); ok = false; first = first || discipline; missing.push(t('التخصص الهندسي', 'engineering discipline')); }
+      else { setErr('discipline', false); }
+    }
 
     var box = $('#formErr');
     if (box) {
@@ -187,6 +207,8 @@
     var email = $('#email').value.trim();
     var city  = $('#city').value.trim();
     var role  = findRow(C.roles, $('#role').value);
+    var discipline = $('#discipline');
+    var chosenDiscipline = discipline && findRow(C.engineeringDisciplines, discipline.value);
     var exp   = findRow(C.exp, $('#exp').value);
     var notes = $('#notes').value.trim();
 
@@ -202,6 +224,7 @@
     lines.push('');
     lines.push(L ? '*2. The role*' : '*٢. الوظيفة*');
     lines.push('• ' + (L ? 'Applied for: ' : 'الوظيفة: ') + (role ? txt(role) : dash));
+    if (chosenDiscipline) lines.push('• ' + (L ? 'Engineering discipline: ' : 'التخصص الهندسي: ') + txt(chosenDiscipline));
     lines.push('• ' + (L ? 'Experience: ' : 'سنين الخبرة: ') + (exp ? txt(exp) : dash));
 
     lines.push('');
@@ -268,6 +291,14 @@
   function bindEvents() {
     var f = $('#careersForm');
     if (f) {
+      f.addEventListener('formdata', function (e) {
+        var field = $('#discipline');
+        var selection = field && findRow(C.engineeringDisciplines, field.value);
+        if (selection) {
+          e.formData.delete(field.name);
+          e.formData.set(t('التخصص الهندسي', 'Engineering discipline'), txt(selection));
+        }
+      });
       f.addEventListener('submit', function (e) {
         if (!validate() || !checkFile() || !formAction()) { e.preventDefault(); return; }
         var next = $('#nextUrl');
@@ -297,7 +328,7 @@
     }
 
 
-    ['name', 'phone', 'email', 'role'].forEach(function (id) {
+    ['name', 'phone', 'email', 'role', 'discipline'].forEach(function (id) {
       var el = $('#' + id);
       if (el) {
         el.addEventListener('input', function () { setErr(id, false); });
