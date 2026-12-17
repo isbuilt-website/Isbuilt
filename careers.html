@@ -10,11 +10,11 @@
 <meta property="og:description" content="مهندسين وفنيين في التصميم والإنشائي والمكتب الفني والإشراف والتشطيبات وBIM والتخطيط.">
 <meta property="og:image" content="assets/img/logo.jpg">
 <meta property="og:type" content="website">
-<link rel="icon" href="assets/img/favicon.png?v=20261217c" type="image/png">
-<link rel="apple-touch-icon" href="assets/img/favicon.png?v=20261217c">
-<link rel="stylesheet" href="assets/css/styles.css?v=20261217c">
-<link rel="stylesheet" href="assets/css/visit.css?v=20261217c">
-<link rel="stylesheet" href="assets/css/careers.css?v=20261217c">
+<link rel="icon" href="assets/img/favicon.png?v=20261217d" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/favicon.png?v=20261217d">
+<link rel="stylesheet" href="assets/css/styles.css?v=20261217d">
+<link rel="stylesheet" href="assets/css/visit.css?v=20261217d">
+<link rel="stylesheet" href="assets/css/careers.css?v=20261217d">
 <script>
 (function(){
   var l='ar', fromUrl=false;
@@ -39,7 +39,7 @@
 <header class="header">
   <div class="wrap header__inner">
     <a class="brand" href="index.html" aria-label="IS BUILT">
-      <img src="assets/img/logo-mark-128.png?v=20261217c" alt="شعار IS BUILT" width="42" height="42">
+      <img src="assets/img/logo-mark-128.png?v=20261217d" alt="شعار IS BUILT" width="42" height="42">
       <span class="brand__txt">
         <span class="brand__name">IS BUILT</span>
         <span class="brand__sub" data-en="Interior · Finishing · Construction">ديكور · تشطيبات · مقاولات</span>
@@ -116,6 +116,42 @@
 <!-- ================= BODY ================= -->
 <div class="vbody" id="form">
   <div class="wrap careers-layout">
+
+    <!-- open application -->
+    <section class="join-card" id="join-us" aria-labelledby="join-title">
+      <div class="join-card__head">
+        <div>
+          <p class="eyebrow" data-en="Open application">تقديم مفتوح</p>
+          <h2 id="join-title" data-en="Future openings">فرص العمل القادمة</h2>
+          <p class="join-card__intro" id="joinIntro" data-en="Send us your CV now and we’ll keep it on file for the next opening.">ابعت سيرتك الذاتية دلوقتي، وهنحتفظ بيها لفرص العمل القادمة.</p>
+        </div>
+        <button class="btn btn--gold join-card__toggle" id="joinToggle" type="button" aria-expanded="false" aria-controls="joinForm">
+          <span data-en="Join us">انضم إلينا</span>
+        </button>
+      </div>
+      <form id="joinForm" class="join-card__form" action="https://formsubmit.co/isbuiltofficial@gmail.com" method="POST" enctype="multipart/form-data" hidden novalidate>
+        <input type="hidden" name="_subject" value="Open application | IS BUILT">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" id="joinNext" value="https://isbuilt-website.github.io/Isbuilt/careers.html?joined=1#join-us">
+        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="field join-card__field">
+          <label for="joinCv"><span data-en="Upload your CV">ارفع سيرتك الذاتية</span> <span class="req" aria-hidden="true">*</span></label>
+          <div class="join-card__picker">
+            <input id="joinCv" name="attachment" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" aria-describedby="joinHint joinError" required>
+            <span class="join-card__pick" aria-hidden="true" data-en="Choose file">اختار ملف</span>
+            <span id="joinFileLabel" aria-hidden="true" data-en="No file selected">لسه ما اخترتش ملف</span>
+            <span id="joinFileName" dir="auto" aria-hidden="true" hidden></span>
+          </div>
+          <p id="joinHint" class="join-card__hint" data-en="PDF or Word, up to 10 MB. Include a current phone number or email in your CV.">PDF أو Word لحد 10 ميجا. اكتب رقم موبايل أو إيميل شغّال في السيرة الذاتية.</p>
+          <p class="join-card__error" id="joinError" role="alert" hidden></p>
+        </div>
+        <button class="btn btn--gold join-card__submit" type="submit" id="joinSubmit" data-en="Send CV">إرسال السيرة الذاتية</button>
+      </form>
+      <p class="join-card__success" id="joinSuccess" role="status" hidden>
+        <span class="join-card__check" aria-hidden="true">✓</span>
+        <span data-en="We will contact you as soon as a vacancy opens.">سيتم التواصل معك فوراً عند توفر أماكن شاغرة.</span>
+      </p>
+    </section>
 
     <!-- disciplines -->
     <section class="panel">
@@ -297,7 +333,7 @@
 <footer class="footer">
   <div class="wrap footer__inner">
     <div class="footer__brand">
-      <img src="assets/img/logo-mark-128.png?v=20261217c" alt="" width="34" height="34" loading="lazy">
+      <img src="assets/img/logo-mark-128.png?v=20261217d" alt="" width="34" height="34" loading="lazy">
       <b>IS BUILT</b>
     </div>
     <nav aria-label="روابط">
@@ -321,9 +357,9 @@
   </div>
 </footer>
 
-<script src="assets/js/config.js?v=20261217c"></script>
-<script src="assets/js/careers-config.js?v=20261217c"></script>
-<script src="assets/js/social.js?v=20261217c" defer></script>
-<script src="assets/js/careers.js?v=20261217c" defer></script>
+<script src="assets/js/config.js?v=20261217d"></script>
+<script src="assets/js/careers-config.js?v=20261217d"></script>
+<script src="assets/js/social.js?v=20261217d" defer></script>
+<script src="assets/js/careers.js?v=20261217d" defer></script>
 </body>
 </html>
