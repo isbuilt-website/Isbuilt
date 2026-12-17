@@ -30,3 +30,48 @@ html[lang="en"] .emaildone h4{font-family:var(--serif);font-weight:400;font-size
 .form__alt .btn{font-weight:700}
 .field input[type="file"]{padding:11px 12px;font-size:13px;background:#fff}
 html[lang="en"] .field input[type="file"]{font-size:12.5px}
+
+/* Open application */
+.join-card{
+  padding:clamp(21px,3.3vw,32px);margin-bottom:18px;scroll-margin-top:86px;
+  border-inline-start:3px solid var(--gold);background:var(--navy);color:var(--white);
+}
+.join-card__head{display:flex;align-items:center;justify-content:space-between;gap:20px 28px}
+.join-card .eyebrow{color:var(--gold-lt)}
+.join-card h2{font-size:clamp(1.3rem,2.4vw,1.65rem);margin-top:6px}
+html[lang="en"] .join-card h2{font-size:clamp(1.65rem,2.8vw,2rem)}
+.join-card__intro{max-width:56ch;margin-top:6px;font-size:.92rem;line-height:1.65;color:#f1e9dc}
+.join-card__toggle::after{content:"";width:5px;height:5px;margin-inline-start:4px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin-top:-3px}
+.join-card__toggle[aria-expanded="true"]::after{transform:rotate(225deg);margin-top:3px}
+.join-card__form{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:12px 20px;
+  border-top:1px solid var(--line-gold);margin-top:19px;padding-top:16px;
+}
+.join-card .join-card__field{margin:0}
+.join-card__field label{color:var(--white)}
+.join-card__field .req{color:var(--gold-lt)}
+.join-card__picker{
+  position:relative;display:flex;align-items:center;gap:12px;min-width:0;min-height:46px;
+  padding:6px 9px;border:1px solid var(--line-strong);background:var(--white);color:var(--navy);
+  font-size:.85rem;line-height:1.35;
+}
+.join-card__picker input[type="file"]{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.join-card__picker:focus-within{outline:2px solid var(--gold-lt);outline-offset:3px}
+.join-card__pick{flex:none;padding:6px 9px;border:1px solid var(--line-strong);background:var(--paper);font-weight:700}
+.join-card__picker #joinFileLabel{color:var(--muted)}
+.join-card__picker #joinFileName{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.join-card__submit{margin-top:25px}
+.join-card__hint,.join-card__error{margin-top:6px;font-size:.83rem;line-height:1.55}
+.join-card__hint{color:#f1e9dc}
+.join-card__error{color:#ffb4a4}
+.join-card button:focus-visible,.join-card input:focus-visible{outline:2px solid var(--gold-lt);outline-offset:3px}
+.join-card__success{
+  display:flex;align-items:center;gap:10px;color:var(--white);line-height:1.6;
+  padding-top:13px;margin-top:13px;border-top:1px solid var(--line-gold);
+}
+.join-card__check{color:var(--gold-lt);font-size:1.1rem;flex:none}
+@media (max-width:600px){
+  .join-card__head{flex-direction:column;align-items:stretch}
+  .join-card__form{grid-template-columns:minmax(0,1fr)}
+  .join-card__submit{margin-top:0}
+}
