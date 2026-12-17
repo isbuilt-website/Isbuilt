@@ -358,10 +358,80 @@
     setTimeout(function () { root.classList.remove('i18n-pending'); }, 300);
   }
 
+  function initOpenApplication() {
+    var form = $('#joinForm'), toggle = $('#joinToggle');
+    var input = $('#joinCv'), error = $('#joinError'), button = $('#joinSubmit');
+    var intro = $('#joinIntro'), success = $('#joinSuccess'), next = $('#joinNext');
+    if (!form || !toggle || !input || !error || !button || !intro || !success || !next) return;
+
+    var action = formAction();
+    if (action) form.setAttribute('action', action);
+    var returnTo = new URL(next.value);
+    if (new URLSearchParams(window.location.search).get('joined') === '1') {
+      intro.hidden = true;
+      toggle.hidden = true;
+      success.hidden = false;
+      return;
+    }
+
+    function showError(key) {
+      var messages = {
+        missing: ['اختار ملف السيرة الذاتية.', 'Choose your CV file.'],
+        type: ['ارفع ملف PDF أو Word.', 'Choose a PDF or Word file.'],
+        empty: ['الملف فاضي. اختار ملف السيرة الذاتية من جديد.', 'This file is empty. Choose your CV again.'],
+        size: ['الملف أكبر من 10 ميجا. اختار ملف أصغر.', 'This file is over 10 MB. Choose a smaller one.'],
+        unavailable: ['الإرسال مش متاح دلوقتي. جرّب مرة تانية بعد شوية.', 'CV upload is unavailable right now. Try again later.']
+      };
+      error.dataset.errorKey = key || '';
+      error.textContent = key ? t(messages[key][0], messages[key][1]) : '';
+      error.hidden = !key;
+      if (key) input.setAttribute('aria-invalid', 'true');
+      else input.removeAttribute('aria-invalid');
+    }
+
+    toggle.addEventListener('click', function () {
+      var open = form.hidden;
+      form.hidden = !open;
+      toggle.setAttribute('aria-expanded', String(open));
+      if (open) input.focus({ preventScroll: true });
+    });
+    input.addEventListener('change', function () {
+      showError('');
+      var file = input.files && input.files[0];
+      var example = $('#joinFileLabel'), chosen = $('#joinFileName');
+      if (example && chosen) {
+        example.hidden = !!file;
+        chosen.hidden = !file;
+        chosen.textContent = file ? file.name : '';
+      }
+    });
+    var langButton = $('#langBtn');
+    if (langButton) langButton.addEventListener('click', function () {
+      if (error.dataset.errorKey) showError(error.dataset.errorKey);
+      if (button.disabled) button.textContent = t('جاري الإرسال…', 'Sending…');
+    });
+    form.addEventListener('submit', function (e) {
+      var file = input.files && input.files[0];
+      var problem = !action ? 'unavailable' : !file ? 'missing' : !ALLOWED_FILE.test(file.name) ? 'type' : !file.size ? 'empty' : file.size > MAX_FILE_BYTES ? 'size' : '';
+      if (problem) {
+        e.preventDefault();
+        showError(problem);
+        input.focus({ preventScroll: true });
+        return;
+      }
+      showError('');
+      returnTo.searchParams.set('lang', lang);
+      next.value = returnTo.href;
+      button.disabled = true;
+      button.textContent = t('جاري الإرسال…', 'Sending…');
+    });
+  }
+
   function init() {
     initLang();
     initDrawer();
     bindEvents();
+    initOpenApplication();
     var f = $('#careersForm');
     if (f && formAction()) { f.setAttribute('action', formAction()); }
     if (/[?&]sent=1\b/.test(window.location.search)) { showSentState(); }
