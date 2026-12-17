@@ -17,9 +17,9 @@ window.ISB_CAREERS = {
     { ar: 'التشطيبات', en: 'Finishing',
       da: 'تنفيذ التشطيبات المعمارية والدهانات والنجارة والألوميتال.',
       de: 'Architectural finishing, paint, joinery and aluminium works.' },
-    { ar: 'BIM', en: 'BIM',
-      da: 'موديلات BIM للمنشأ والتنسيق بين التخصصات.',
-      de: 'BIM models for the structure and coordination between disciplines.' },
+    { ar: 'نمذجة معلومات المباني (BIM)', en: 'Building Information Modelling (BIM)',
+      da: 'نموذج إنشائي كامل للمبنى وتنسيق بين التخصصات قبل التنفيذ.',
+      de: 'A full structural model of the building and coordination between disciplines before construction.' },
     { ar: 'التخطيط والجداول الزمنية', en: 'Planning & scheduling',
       da: 'برامج زمنية ومتابعة تقدم المشروعات.',
       de: 'Project programmes and progress tracking.' }
@@ -29,10 +29,16 @@ window.ISB_CAREERS = {
     { v: 'tech',   ar: 'المكتب الفني', en: 'Technical office' },
     { v: 'site',   ar: 'الإشراف على التنفيذ', en: 'Site supervision' },
     { v: 'finish', ar: 'التشطيبات', en: 'Finishing' },
-    { v: 'bim',    ar: 'BIM', en: 'BIM' },
     { v: 'plan',   ar: 'التخطيط والجداول الزمنية', en: 'Planning & scheduling' },
     { v: 'intern', ar: 'تدريب', en: 'Internship' },
-    { v: 'other',  ar: 'تخصص تاني', en: 'Other' }
+    { v: 'other',  ar: 'وظيفة تانية', en: 'Other' }
+  ],
+  engineeringDisciplines: [
+    { v: 'civil', ar: 'مدني', en: 'Civil' },
+    { v: 'architecture', ar: 'معماري', en: 'Architectural' },
+    { v: 'electrical', ar: 'كهرباء', en: 'Electrical' },
+    { v: 'mechanical', ar: 'ميكانيكا', en: 'Mechanical' },
+    { v: 'other', ar: 'تخصص تاني', en: 'Other' }
   ],
   exp: [
     { v: 'lt1', ar: 'أقل من سنة', en: 'Less than a year' },
