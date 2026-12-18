@@ -12,8 +12,8 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/img/favicon.png?v=20261218e" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/favicon.png?v=20261218e">
-<link rel="stylesheet" href="assets/css/styles.css?v=20261218e">
-<link rel="stylesheet" href="assets/css/visit.css?v=20261218e">
+<link rel="stylesheet" href="assets/css/styles.css?v=20261219a">
+<link rel="stylesheet" href="assets/css/visit.css?v=20261219a">
 <script>
 (function(){
   var l='ar', fromUrl=false;
@@ -89,44 +89,246 @@
         <span data-en="Back to the site">رجوع للموقع</span>
       </a>
       <p class="eyebrow" data-en="Site visit · Preliminary estimate">زيارة موقع · مقايسة أولية</p>
-      <h1 class="display" data-en="Tell us about the unit and the work you want, and we come ready.">قولنا عن الوحدة والشغل اللي محتاجه، ونوصلك جاهزين.</h1>
-      <p class="lead vhero__lead" data-en="The more you fill in here, the closer the first estimate is. Nothing is stored on a server — the request is prepared as one WhatsApp message that you review and send.">
-        كل ما تملأ تفاصيل أكتر، كل ما المقايسة الأولى تبقى أقرب. مفيش بيانات بتتخزن على سيرفر — الطلب بيتجهز رسالة واتساب واحدة، انت تراجعها وتبعتها.
+      <h1 class="display" data-en="Seven short steps. Then we come to the unit.">سبع خطوات قصيرة. وبعدها بنيجي الوحدة.</h1>
+      <p class="lead vhero__lead" data-en="One question at a time, and nothing you write is lost if you stop halfway. Your details come last, the request leaves as one WhatsApp message you read before you send it, and we reply the same day.">
+        سؤال في كل خطوة، وأي حاجة بتكتبها بتفضل محفوظة لو قفلت الصفحة. بياناتك في الآخر، والطلب بيطلع رسالة واتساب واحدة بتقراها قبل ما تبعتها، وبنرد عليك في نفس اليوم.
       </p>
+      <ul class="vhero__facts">
+        <li data-en="About 3 minutes">حوالي 3 دقايق</li>
+        <li data-en="Free visit and first estimate">زيارة ومقايسة أولية مجانًا</li>
+        <li data-en="Same-day reply">رد في نفس اليوم</li>
+      </ul>
     </div>
-    <div class="vhero__steps">
+    <div class="vhero__deliver">
+      <p class="vhero__deliver-t" data-en="What you get back">اللي بيرجعلك</p>
       <div class="vstep">
         <b>01</b>
-        <p data-en="You fill the request: your details, contract scope, unit, and the work you need.">تملأ الطلب: بياناتك، نطاق التعاقد، الوحدة، والبنود اللي محتاجها.</p>
+        <p data-en="A reply on the same number, and a confirmed visit time.">رد على نفس الرقم، وميعاد زيارة مؤكد.</p>
       </div>
       <div class="vstep">
         <b>02</b>
-        <p data-en="We call you on WhatsApp to agree a time for the visit.">بنكلمك على واتساب ونحدد ميعاد الزيارة.</p>
+        <p data-en="An engineer at the unit with the drawings and the measurements.">مهندس في الوحدة ومعاه المخططات والمقاسات.</p>
       </div>
       <div class="vstep">
         <b>03</b>
-        <p data-en="We visit, measure, and send a written offer with price and duration.">بنزور ونقيس، ونبعتلك عرض مكتوب بالسعر والمدة.</p>
+        <p data-en="A written offer with the price and the duration.">عرض مكتوب بالسعر والمدة.</p>
       </div>
+      <p class="vhero__deliver-n" data-en="You set the time. We confirm it with you before we come.">الميعاد انت اللي تحدده، وبنأكده معاك قبل ما نيجي.</p>
     </div>
   </div>
 </section>
 
-<!-- ================= FORM ================= -->
+<!-- ================= WIZARD ================= -->
 <div class="vbody" id="form">
   <div class="wrap vlayout">
-    <form id="visitForm" novalidate>
+    <div class="wiz">
 
-      <!-- 1 -->
-      <section class="panel" id="p1">
-        <div class="panel__head">
-          <span class="panel__num">01</span>
+      <div class="wiz__draft" id="draftBar" hidden>
+        <p data-en="We kept what you wrote last time. Carry on from there.">حفظنا اللي كتبته آخر مرة. كمّل من هناك.</p>
+        <button type="button" id="draftReset" data-en="Start fresh">ابدأ من جديد</button>
+      </div>
+
+      <div class="wiz__bar">
+        <div class="wiz__meta">
+          <span class="wiz__count" id="wizStep">الخطوة 1 من 7</span>
+          <span class="wiz__label" id="wizLabel">الوحدة</span>
+        </div>
+        <div class="wiz__track" role="progressbar" aria-valuemin="1" aria-valuemax="7" aria-valuenow="1" id="wizBar"><span class="wiz__fill" id="wizFill"></span></div>
+        <p class="wiz__mini" id="wizMini" hidden></p>
+        <p class="wiz__save" id="wizSave"><span data-en="Saves as you type">بيتحفظ وانت بتكتب</span></p>
+      </div>
+
+      <form id="visitForm" novalidate>
+      <section class="step" id="s1" data-step="1" data-label-ar="الوحدة" data-label-en="The unit" aria-labelledby="s1t">
+        <div class="step__head">
+          <span class="step__num">01</span>
           <div>
-            <p class="panel__t" data-en="Your details">بياناتك</p>
-            <p class="panel__s" data-en="So we can reach you and agree the visit.">عشان نقدر نوصلك ونحدد الميعاد.</p>
+            <h2 class="step__t" id="s1t" data-en="Where is the unit?">الوحدة فين؟</h2>
+            <p class="step__s" data-en="The location, the project type and the floor. It is the first thing the engineer asks.">المكان ونوع المشروع والدور. ده أول حاجة المهندس بيسأل عنها.</p>
+          </div>
+          
+        </div>
+        <div class="step__body">
+<div class="grid2">
+          <div class="field" id="f-place">
+            <label for="place"><span data-en="Location (city / district / compound)">مكان الوحدة (المدينة / الحي / الكمبوند)</span> <span class="req">*</span></label>
+            <input id="place" name="place" type="text" placeholder="مثال: 6 أكتوبر — الحي المتميز" data-en-ph="e.g. 6th of October — Hay El Motamayez">
+            <p class="err" data-en="Tell us where the unit is.">اكتب مكان الوحدة.</p>
+          </div>
+          <div class="field">
+            <label for="type" data-en="Project type">نوع المشروع</label>
+            <select id="type" name="type"></select>
           </div>
         </div>
 
         <div class="grid2">
+          <div class="field">
+            <label for="floor" data-en="Floor">الدور</label>
+            <input id="floor" name="floor" type="text" placeholder="مثال: الثالث / أرضي" data-en-ph="e.g. third / ground">
+          </div>
+          <div class="field">
+            <label data-en="Working lift in the building?">أسانسير شغال في العمارة؟</label>
+            <div class="chips" id="liftChips"></div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label data-en="Utilities already connected">الخدمات الواصلة</label>
+          <div class="chips" id="utilChips"></div>
+        </div>
+        </div>
+        <div class="wiz__nav">
+          <p class="wiz__err" hidden></p>
+          <button type="button" class="btn btn--ghost wiz__back" data-back data-en="Back">السابق</button>
+          <button type="button" class="btn btn--gold wiz__next" data-next data-en="Next">التالي</button>
+          <span class="wiz__esc"><span data-en="Stuck on something?">واقف في حاجة؟</span> <a href="https://wa.me/201271179643" target="_blank" rel="noopener" data-en="Ask on WhatsApp">اسأل على واتساب</a></span>
+        </div>
+      </section>
+      <section class="step" id="s2" data-step="2" data-label-ar="المقاسات" data-label-en="Area" aria-labelledby="s2t">
+        <div class="step__head">
+          <span class="step__num">02</span>
+          <div>
+            <h2 class="step__t" id="s2t" data-en="How big is it, and how is it divided?">مساحتها وتقسيمها؟</h2>
+            <p class="step__s" data-en="The area, the current condition and the room count. These numbers make the first estimate close.">المساحة وحالة الاستلام وعدد الغرف. الأرقام دي بتخلي المقايسة الأولى قريبة.</p>
+          </div>
+          
+        </div>
+        <div class="step__body">
+<div class="field" id="f-area">
+          <label for="areaNum"><span data-en="Total area">المساحة الإجمالية</span> <span class="req">*</span></label>
+          <div class="area">
+            <input type="range" id="areaRange" min="30" max="1000" step="5" value="150" aria-label="المساحة">
+            <div class="area__val">
+              <input id="areaNum" type="number" inputmode="numeric" min="30" max="2000" step="1" value="150">
+              <span data-en="m²">م²</span>
+            </div>
+            <div class="area__scale"><span>30</span><span>250</span><span>500</span><span>1000+</span></div>
+          </div>
+          <p class="err" data-en="Enter the area in square metres.">اكتب المساحة بالمتر المربع.</p>
+        </div>
+
+        <div class="grid2">
+          <div class="field">
+            <label for="cond" data-en="Current condition">حالة الاستلام</label>
+            <select id="cond" name="cond"></select>
+          </div>
+          <div class="field">
+            <label for="rooms" data-en="Bedrooms &amp; living">عدد الغرف والريسبشن</label>
+            <select id="rooms" name="rooms"></select>
+          </div>
+        </div>
+
+        <div class="field" style="margin-bottom:0">
+          <label for="baths" data-en="Bathrooms">عدد الحمامات</label>
+          <select id="baths" name="baths"></select>
+        </div>
+        </div>
+        <div class="wiz__nav">
+          <p class="wiz__err" hidden></p>
+          <button type="button" class="btn btn--ghost wiz__back" data-back data-en="Back">السابق</button>
+          <button type="button" class="btn btn--gold wiz__next" data-next data-en="Next">التالي</button>
+          <span class="wiz__esc"><span data-en="Stuck on something?">واقف في حاجة؟</span> <a href="https://wa.me/201271179643" target="_blank" rel="noopener" data-en="Ask on WhatsApp">اسأل على واتساب</a></span>
+        </div>
+      </section>
+      <section class="step" id="s3" data-step="3" data-label-ar="البنود" data-label-en="Work items" aria-labelledby="s3t">
+        <div class="step__head">
+          <span class="step__num">03</span>
+          <div>
+            <h2 class="step__t" id="s3t" data-en="Everything is included. Remove what you do not need.">كل البنود داخلة. شيل اللي مش محتاجه.</h2>
+            <p class="step__s" data-en="Every item below starts included. Untick only what you do not want, and we price the rest. If you are unsure about one, leave it in and we go through it on the visit.">البنود كلها متعلمة من الأول. شيل بس اللي مش عايزه، والباقي بنحسبه في المقايسة. ولو مش متأكد من بند، سيبه متعلم ونراجعه معاك في الزيارة.</p>
+          </div>
+          
+        </div>
+        <div class="step__body">
+<div class="items" id="items"></div>
+        <div class="items__tools">
+          <button type="button" id="allBtn" data-en="Include all">ضمّن الكل</button>
+          <button type="button" id="noneBtn" data-en="Remove all">شيل الكل</button>
+          <span id="itemCount" data-en="0 included">0 بند مشمول</span>
+        </div>
+        </div>
+        <div class="wiz__nav">
+          <p class="wiz__err" hidden></p>
+          <button type="button" class="btn btn--ghost wiz__back" data-back data-en="Back">السابق</button>
+          <button type="button" class="btn btn--gold wiz__next" data-next data-en="Next">التالي</button>
+          <span class="wiz__esc"><span data-en="Stuck on something?">واقف في حاجة؟</span> <a href="https://wa.me/201271179643" target="_blank" rel="noopener" data-en="Ask on WhatsApp">اسأل على واتساب</a></span>
+        </div>
+      </section>
+      <section class="step" id="s4" data-step="4" data-label-ar="التعاقد" data-label-en="Contract" aria-labelledby="s4t">
+        <div class="step__head">
+          <span class="step__num">04</span>
+          <div>
+            <h2 class="step__t" id="s4t" data-en="Do we execute, or supervise only?">ننفذ ولا نشرف؟</h2>
+            <p class="step__s" data-en="The contract scope and how it is priced. Either way the price is written before the work starts.">نطاق التعاقد وطريقة المحاسبة. في الحالتين السعر بيتكتب قبل ما يبدأ الشغل.</p>
+          </div>
+          
+        </div>
+        <div class="step__body">
+<div class="choices choices--2" id="scopeChoices"></div>
+
+        <div id="pricingWrap" style="margin-top:18px">
+          <p class="panel__s" style="margin-bottom:10px" data-en="How would you like the execution priced?">نظام المحاسبة في التنفيذ يكون إزاي؟</p>
+          <div class="choices choices--2" id="pricingChoices"></div>
+        </div>
+
+        <div id="supNote" hidden style="margin-top:16px;padding:13px 15px;border:1px solid var(--line-gold);background:#FBF7EF">
+          <p style="font-size:12.5px;line-height:1.75;color:#3F4B57" data-en="With supervision only, the number of visits is agreed up front — one at the start, and one to sign off each item as it is finished. Execution and materials stay with your contractor.">
+            في الإشراف فقط، عدد الزيارات بيتفق عليه من الأول: زيارة في البداية، وزيارة لاستلام كل بند لما يخلص. التنفيذ والخامات بيفضلوا مع مقاولك.
+          </p>
+        </div>
+        </div>
+        <div class="wiz__nav">
+          <p class="wiz__err" hidden></p>
+          <button type="button" class="btn btn--ghost wiz__back" data-back data-en="Back">السابق</button>
+          <button type="button" class="btn btn--gold wiz__next" data-next data-en="Next">التالي</button>
+          <span class="wiz__esc"><span data-en="Stuck on something?">واقف في حاجة؟</span> <a href="https://wa.me/201271179643" target="_blank" rel="noopener" data-en="Ask on WhatsApp">اسأل على واتساب</a></span>
+        </div>
+      </section>
+      <section class="step" id="s5" data-step="5" data-label-ar="التصميم" data-label-en="3D" aria-labelledby="s5t">
+        <div class="step__head">
+          <span class="step__num">05</span>
+          <div>
+            <h2 class="step__t" id="s5t" data-en="Want to see it finished before it is built?">تحب تشوفها متشطبة قبل التنفيذ؟</h2>
+            <p class="step__s" data-en="Optional 3D design. If you do not need it, just move on.">تصميم 3D اختياري. لو مش محتاجه، عدّي الخطوة دي عادي.</p>
+          </div>
+          <span class="step__chip" data-en="Optional">اختياري</span>
+        </div>
+        <div class="step__body">
+<label class="toggle">
+          <input type="checkbox" id="d3on">
+          <span class="toggle__sw"></span>
+          <span class="toggle__txt">
+            <span data-en="Add 3D design">أضف تصميم 3D</span>
+            <small data-en="Furniture layout, lighting, colours and realistic views.">توزيع الأثاث، الإضاءة، الألوان، ولقطات واقعية.</small>
+          </span>
+        </label>
+
+        <div id="designPanel" hidden>
+          <div class="choices choices--2" id="designChoices" style="margin-bottom:16px"></div>
+          <div class="field" style="margin-bottom:8px">
+            <label data-en="Preferred interior style">الطراز المفضل</label>
+            <div class="chips" id="styleChips"></div>
+          </div>
+        </div>
+        </div>
+        <div class="wiz__nav">
+          <p class="wiz__err" hidden></p>
+          <button type="button" class="btn btn--ghost wiz__back" data-back data-en="Back">السابق</button>
+          <button type="button" class="btn btn--gold wiz__next" data-next data-en="Next">التالي</button>
+          <span class="wiz__esc"><span data-en="Stuck on something?">واقف في حاجة؟</span> <a href="https://wa.me/201271179643" target="_blank" rel="noopener" data-en="Ask on WhatsApp">اسأل على واتساب</a></span>
+        </div>
+      </section>
+      <section class="step" id="s6" data-step="6" data-label-ar="بياناتك" data-label-en="Your details" aria-labelledby="s6t">
+        <div class="step__head">
+          <span class="step__num">06</span>
+          <div>
+            <h2 class="step__t" id="s6t" data-en="How do we reach you, and when?">نوصل إزيك، وإمتى؟</h2>
+            <p class="step__s" data-en="Last step before the review. Your details go into the request only, and nothing is stored on a server.">آخر خطوة قبل المراجعة. بياناتك بتروح مع الطلب بس، ومفيش حاجة بتتخزن على سيرفر.</p>
+          </div>
+          
+        </div>
+        <div class="step__body">
+<div class="grid2">
           <div class="field" id="f-name">
             <label for="name"><span data-en="Full name">الاسم بالكامل</span> <span class="req">*</span></label>
             <input id="name" name="name" type="text" autocomplete="name" placeholder="مثال: أحمد محمود" data-en-ph="e.g. Ahmed Mahmoud">
@@ -156,172 +358,84 @@
           <label for="notes" data-en="Anything else we should know">أي حاجة تانية تحب نقولها</label>
           <textarea id="notes" name="notes" placeholder="مواعيد التواصل المناسبة، أو أي طلب خاص" data-en-ph="Best times to call, or any special request"></textarea>
         </div>
+        </div>
+        <div class="wiz__nav">
+          <p class="wiz__err" hidden></p>
+          <button type="button" class="btn btn--ghost wiz__back" data-back data-en="Back">السابق</button>
+          <button type="button" class="btn btn--gold wiz__next" data-next data-en="Next">التالي</button>
+          <span class="wiz__esc"><span data-en="Stuck on something?">واقف في حاجة؟</span> <a href="https://wa.me/201271179643" target="_blank" rel="noopener" data-en="Ask on WhatsApp">اسأل على واتساب</a></span>
+        </div>
       </section>
-
-      <!-- 2 -->
-      <section class="panel" id="p2">
-        <div class="panel__head">
-          <span class="panel__num">02</span>
+      <section class="step" id="s7" data-step="7" data-label-ar="المراجعة" data-label-en="Review" aria-labelledby="s7t">
+        <div class="step__head">
+          <span class="step__num">07</span>
           <div>
-            <p class="panel__t" data-en="Contract scope">نطاق التعاقد</p>
-            <p class="panel__s" data-en="Do you want us to execute the work, or supervise it only?">عايزنا ننفذ الشغل، ولا نشرف عليه بس؟</p>
+            <h2 class="step__t" id="s7t" data-en="Check the request, then it goes to WhatsApp.">راجع الطلب، وبعده يطلع على واتساب.</h2>
+            <p class="step__s" data-en="Each line below takes you back to its step if something needs changing.">كل سطر تحت بترجع منه للخطوة بتاعته لو فيه حاجة تتغير.</p>
+          </div>
+          
+        </div>
+        <div class="step__body">
+        <div class="review" id="review">
+          <ul class="review__list">
+            <li><a href="#" data-goto="1"><b data-en="The unit">الوحدة</b><span id="rvUnit" class="is-empty" data-en="Not filled yet">لسه</span></a></li>
+            <li><a href="#" data-goto="2"><b data-en="Area &amp; rooms">المساحة والتقسيم</b><span id="rvArea" class="is-empty" data-en="Not filled yet">لسه</span></a></li>
+            <li><a href="#" data-goto="3"><b data-en="Work items">البنود</b><span id="rvItems" class="is-empty" data-en="Not filled yet">لسه</span></a></li>
+            <li><a href="#" data-goto="4"><b data-en="Contract">التعاقد</b><span id="rvScope" class="is-empty" data-en="Not filled yet">لسه</span></a></li>
+            <li><a href="#" data-goto="5"><b data-en="3D design">التصميم</b><span id="rv3d" class="is-empty" data-en="Not filled yet">لسه</span></a></li>
+            <li><a href="#" data-goto="6"><b data-en="Your details">بياناتك</b><span id="rvContact" class="is-empty" data-en="Not filled yet">لسه</span></a></li>
+            <li><a href="#" data-goto="6"><b data-en="Visit time">ميعاد الزيارة</b><span id="rvDate" class="is-empty" data-en="Any time works">أي وقت يناسبنا</span></a></li>
+          </ul>
+          <p class="review__miss" id="rvMiss" hidden></p>
+          <div class="review__tools">
+            <button type="button" class="printbtn" id="printBtn" data-en="Print the summary (PDF)">اطبع الملخص PDF</button>
+            <span class="review__toolnote" data-en="A clean one-page summary you can keep or send on.">ملخص في صفحة واحدة، تحتفظ بيه أو تبعته لحد.</span>
           </div>
         </div>
 
-        <div class="choices choices--2" id="scopeChoices"></div>
+        <div class="submitblock" id="submitblock">
+          <div class="formerr" id="formErr"></div>
 
-        <div id="pricingWrap" style="margin-top:18px">
-          <p class="panel__s" style="margin-bottom:10px" data-en="How would you like the execution priced?">نظام المحاسبة في التنفيذ يكون إزاي؟</p>
-          <div class="choices choices--2" id="pricingChoices"></div>
-        </div>
-
-        <div id="supNote" hidden style="margin-top:16px;padding:13px 15px;border:1px solid var(--line-gold);background:#FBF7EF">
-          <p style="font-size:12.5px;line-height:1.75;color:#3F4B57" data-en="With supervision only, the number of visits is agreed up front — one at the start, and one to sign off each item as it is finished. Execution and materials stay with your contractor.">
-            في الإشراف فقط، عدد الزيارات بيتفق عليه من الأول: زيارة في البداية، وزيارة لاستلام كل بند لما يخلص. التنفيذ والخامات بيفضلوا مع مقاولك.
+          <button class="btn btn--gold btn--block" type="submit" id="submitBtn">
+            <span data-en="Prepare the WhatsApp request">جهّز الرسالة على واتساب</span>
+          </button>
+          <p class="submitblock__note" data-en="The message opens in WhatsApp, you read it and press send. Nothing is sent automatically, and nothing is stored on a server.">
+            الرسالة بتفتح في واتساب، وانت اللي بتقراها وتضغط إرسال. مفيش حاجة بتتبعت لوحدها ومفيش بيانات بتتخزن على سيرفر.
           </p>
-        </div>
-      </section>
+          <p class="form__alt" id="formAlt" hidden><span data-en="Not on WhatsApp?">مش على واتساب؟</span> <button type="button" id="emailBtn" data-en="Send the same details by email">ابعت نفس البيانات على الإيميل</button></p>
 
-      <!-- 3 -->
-      <section class="panel" id="p3">
-        <div class="panel__head">
-          <span class="panel__num">03</span>
-          <div>
-            <p class="panel__t" data-en="3D design (optional)">التصميم ثلاثي الأبعاد (اختياري)</p>
-            <p class="panel__s" data-en="See the space finished before anything is built.">شوف الوحدة متشطبة قبل ما يتنفذ أي حاجة.</p>
-          </div>
-        </div>
-
-        <label class="toggle">
-          <input type="checkbox" id="d3on">
-          <span class="toggle__sw"></span>
-          <span class="toggle__txt">
-            <span data-en="Add 3D design">أضف تصميم 3D</span>
-            <small data-en="Furniture layout, lighting, colours and realistic views.">توزيع الأثاث، الإضاءة، الألوان، ولقطات واقعية.</small>
-          </span>
-        </label>
-
-        <div id="designPanel" hidden>
-          <div class="choices choices--2" id="designChoices" style="margin-bottom:16px"></div>
-          <div class="field" style="margin-bottom:8px">
-            <label data-en="Preferred interior style">الطراز المفضل</label>
-            <div class="chips" id="styleChips"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 4 -->
-      <section class="panel" id="p4">
-        <div class="panel__head">
-          <span class="panel__num">04</span>
-          <div>
-            <p class="panel__t" data-en="The unit">بيانات الوحدة</p>
-            <p class="panel__s" data-en="Where it is, and what state it is in today.">مكانها، وحالتها دلوقتي.</p>
-          </div>
-        </div>
-
-        <div class="grid2">
-          <div class="field" id="f-place">
-            <label for="place"><span data-en="Location (city / district / compound)">مكان الوحدة (المدينة / الحي / الكمبوند)</span> <span class="req">*</span></label>
-            <input id="place" name="place" type="text" placeholder="مثال: 6 أكتوبر — الحي المتميز" data-en-ph="e.g. 6th of October — Hay El Motamayez">
-            <p class="err" data-en="Tell us where the unit is.">اكتب مكان الوحدة.</p>
-          </div>
-          <div class="field">
-            <label for="type" data-en="Project type">نوع المشروع</label>
-            <select id="type" name="type"></select>
-          </div>
-        </div>
-
-        <div class="grid2">
-          <div class="field">
-            <label for="floor" data-en="Floor">الدور</label>
-            <input id="floor" name="floor" type="text" placeholder="مثال: الثالث / أرضي" data-en-ph="e.g. third / ground">
-          </div>
-          <div class="field">
-            <label data-en="Working lift in the building?">أسانسير شغال في العمارة؟</label>
-            <div class="chips" id="liftChips"></div>
-          </div>
-        </div>
-
-        <div class="field">
-          <label data-en="Utilities already connected">الخدمات الواصلة</label>
-          <div class="chips" id="utilChips"></div>
-        </div>
-
-        <div class="field" id="f-area">
-          <label for="areaNum"><span data-en="Total area">المساحة الإجمالية</span> <span class="req">*</span></label>
-          <div class="area">
-            <input type="range" id="areaRange" min="30" max="1000" step="5" value="150" aria-label="المساحة">
-            <div class="area__val">
-              <input id="areaNum" type="number" inputmode="numeric" min="30" max="2000" step="1" value="150">
-              <span data-en="m²">م²</span>
+          <div class="vresult" id="vresult" hidden aria-live="polite">
+            <div class="result show">
+              <h4 data-en="Your request is ready">طلبك جاهز</h4>
+              <ol class="result__next">
+                <li data-en="Press send in WhatsApp. That is the last thing you do.">اضغط إرسال في واتساب. ده آخر حاجة تعملها.</li>
+                <li data-en="We reply the same day on the same number and confirm the visit time.">بنرد عليك في نفس اليوم على نفس الرقم ونأكد ميعاد الزيارة.</li>
+                <li data-en="After the visit: a written offer with the price and the duration.">بعد الزيارة: عرض مكتوب بالسعر والمدة.</li>
+              </ol>
+              <div class="result__row">
+                <a class="btn btn--solid" id="waLink" href="#" target="_blank" rel="noopener" data-en="Open WhatsApp again">افتح واتساب تاني</a>
+                <a class="btn btn--ghost" id="mailLink" href="#" hidden data-en="Send by email">ابعت على الإيميل</a>
+                <button class="btn btn--ghost" type="button" id="copyBtn" data-en="Copy the text">انسخ النص</button>
+                <button class="btn btn--ghost" type="button" id="printBtn2" data-en="Print the summary (PDF)">اطبع الملخص PDF</button>
+              </div>
+              <p class="form__note" style="text-align:start" data-en="If WhatsApp did not open, use the button above.">لو واتساب مش فتح، اضغط الزرار اللي فوق.</p>
+              <details class="result__more">
+                <summary data-en="Show the full message">اعرض الرسالة كاملة</summary>
+                <pre id="preview"></pre>
+              </details>
             </div>
-            <div class="area__scale"><span>30</span><span>250</span><span>500</span><span>1000+</span></div>
-          </div>
-          <p class="err" data-en="Enter the area in square metres.">اكتب المساحة بالمتر المربع.</p>
-        </div>
-
-        <div class="grid2">
-          <div class="field">
-            <label for="cond" data-en="Current condition">حالة الاستلام</label>
-            <select id="cond" name="cond"></select>
-          </div>
-          <div class="field">
-            <label for="rooms" data-en="Bedrooms &amp; living">عدد الغرف والريسبشن</label>
-            <select id="rooms" name="rooms"></select>
           </div>
         </div>
-
-        <div class="field" style="margin-bottom:0">
-          <label for="baths" data-en="Bathrooms">عدد الحمامات</label>
-          <select id="baths" name="baths"></select>
+        <div class="wiz__nav">
+          <p class="wiz__err" hidden></p>
+          <button type="button" class="btn btn--ghost wiz__back" data-back data-en="Back">السابق</button>
+          <span class="wiz__esc"><span data-en="Stuck on something?">واقف في حاجة؟</span> <a href="https://wa.me/201271179643" target="_blank" rel="noopener" data-en="Ask on WhatsApp">اسأل على واتساب</a></span>
         </div>
       </section>
+      </form>
+    </div>
 
-      <!-- 5 -->
-      <section class="panel" id="p5">
-        <div class="panel__head">
-          <span class="panel__num">05</span>
-          <div>
-            <p class="panel__t" data-en="Finishing work items">بنود التشطيب</p>
-            <p class="panel__s" data-en="Tick what you need. Leave the rest unticked.">علّم على اللي محتاجه، وسيب الباقي من غير علامة.</p>
-          </div>
-        </div>
-        <div class="items" id="items"></div>
-        <div class="items__tools">
-          <button type="button" id="allBtn" data-en="Select all">تحديد الكل</button>
-          <button type="button" id="noneBtn" data-en="Clear">مسح</button>
-          <span id="itemCount" data-en="0 selected">0 بند مختار</span>
-        </div>
-      </section>
-
-      <div class="submitblock" id="submitblock">
-        <div class="formerr" id="formErr"></div>
-        <button class="btn btn--gold" type="submit" id="submitBtn">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15L2 22l5.1-1.3A10 10 0 1012 2zm0 2a8 8 0 11-4.2 14.8l-.4-.2-3 .8.8-2.9-.2-.4A8 8 0 0112 4zm-3 4c-.3 0-.6.1-.8.4-.3.3-.9.9-.9 2s.9 2.3 1 2.5c.1.2 1.7 2.7 4.2 3.7 2 .8 2.4.7 2.9.6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3l-1.6-.8c-.2-.1-.4-.1-.6.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 01-1.9-1.2 7 7 0 01-1.3-1.6c-.1-.2 0-.4.1-.5l.5-.6c.1-.2.1-.3.2-.5 0-.2 0-.3-.1-.5l-.6-1.5c-.2-.4-.3-.4-.5-.4z"/></svg>
-          <span data-en="Prepare the WhatsApp request">جهّز الطلب على واتساب</span>
-        </button>
-        <p class="submitblock__note" data-en="The message opens in WhatsApp — you review it and press send. Nothing is sent automatically and nothing is stored.">
-          الرسالة بتفتح في واتساب، وانت اللي تراجعها وتضغط إرسال. مفيش حاجة بتتبعت لوحدها ومفيش بيانات بتتخزن.
-        </p>
-        <p class="form__alt" id="formAlt" hidden><span data-en="Not on WhatsApp?">مش على واتساب؟</span> <button type="button" id="emailBtn" data-en="Send the same details by email">ابعت نفس البيانات على الإيميل</button></p>
-
-        <div class="vresult" id="vresult" hidden aria-live="polite">
-          <div class="result show">
-            <h4 data-en="Your request is ready">طلبك جاهز</h4>
-            <pre id="preview"></pre>
-            <div class="result__row">
-              <a class="btn btn--solid" id="waLink" href="#" target="_blank" rel="noopener" data-en="Open WhatsApp">افتح واتساب</a>
-              <a class="btn btn--ghost" id="mailLink" href="#" hidden data-en="Send by email">ابعت على الإيميل</a>
-              <button class="btn btn--ghost" type="button" id="copyBtn" data-en="Copy the text">انسخ النص</button>
-            </div>
-            <p class="form__note" style="text-align:start" data-en="If WhatsApp did not open, use the button above.">لو واتساب مش فتح، اضغط الزرار اللي فوق.</p>
-          </div>
-        </div>
-      </div>
-    </form>
-
-    <!-- SUMMARY -->
+    <!-- LIVE SUMMARY -->
     <aside class="summary" id="summary" aria-live="polite">
       <div class="summary__top">
         <b data-en="Request summary">ملخص الطلب</b>
@@ -340,20 +454,43 @@
         <ul class="summary__list" id="sumList"></ul>
         <p class="summary__empty" id="sumEmpty" data-en="Nothing chosen yet.">لسه مفيش بنود مختارة.</p>
       </div>
-      <div class="summary__submit">
-        <button class="btn btn--gold" type="button" id="submitTop" data-en="Prepare the WhatsApp request">جهّز الطلب على واتساب</button>
-        <p class="summary__note" data-en="You review the message in WhatsApp before sending.">بتراجع الرسالة في واتساب قبل ما تبعتها.</p>
-      </div>
+      <p class="summary__note2" data-en="This panel fills up as you go. Nothing is sent until you send it.">اللوحة دي بتتملى وانت ماشي. مفيش حاجة بتتبعت غير لما تبعتها انت.</p>
     </aside>
   </div>
 </div>
 
+<!-- ================= AFTER SENDING ================= -->
+<section class="vnext">
+  <div class="wrap">
+    <p class="eyebrow" data-en="After you send">بعد ما تبعت</p>
+    <h2 class="vnext__t" data-en="What happens to the request.">بيحصل إيه في الطلب بعد كده.</h2>
+    <ol class="vnext__list">
+      <li>
+        <b>01</b>
+        <h3 data-en="It reaches us as written">بتوصلنا زي ما كتبتها</h3>
+        <p data-en="The message arrives on the company WhatsApp with the details you wrote, not a summary of them.">الرسالة بتوصل على واتساب الشركة بنفس التفاصيل اللي كتبتها، مش ملخص عنها.</p>
+      </li>
+      <li>
+        <b>02</b>
+        <h3 data-en="We reply the same day">بنرد عليك في نفس اليوم</h3>
+        <p data-en="We call the number you wrote the same day, confirm the time, and ask anything we still need before the visit. If no reply reaches you by the end of the day, call 0127 117 9643.">بنكلم الرقم اللي كتبته في نفس اليوم، بنأكد الميعاد، وبنسأل عن أي حاجة ناقصة قبل الزيارة. ولو مسمعتش رد قبل آخر اليوم، كلّمنا على 0127 117 9643.</p>
+      </li>
+      <li>
+        <b>03</b>
+        <h3 data-en="The visit and the measurements">الزيارة والمقاسات</h3>
+        <p data-en="We arrive on time with the drawings and the measurements, and look at the unit on the ground.">بنوصل في الميعاد ومعانا المخططات والمقاسات، وبنشوف الوحدة على الأرض.</p>
+      </li>
+      <li>
+        <b>04</b>
+        <h3 data-en="A written offer">عرض مكتوب</h3>
+        <p data-en="After the visit you get a written offer with the price and the duration, and items written out, not one rushed number.">بعد الزيارة بيوصلك عرض مكتوب بالسعر والمدة، والبنود مكتوبة، مش رقم واحد على السريع.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
 </main>
 
-<div class="mbar" id="mbar">
-  <span class="mbar__t" id="mbarTxt"></span>
-  <button class="btn btn--gold" type="button" id="mbarBtn" data-en="Summary">الملخص</button>
-</div>
 
 <!-- ================= FOOTER ================= -->
 <footer class="footer">
@@ -383,9 +520,12 @@
   </div>
 </footer>
 
-<script src="assets/js/config.js?v=20261218e"></script>
-<script src="assets/js/visit-config.js?v=20261218e"></script>
-<script src="assets/js/social.js?v=20261218e" defer></script>
-<script src="assets/js/visit.js?v=20261218e" defer></script>
+<script src="assets/js/config.js?v=20261219a"></script>
+<script src="assets/js/visit-config.js?v=20261219a"></script>
+<script src="assets/js/social.js?v=20261219a" defer></script>
+<script src="assets/js/visit.js?v=20261219a" defer></script>
+<script src="assets/js/wizard.js?v=20261219a" defer></script>
+<div id="printsheet" aria-hidden="true"></div>
+
 </body>
 </html>
