@@ -46,6 +46,7 @@
     });
     refresh();
     if (i === steps.length - 1) mirror();
+    if (window.ISB_onStep) { try { window.ISB_onStep(i + 1); } catch (e) {} }
     if (!silent) {
       var wiz = $('.wiz');
       if (wiz) {
@@ -72,19 +73,10 @@
 
   function checkStep(i) {
     var miss = [];
-    if (i === 0) {
-      var place = $('#place');
-      var okPlace = place && place.value.trim().length >= 2;
-      setErr('place', !okPlace);
-      if (!okPlace) miss.push([t('مكان الوحدة', 'the unit location'), '#place']);
-    }
-    if (i === 1) {
-      var area = $('#areaNum');
-      var okArea = area && Number(area.value) >= 10;
-      setErr('area', !okArea);
-      if (!okArea) miss.push([t('المساحة', 'the area'), '#areaNum']);
-    }
-    if (i === 5) {
+    var sec = steps[i];
+    var key = sec ? (sec.getAttribute('data-check') || '') : '';
+
+    if (key === 'details') {
       var name = $('#name'), phone = $('#phone'), gov = $('#gov');
       var okName = name && name.value.trim().length >= 2;
       var okPhone = phone && validPhone(normPhone(phone.value));
@@ -93,6 +85,18 @@
       if (!okName) miss.push([t('الاسم', 'your name'), '#name']);
       if (!okPhone) miss.push([t('رقم موبايل صحيح', 'a valid mobile number'), '#phone']);
       if (!okGov) miss.push([t('المحافظة', 'the governorate'), '#gov']);
+    }
+    if (key === 'unit') {
+      var place = $('#place');
+      var okPlace = place && place.value.trim().length >= 2;
+      setErr('place', !okPlace);
+      if (!okPlace) miss.push([t('مكان الوحدة', 'the unit location'), '#place']);
+    }
+    if (key === 'area') {
+      var area = $('#areaNum');
+      var okArea = area && Number(area.value) >= 10;
+      setErr('area', !okArea);
+      if (!okArea) miss.push([t('المساحة', 'the area'), '#areaNum']);
     }
     return miss;
   }
@@ -296,38 +300,45 @@
     var rows = printItems();
     var on = rows.filter(function (r) { return r.on; });
     var off = rows.filter(function (r) { return !r.on; });
-    var withSpec = on.filter(function (r) { return r.spec || r.note; });
     var dash = '—';
     var h = [];
 
     h.push('<div class="psheet">');
 
-    /* header */
-    h.push('<header class="psheet__top">');
-    h.push('<div class="psheet__brandline">' +
-           '<img class="psheet__logo" src="assets/img/logo-mark-128.png" alt="IS BUILT">' +
-           '<div class="psheet__name">IS BUILT<span>' +
+    /* ---------- hero band ---------- */
+    h.push('<header class="psheet__hero">');
+    h.push('<div class="psheet__hero-top">');
+    h.push('<div class="psheet__id">' +
+           '<img src="assets/img/logo-mark-128.png" alt="IS BUILT">' +
+           '<div><b>IS BUILT</b><span>' +
            t('تصميم · تشطيب · إنشاء', 'Design · Finishing · Construction') + '</span></div></div>');
-    h.push('<div class="psheet__doc"><h1>' + t('طلب معاينة ومقايسة أولية', 'Site visit and preliminary estimate request') + '</h1>' +
-           '<p class="psheet__ref">' + t('رقم الطلب ', 'Ref ') + '<span class="ltr">' + refLine() + '</span></p>' +
-           '<p class="psheet__date">' + t('تاريخ الطباعة: ', 'Printed: ') + printDate() + '</p></div>');
+    h.push('<div class="psheet__doc"><h1>' + t('طلب معاينة ومقايسة أولية', 'Site visit and preliminary estimate') + '</h1>' +
+           '<p>' + t('رقم الطلب', 'Ref') + ' <b><span class="ltr">' + refLine() + '</span></b></p>' +
+           '<p>' + t('تاريخ الطباعة', 'Printed') + ': ' + printDate() + '</p></div>');
+    h.push('</div>');
+
+    h.push('<div class="psheet__stats">');
+    h.push('<div class="psheet__stat"><span>' + t('المساحة', 'Area') + '</span><b>' +
+           (fv('areaNum') || '0') + t(' م²', ' m²') + '</b></div>');
+    h.push('<div class="psheet__stat"><span>' + t('نطاق التعاقد', 'Scope') + '</span><b>' +
+           (val('sumScope') || dash) + '</b></div>');
+    h.push('<div class="psheet__stat"><span>' + t('البنود المشمولة', 'Items included') + '</span><b><em>' +
+           on.length + '</em>' + t(' من ', ' of ') + rows.length + '</b></div>');
+    h.push('<div class="psheet__stat"><span>' + t('الميعاد المفضل', 'Preferred visit') + '</span><b>' +
+           (st('date') || t('أي وقت يناسبنا', 'Any time works')) + '</b></div>');
+    h.push('</div>');
     h.push('</header>');
 
-    /* facts, two columns */
-    h.push('<div class="psheet__grid">');
+    /* ---------- body ---------- */
+    h.push('<div class="psheet__body">');
 
     h.push('<section><h2>' + t('بيانات العميل', 'Client') + '</h2><dl>');
     h.push('<dt>' + t('الاسم', 'Name') + '</dt><dd>' + (fv('name') || dash) + '</dd>');
     h.push('<dt>' + t('الموبايل', 'Mobile') + '</dt><dd><span class="ltr">' + (fv('phone') || dash) + '</span></dd>');
     h.push('<dt>' + t('المحافظة', 'Governorate') + '</dt><dd>' + (st('gov') || dash) + '</dd>');
-    h.push('</dl></section>');
+    h.push('</dl>');
 
-    h.push('<section><h2>' + t('الميعاد', 'The visit') + '</h2><dl>');
-    h.push('<dt>' + t('الميعاد المفضل', 'Preferred date') + '</dt><dd>' + (st('date') || t('أي وقت يناسبنا', 'Any time works')) + '</dd>');
-    h.push('<dt>' + t('التأكيد', 'Confirmed by') + '</dt><dd>' + t('واتساب قبل الزيارة', 'WhatsApp before the visit') + '</dd>');
-    h.push('</dl></section>');
-
-    h.push('<section><h2>' + t('الوحدة', 'The unit') + '</h2><dl>');
+    h.push('<h2>' + t('الوحدة', 'The unit') + '</h2><dl>');
     h.push('<dt>' + t('المكان', 'Location') + '</dt><dd>' + (fv('place') || dash) + '</dd>');
     h.push('<dt>' + t('نوع المشروع', 'Project type') + '</dt><dd>' + (pick('type') || dash) + '</dd>');
     h.push('<dt>' + t('الدور', 'Floor') + '</dt><dd>' + (fv('floor') || dash) + '</dd>');
@@ -342,57 +353,52 @@
     h.push('<dt>' + t('نطاق التعاقد', 'Scope') + '</dt><dd>' + (val('sumScope') || dash) + '</dd>');
     h.push('<dt>' + t('المحاسبة', 'Pricing') + '</dt><dd>' + (val('sumPricing') || dash) + '</dd>');
     h.push('<dt>' + t('تصميم 3D', '3D design') + '</dt><dd>' + (val('sum3d') || dash) + '</dd>');
-    h.push('</dl></section>');
+    h.push('</dl>');
 
-    h.push('</div>'); /* /grid */
+    if (fv('notes')) {
+      h.push('<h2>' + t('ملاحظات العميل', 'Client notes') + '</h2><p>' + fv('notes') + '</p>');
+    }
 
-    /* items */
+
+    h.push('</div>'); /* /body */
+
+    /* ---------- items ---------- */
     h.push('<section class="psheet__items"><h2>' +
-           t('البنود المشمولة (' + on.length + ' من ' + rows.length + ')',
-             'Work items included (' + on.length + ' of ' + rows.length + ')') + '</h2>');
+           t('البنود المشمولة', 'Work items included') +
+           '<i>' + t(on.length + ' من ' + rows.length, on.length + ' of ' + rows.length) + '</i></h2>');
     if (!on.length) {
-      h.push('<p class="psheet__none">' + t('كل البنود اتشالت، وتتحدد في الزيارة.', 'Every item was removed and is to be agreed on the visit.') + '</p>');
+      h.push('<p class="psheet__note-line">' + t('كل البنود اتشالت، وتتحدد في الزيارة.', 'Every item was removed and is to be agreed on the visit.') + '</p>');
     } else {
-      if (!off.length) {
-        h.push('<p class="psheet__none">' + t('كل بنود التشطيب مشمولة.', 'Every finishing item is included.') + '</p>');
-      } else {
-        h.push('<p class="psheet__none">' + t('مشمول ما عدا: ', 'Included except: ') +
+      if (off.length) {
+        h.push('<p class="psheet__note-line">' + t('غير مشمول: ', 'Not included: ') +
                off.map(function (r) { return r.name; }).join(t('، ', ', ')) + '</p>');
       }
-      if (on.length) {
-        h.push('<ul>');
-        on.forEach(function (r) {
-          h.push('<li><b>' + r.name + '</b>' +
-                 (r.spec ? ' <span class="spec">— ' + r.spec + '</span>' : '') +
-                 (r.note ? ' <span class="spec">— ' + r.note + '</span>' : '') + '</li>');
-        });
-        h.push('</ul>');
-      }
+      h.push('<ul>');
+      on.forEach(function (r) {
+        var spec = [r.spec, r.note].filter(Boolean).join(' — ');
+        h.push('<li><b>' + r.name + '</b>' + (spec ? ' <i>' + spec + '</i>' : '') + '</li>');
+      });
+      h.push('</ul>');
     }
     h.push('</section>');
 
-    if (fv('notes')) {
-      h.push('<section><h2>' + t('ملاحظات العميل', 'Client notes') + '</h2><p>' + fv('notes') + '</p></section>');
-    }
+    /* ---------- signature ---------- */
+    h.push('<div class="psheet__sign">');
+    h.push('<div><span>' + t('المهندس المسؤول', 'Responsible engineer') + '</span><em>' + t('التوقيع', 'Signature') + '</em></div>');
+    h.push('<div><span>' + t('العميل', 'Client') + '</span><em>' + t('التوقيع', 'Signature') + '</em></div>');
+    h.push('<div><span>' + t('رقم الطلب', 'Reference') + '</span><b class="psheet__ref ltr">' + refLine() + '</b></div>');
+    h.push('</div>');
 
-    /* what happens next */
-    h.push('<section class="psheet__next"><h2>' + t('بعد كده', 'What happens next') + '</h2><ol>');
-    h.push('<li><b>01</b><span>' + t('بنأكد ميعاد الزيارة على واتساب.', 'We confirm the visit time on WhatsApp.') + '</span></li>');
-    h.push('<li><b>02</b><span>' + t('بنزور الوحدة ونقيس، والمهندس معاه المخططات.', 'We visit the unit and measure, with the drawings at hand.') + '</span></li>');
-    h.push('<li><b>03</b><span>' + t('بيوصلك عرض مكتوب بالسعر والمدة.', 'You get a written offer with the price and the duration.') + '</span></li>');
-    h.push('</ol></section>');
-
-    /* closing */
+    /* ---------- closing ---------- */
     h.push('<footer class="psheet__close">');
     h.push('<p class="psheet__promise">' + t('الزيارة والمقايسة الأولية مجانًا · بنرد على كل طلب في نفس اليوم',
                                              'The visit and the first estimate are free · every request answered the same day') + '</p>');
     h.push('<p class="psheet__contact">' +
-           '<span class="ltr">0127 117 9643</span> · ' +
-           '<span class="ltr">isbuiltofficial@gmail.com</span> · ' +
+           '<span class="ltr">0127 117 9643</span> · <span class="ltr">isbuiltofficial@gmail.com</span> · ' +
            t('مدينة السادات و6 أكتوبر — مصر', 'Sadat City & 6th of October — Egypt') + '</p>');
     h.push('</footer>');
-    h.push('<p class="psheet__stamp"><span>IS BUILT · <span class="ltr">isbuilt-website.github.io/Isbuilt</span></span>' +
-           '<span>' + t('ملخص الطلب — ', 'Request summary — ') + printDate() + '</span></p>');
+    h.push('<p class="psheet__foot"><span>IS BUILT · <span class="ltr">isbuilt-website.github.io/Isbuilt</span></span>' +
+           '<span>' + t('ملخص طلب — ', 'Request summary — ') + printDate() + '</span></p>');
 
     h.push('</div>');
     box.innerHTML = h.join('');
@@ -401,6 +407,12 @@
     renderPrint();
     setTimeout(function () { window.print(); }, 150);
   }
+
+  /* the print sheet is also the source of the PDF file shared on WhatsApp */
+  window.ISB_buildSheet = function () { renderPrint(); return document.getElementById('printsheet'); };
+  window.ISB_briefName = function () {
+    return 'IS-BUILT-request-' + String(refLine()).replace(/[^A-Za-z0-9-]/g, '') + '.pdf';
+  };
 
   /* ---------------- wiring ---------------- */
   function bind() {
@@ -417,7 +429,7 @@
     });
 
     form.addEventListener('input', debounceSave);
-    form.addEventListener('change', function () { debounceSave(); if (cur === steps.length - 1) mirror(); });
+    form.addEventListener('change', function () { debounceSave(); if (cur === steps.length - 1) { mirror(); if (window.ISB_onReviewEdit) { try { window.ISB_onReviewEdit(); } catch (e) {} } } });
 
     form.addEventListener('keydown', function (e) {
       if (e.key !== 'Enter') return;
@@ -480,6 +492,13 @@
       }
       set('place', '6 أكتوبر — الحي المتميز');
       set('floor', 'الثالث');
+      ['type', 'cond', 'rooms', 'baths'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el && el.options.length > 1) { el.selectedIndex = 1; el.dispatchEvent(new Event('change', { bubbles: true })); }
+      });
+      var lift = $('input[name="lift"]'); if (lift) { lift.checked = true; lift.dispatchEvent(new Event('change', { bubbles: true })); }
+      $$('input[name="util"]').slice(0, 2).forEach(function (el) { if (el.value !== 'none') { el.checked = true; el.dispatchEvent(new Event('change', { bubbles: true })); } });
+      set('notes', 'الوحدة فاضية، وبنفضّل نبدأ بعد العيد.');
       var gov = $('#gov');
       if (gov && gov.options.length > 2) { gov.selectedIndex = 2; gov.dispatchEvent(new Event('change', { bubbles: true })); }
       set('name', 'أحمد محمود');
