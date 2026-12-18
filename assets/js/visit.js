@@ -854,6 +854,20 @@
       });
     }
 
+    document.addEventListener('click', function (e) {
+      var c = e.target.closest('[data-copy]');
+      if (!c) return;
+      var num = c.getAttribute('data-copy');
+      var label = c.textContent;
+      function flash() {
+        c.textContent = t('اتنسخ ✓', 'Copied ✓');
+        setTimeout(function () { c.textContent = label; }, 1600);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(num).then(flash, function () {});
+      }
+    });
+
     var again = $('#waLink');
     if (again) {
       again.addEventListener('click', function (e) {
