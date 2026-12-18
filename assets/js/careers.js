@@ -376,7 +376,9 @@
     var action = formAction();
     if (action) form.setAttribute('action', action);
     var ajaxUrl = ajaxAction();
-    var busy = false;
+    var busy = false, ticker = null, secs = 0, attempt = 0, activeXhr = null;
+
+    function baseLabel() { return t('إرسال السيرة الذاتية', 'Send CV'); }
 
     function showError(key) {
       var messages = {
@@ -394,17 +396,43 @@
       else input.removeAttribute('aria-invalid');
     }
 
+    function stopTicker() { if (ticker) { clearInterval(ticker); ticker = null; } }
+
+    function setBusy(on) {
+      busy = on;
+      stopTicker();
+      button.disabled = on;
+      if (!on) { button.textContent = baseLabel(); return; }
+      secs = 0;
+      button.textContent = t('جاري الإرسال…', 'Sending…');
+      ticker = setInterval(function () {
+        secs += 1;
+        button.textContent = t('جاري الإرسال… ' + secs + ' ث', 'Sending… ' + secs + 's');
+      }, 1000);
+    }
+
+    /* the application is out: swap the upload area for the green confirmation */
     function showDone() {
+      stopTicker();
+      busy = false;
+      button.disabled = true;
+      button.textContent = baseLabel();
       intro.hidden = true;
       toggle.hidden = true;
       form.hidden = true;
       success.hidden = false;
     }
 
-    function setBusy(on) {
-      busy = on;
-      button.disabled = on;
-      button.textContent = on ? t('جاري الإرسال…', 'Sending…') : t('إرسال السيرة الذاتية', 'Send CV');
+    /* the send really failed: back to the form, file still chosen */
+    function showFailed() {
+      stopTicker();
+      success.hidden = true;
+      intro.hidden = false;
+      toggle.hidden = false;
+      form.hidden = false;
+      toggle.setAttribute('aria-expanded', 'true');
+      setBusy(false);
+      showError('send');
     }
 
     /* arrived from the old redirect (?joined=1): same confirmation, no form */
@@ -413,14 +441,27 @@
       return;
     }
 
+    /* any earlier send is abandoned and the block goes back to its ready state */
+    function cancelActive() {
+      attempt += 1;
+      if (activeXhr) { try { activeXhr.abort(); } catch (err) {} activeXhr = null; }
+      success.hidden = true;
+      intro.hidden = false;
+      toggle.hidden = false;
+      setBusy(false);
+      showError('');
+    }
+
     toggle.addEventListener('click', function () {
       var open = form.hidden;
       form.hidden = !open;
       toggle.setAttribute('aria-expanded', String(open));
+      showError('');
       if (open) input.focus({ preventScroll: true });
     });
+    input.addEventListener('click', function () { if (!busy) showError(''); });
     input.addEventListener('change', function () {
-      showError('');
+      cancelActive();
       var file = input.files && input.files[0];
       var example = $('#joinFileLabel'), chosen = $('#joinFileName');
       if (example && chosen) {
@@ -432,7 +473,7 @@
     var langButton = $('#langBtn');
     if (langButton) langButton.addEventListener('click', function () {
       if (error.dataset.errorKey) showError(error.dataset.errorKey);
-      if (busy) button.textContent = t('جاري الإرسال…', 'Sending…');
+      if (busy) button.textContent = t('جاري الإرسال…', 'Sending…') + (secs ? t(' ' + secs + ' ث', ' ' + secs + 's') : '');
     });
 
     form.addEventListener('submit', function (e) {
@@ -451,39 +492,51 @@
       }
       showError('');
       setBusy(true);
+      var myAttempt = ++attempt;
 
-      var SEND_TIMEOUT_MS = 30000;
-      var controller = (typeof AbortController !== 'undefined') ? new AbortController() : null;
-      var timer = setTimeout(function () { if (controller) controller.abort(); }, SEND_TIMEOUT_MS);
-      function stopClock() { clearTimeout(timer); }
-      function failed(why, detail) {
-        stopClock();
+      var data = new FormData(form);
+      data.set('ملف السيرة', file.name);
+      data.set('_subject', t('سيرة ذاتية جديدة من موقع IS BUILT', 'New CV from the IS BUILT site'));
+
+      var sent = false;
+      function log(why, detail) {
         try { console.warn('[IS BUILT] FormSubmit: ' + why, detail); } catch (err) {}
-        setBusy(false);
-        showError('send');
       }
 
-      fetch(ajaxUrl, {
-        method: 'POST',
-        body: new FormData(form),
-        headers: { 'Accept': 'application/json' },
-        signal: controller ? controller.signal : undefined
-      })
-        .then(function (res) {
-          return res.text().then(function (raw) {
-            stopClock();
-            var payload = null;
-            try { payload = JSON.parse(raw); } catch (err) {}
-            if (res.ok && payload && String(payload.success).toLowerCase() === 'true') {
-              showDone();
-              return;
-            }
-            failed('did not accept the application', { status: res.status, body: raw });
-          });
-        })
-        .catch(function (err) {
-          failed('request failed or timed out', (err && err.name ? err.name + ': ' : '') + (err && err.message ? err.message : String(err)));
-        });
+      var xhr = new XMLHttpRequest();
+      activeXhr = xhr;
+      xhr.open('POST', ajaxUrl, true);
+      xhr.setRequestHeader('Accept', 'application/json');
+      xhr.timeout = 90000;
+      /* The body is out, so FormSubmit has the application: confirm here.
+         Their reply can take a long time (measured well over 30s), so it is
+         only used to correct a real rejection. */
+      xhr.upload.onload = function () { if (myAttempt !== attempt) return; sent = true; showDone(); };
+      xhr.onload = function () {
+        if (myAttempt !== attempt) return;
+        activeXhr = null;
+        var raw = xhr.responseText || '';
+        var payload = null;
+        try { payload = JSON.parse(raw); } catch (err) {}
+        var ok = xhr.status >= 200 && xhr.status < 300;
+        var rejected = payload && payload.success !== undefined && String(payload.success).toLowerCase() === 'false';
+        log('reply', { status: xhr.status, body: raw.slice(0, 2000) });
+        if (ok && !rejected) { showDone(); return; }
+        showFailed();
+      };
+      xhr.onerror = function () {
+        if (myAttempt !== attempt) return;
+        activeXhr = null;
+        log('network error', { status: xhr.status, sent: sent });
+        if (!sent) showFailed();
+      };
+      xhr.ontimeout = function () {
+        if (myAttempt !== attempt) return;
+        activeXhr = null;
+        log('timed out after 90s', { status: xhr.status, sent: sent });
+        if (!sent) showFailed();
+      };
+      xhr.send(data);
     });
   }
 
