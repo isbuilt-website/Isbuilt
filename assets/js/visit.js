@@ -522,6 +522,185 @@
     }
   }
 
+  /* =================================================================
+     7b. PDF brief -> WhatsApp (share the file, not a text message)
+     ================================================================= */
+  var LIBS = {
+    jspdf: 'https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js',
+    h2c: 'https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js'
+  };
+  var libsReady = null;
+
+  function loadScript(src) {
+    return new Promise(function (res, rej) {
+      var s = document.createElement('script');
+      s.src = src;
+      s.async = true;
+      s.onload = function () { res(); };
+      s.onerror = function () { rej(new Error('lib:' + src)); };
+      document.head.appendChild(s);
+    });
+  }
+  function ensureLibs() {
+    if (libsReady) return libsReady;
+    libsReady = Promise.all([loadScript(LIBS.jspdf), loadScript(LIBS.h2c)]);
+    return libsReady;
+  }
+
+  function setPdfState(kind, html) {
+    var box = $('#pdfState');
+    if (!box) return;
+    if (!html) { box.hidden = true; box.innerHTML = ''; return; }
+    box.hidden = false;
+    box.className = 'pdfstate pdfstate--' + kind;
+    box.innerHTML = html;
+  }
+
+  function restore(el, prev) {
+    Object.keys(prev).forEach(function (k) { el.style[k] = prev[k]; });
+  }
+
+  function buildCanvas() {
+    var sheet = (window.ISB_buildSheet ? window.ISB_buildSheet() : document.getElementById('printsheet'));
+    if (!sheet) return Promise.reject(new Error('nosheet'));
+    var prev = { position: sheet.style.position, left: sheet.style.left, top: sheet.style.top,
+                 width: sheet.style.width, display: sheet.style.display, padding: sheet.style.padding,
+                 background: sheet.style.background };
+    sheet.style.position = 'fixed';
+    sheet.style.left = '-12000px';
+    sheet.style.top = '0';
+    sheet.style.width = '794px';          /* A4 at 96dpi */
+    sheet.style.padding = '0';
+    sheet.style.background = '#ffffff';
+    sheet.style.display = 'block';
+    var h = sheet.scrollHeight;
+    return window.html2canvas(sheet, {
+      scale: 2, backgroundColor: '#ffffff', useCORS: true, logging: false,
+      width: 794, height: h, windowWidth: 794, scrollX: 0, scrollY: 0
+    }).then(function (cv) { restore(sheet, prev); return cv; },
+            function (e) { restore(sheet, prev); throw e; });
+  }
+
+  function canvasToPdf(cv) {
+    var Ctor = (window.jspdf && window.jspdf.jsPDF) || window.jsPDF;
+    if (!Ctor) throw new Error('nojspdf');
+    var pdf = new Ctor({ unit: 'mm', format: 'a4', orientation: 'portrait', compress: true });
+    var PW = 210, PH = 297;
+    var pageHpx = Math.floor(cv.width * (PH / PW));   /* one A4 page in canvas px */
+    var pages = Math.max(1, Math.ceil(cv.height / pageHpx));
+    for (var i = 0; i < pages; i++) {
+      var y = i * pageHpx;
+      var h = Math.min(pageHpx, cv.height - y);
+      var part = document.createElement('canvas');
+      part.width = cv.width;
+      part.height = h;
+      part.getContext('2d').drawImage(cv, 0, y, cv.width, h, 0, 0, cv.width, h);
+      if (i > 0) pdf.addPage();
+      pdf.addImage(part.toDataURL('image/jpeg', 0.94), 'JPEG', 0, 0, PW, h * PW / cv.width);
+    }
+    return pdf.output('blob');
+  }
+
+  function download(blob, name) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 20000);
+  }
+
+  function canShareFiles(file) {
+    try {
+      return !!(navigator.canShare && navigator.share && navigator.canShare({ files: [file] }));
+    } catch (e) { return false; }
+  }
+
+  function makePdf() {
+    return ensureLibs().then(buildCanvas).then(canvasToPdf);
+  }
+
+  function shareOrDownload(blob, name) {
+    var file = new File([blob], name, { type: 'application/pdf' });
+    var link = waHref('');
+    if (canShareFiles(file)) {
+      return navigator.share({
+        files: [file],
+        title: t('طلب زيارة — IS BUILT', 'Site visit request — IS BUILT')
+      }).then(function () {
+        setPdfState('ok', '<b>' + t('الملف اتبعت للواتساب', 'The file went to WhatsApp') + '</b>' +
+          '<span>' + t('لو ظهرت قائمة المشاركة واخترت واتساب، الملف بيوصل كـ PDF مرفق مش رسالة نصية.',
+                        'If the share sheet opened and you picked WhatsApp, the brief arrives as an attached PDF, not a text message.') + '</span>');
+      }).catch(function (err) {
+        if (err && err.name === 'AbortError') {
+          setPdfState('wait', '<b>' + t('الملف جاهز', 'The file is ready') + '</b>' +
+            '<span>' + t('قفلت قائمة المشاركة قبل ما تختار. اضغط الزرار تاني واختار واتساب.',
+                          'You closed the share sheet before choosing. Press the button again and pick WhatsApp.') + '</span>');
+          return;
+        }
+        download(blob, name);
+        setPdfState('alt', fallbackHtml(link, name));
+      });
+    }
+    download(blob, name);
+    setPdfState('alt', fallbackHtml(link, name));
+    return Promise.resolve();
+  }
+
+  function fallbackHtml(link, name) {
+    return '<b>' + t('المتصفح ده مش بيدعم إرسال ملف من الصفحة', 'This browser cannot share a file from the page') + '</b>' +
+      '<span>' + t('نزّلنا ملف الـ PDF على جهازك (' + name + '). افتح واتساب الشركة وارفق الملف من علامة المشبك.',
+                    'We saved the PDF to your device (' + name + '). Open the company WhatsApp and attach the file with the paperclip.') + '</span>' +
+      '<span class="pdfstate__row"><a class="btn btn--solid" href="' + link + '" target="_blank" rel="noopener">' +
+      t('افتح واتساب الشركة', 'Open the company WhatsApp') + '</a></span>';
+  }
+
+  /* ---- the PDF shown on step 7, and the exact file that gets shared ---- */
+  var pdfBlob = null, pdfUrl = '', pdfBusy = false, pdfQueue = null;
+
+  function setDocSkel(on, msg) {
+    var skel = $('#docSkel'), img = $('#docImg');
+    if (skel) { skel.hidden = !on; if (msg) skel.innerHTML = '<span>' + msg + '</span>'; }
+    if (img && on) img.hidden = true;
+  }
+
+  function buildPreview(force) {
+    if (pdfBusy) { pdfQueue = force; return; }
+    pdfBusy = true;
+    setDocSkel(true, t('بنجهّز ملف الـ PDF…', 'Preparing the PDF…'));
+    makePdf().then(function (blob) {
+      pdfBlob = blob;
+      if (pdfUrl) URL.revokeObjectURL(pdfUrl);
+      pdfUrl = URL.createObjectURL(blob);
+      return buildCanvas().then(function (cv) {
+        var img = $('#docImg');
+        if (img) { img.src = cv.toDataURL('image/jpeg', 0.9); img.hidden = false; }
+        var open = $('#docOpen');
+        if (open) { open.href = pdfUrl; open.hidden = false; }
+        setDocSkel(false);
+      });
+    }).catch(function (e) {
+      pdfBlob = null;
+      setDocSkel(true, t('مش قادرين نعرض الملف هنا. جرّب «اطبع الملخص»، أو افتح الصفحة على Chrome على الموبايل.',
+                          'We cannot render the file here. Try “Print the summary”, or open this page in Chrome on a phone.'));
+    }).then(function () {
+      pdfBusy = false;
+      var again = pdfQueue; pdfQueue = null;
+      if (again) buildPreview(again);
+    });
+  }
+
+  var previewTimer = null;
+  function schedulePreview(ms) {
+    clearTimeout(previewTimer);
+    previewTimer = setTimeout(function () { buildPreview(true); }, ms || 700);
+  }
+
+  window.ISB_onStep = function (n) { if (n === 7) schedulePreview(350); };
+  window.ISB_onReviewEdit = function () { schedulePreview(1100); };
+
   function send() {
     if (!validate()) {
       var err = $('#formErr');
@@ -530,11 +709,26 @@
     }
     var msg = composeMessage();
     showResult(msg);
-    var url = waHref(msg);
-    var win = window.open(url, '_blank', 'noopener');
-    if (!win) { /* popup blocked — the panel button is the fallback */ }
     var res = $('#vresult');
     if (res) res.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+    var btn = $('#submitBtn');
+    var label = btn ? btn.innerHTML : '';
+    if (btn) { btn.disabled = true; btn.innerHTML = '<span>' + t('بنرسل الملف…', 'Sending the file…') + '</span>'; }
+    setPdfState('wait', '<b>' + t('بنجهّز ملف الطلب', 'Preparing the request file') + '</b><span>' +
+      t('ثانية واحدة — بنجهّز الـ PDF وبعدها بتختار واتساب.', 'One moment while we prepare the PDF, then you pick WhatsApp.') + '</span>');
+
+    var name = (window.ISB_briefName ? window.ISB_briefName() : 'IS-BUILT-request.pdf');
+    var ready = pdfBlob ? Promise.resolve(pdfBlob) : makePdf().then(function (b) { pdfBlob = b; return b; });
+
+    ready
+      .then(function (blob) { return shareOrDownload(blob, name); })
+      .catch(function (e) {
+        setPdfState('alt', '<b>' + t('مش عارفين نجهّز الملف هنا', 'We could not build the file here') + '</b><span>' +
+          t('استخدم «اطبع الملخص» واختار «حفظ كـ PDF»، وبعدها ارفق الملف على واتساب الشركة.',
+            'Use “Print the summary” and choose “Save as PDF”, then attach the file in the company WhatsApp.') + '</span>');
+      })
+      .then(function () { if (btn) { btn.disabled = false; btn.innerHTML = label; } });
   }
 
   /* =================================================================
