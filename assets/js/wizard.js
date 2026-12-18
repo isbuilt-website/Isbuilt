@@ -290,9 +290,16 @@
   }
   function refLine() {
     var d = new Date();
-    var ymd = String(d.getFullYear()) + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
-    var ph = (fv('phone') || '').replace(/\D/g, '');
-    return 'IB-' + ymd + '-' + (ph ? ph.slice(-4) : '0000');
+    var ymd = String(d.getFullYear()) +
+              String(d.getMonth() + 1).padStart(2, '0') +
+              String(d.getDate()).padStart(2, '0');
+    var raw = String(fv('phone') || '').replace(/[\u0660-\u0669\u06F0-\u06F9]/g, function (ch) {
+      var c = ch.charCodeAt(0);
+      return String(c >= 0x06F0 ? c - 0x06F0 : c - 0x0660);
+    });
+    var digits = raw.replace(/\D/g, '');
+    var tail = digits.length >= 4 ? digits.slice(-4) : '0000';
+    return 'IB-' + ymd + '-' + tail;
   }
   function renderPrint() {
     var box = $('#printsheet');
@@ -409,6 +416,7 @@
   }
 
   /* the print sheet is also the source of the PDF file shared on WhatsApp */
+  window.ISB_ref = refLine;
   window.ISB_buildSheet = function () { renderPrint(); return document.getElementById('printsheet'); };
   window.ISB_briefName = function () {
     return 'IS-BUILT-request-' + String(refLine()).replace(/[^A-Za-z0-9-]/g, '') + '.pdf';
