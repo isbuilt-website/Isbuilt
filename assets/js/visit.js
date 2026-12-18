@@ -408,7 +408,9 @@
     var lines = [];
     var L = isEn();
 
+    var ref = (typeof window.ISB_ref === 'function') ? window.ISB_ref() : '';
     lines.push(L ? '*Site visit request — IS BUILT*' : '*طلب زيارة موقع — IS BUILT*');
+    if (ref) lines.push((L ? 'Request no. ' : 'رقم الطلب: ') + ref);
     lines.push('━━━━━━━━━━━━━━');
     lines.push(L ? '*1. Client*' : '*١. بيانات العميل*');
     lines.push('• ' + (L ? 'Name: ' : 'الاسم: ') + name);
@@ -718,11 +720,10 @@
     setPdfState('wait', '<b>' + t('بنجهّز ملف الطلب', 'Preparing the request file') + '</b><span>' +
       t('ثانية واحدة — بنجهّز الـ PDF وبعدها بتختار واتساب.', 'One moment while we prepare the PDF, then you pick WhatsApp.') + '</span>');
 
-    var name = (window.ISB_briefName ? window.ISB_briefName() : 'IS-BUILT-request.pdf');
     var ready = pdfBlob ? Promise.resolve(pdfBlob) : makePdf().then(function (b) { pdfBlob = b; return b; });
 
     ready
-      .then(function (blob) { return shareOrDownload(blob, name); })
+      .then(function (blob) { return shareOrDownload(blob, (window.ISB_briefName ? window.ISB_briefName() : 'IS-BUILT-request.pdf')); })
       .catch(function (e) {
         setPdfState('alt', '<b>' + t('مش عارفين نجهّز الملف هنا', 'We could not build the file here') + '</b><span>' +
           t('استخدم «اطبع الملخص» واختار «حفظ كـ PDF»، وبعدها ارفق الملف على واتساب الشركة.',
