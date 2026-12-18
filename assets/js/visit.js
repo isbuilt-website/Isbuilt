@@ -342,11 +342,17 @@
     var list = $('#sumList');
     if (list) {
       list.innerHTML = '';
-      chosen.forEach(function (it) {
-        var li = document.createElement('li');
-        li.textContent = txt(it);
-        list.appendChild(li);
-      });
+      if (chosen.length && chosen.length === (V.items || []).length) {
+        var li0 = document.createElement('li');
+        li0.textContent = t('كل بنود التشطيب مشمولة', 'Every finishing item is included');
+        list.appendChild(li0);
+      } else {
+        chosen.forEach(function (it) {
+          var li = document.createElement('li');
+          li.textContent = txt(it);
+          list.appendChild(li);
+        });
+      }
     }
     var empty = $('#sumEmpty');
     if (empty) { if (chosen.length) { empty.setAttribute('hidden', ''); } else { empty.removeAttribute('hidden'); } }
