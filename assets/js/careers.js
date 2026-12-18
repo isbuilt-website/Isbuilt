@@ -358,21 +358,25 @@
     setTimeout(function () { root.classList.remove('i18n-pending'); }, 300);
   }
 
+  /* FormSubmit AJAX endpoint: same address, /ajax/ path, so the send happens
+     in the page and the visitor never leaves it. */
+  function ajaxAction() {
+    var a = formAction();
+    if (!a) return '';
+    if (a.indexOf('/ajax/') > -1) return a;
+    return a.replace(/^(https?:\/\/[^\/]+)\//i, '$1/ajax/');
+  }
+
   function initOpenApplication() {
     var form = $('#joinForm'), toggle = $('#joinToggle');
     var input = $('#joinCv'), error = $('#joinError'), button = $('#joinSubmit');
-    var intro = $('#joinIntro'), success = $('#joinSuccess'), next = $('#joinNext');
-    if (!form || !toggle || !input || !error || !button || !intro || !success || !next) return;
+    var intro = $('#joinIntro'), success = $('#joinSuccess');
+    if (!form || !toggle || !input || !error || !button || !intro || !success) return;
 
     var action = formAction();
     if (action) form.setAttribute('action', action);
-    var returnTo = new URL(next.value);
-    if (new URLSearchParams(window.location.search).get('joined') === '1') {
-      intro.hidden = true;
-      toggle.hidden = true;
-      success.hidden = false;
-      return;
-    }
+    var ajaxUrl = ajaxAction();
+    var busy = false;
 
     function showError(key) {
       var messages = {
@@ -380,13 +384,33 @@
         type: ['ارفع ملف PDF أو Word.', 'Choose a PDF or Word file.'],
         empty: ['الملف فاضي. اختار ملف السيرة الذاتية من جديد.', 'This file is empty. Choose your CV again.'],
         size: ['الملف أكبر من 10 ميجا. اختار ملف أصغر.', 'This file is over 10 MB. Choose a smaller one.'],
-        unavailable: ['الإرسال مش متاح دلوقتي. جرّب مرة تانية بعد شوية.', 'CV upload is unavailable right now. Try again later.']
+        unavailable: ['الإرسال مش متاح دلوقتي. جرّب مرة تانية بعد شوية.', 'CV upload is unavailable right now. Try again later.'],
+        send: ['حصل خطأ، جرب تاني.', 'Something went wrong, try again.']
       };
       error.dataset.errorKey = key || '';
       error.textContent = key ? t(messages[key][0], messages[key][1]) : '';
       error.hidden = !key;
       if (key) input.setAttribute('aria-invalid', 'true');
       else input.removeAttribute('aria-invalid');
+    }
+
+    function showDone() {
+      intro.hidden = true;
+      toggle.hidden = true;
+      form.hidden = true;
+      success.hidden = false;
+    }
+
+    function setBusy(on) {
+      busy = on;
+      button.disabled = on;
+      button.textContent = on ? t('جاري الإرسال…', 'Sending…') : t('إرسال السيرة الذاتية', 'Send CV');
+    }
+
+    /* arrived from the old redirect (?joined=1): same confirmation, no form */
+    if (new URLSearchParams(window.location.search).get('joined') === '1') {
+      showDone();
+      return;
     }
 
     toggle.addEventListener('click', function () {
@@ -408,22 +432,58 @@
     var langButton = $('#langBtn');
     if (langButton) langButton.addEventListener('click', function () {
       if (error.dataset.errorKey) showError(error.dataset.errorKey);
-      if (button.disabled) button.textContent = t('جاري الإرسال…', 'Sending…');
+      if (busy) button.textContent = t('جاري الإرسال…', 'Sending…');
     });
+
     form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (busy) return;
       var file = input.files && input.files[0];
-      var problem = !action ? 'unavailable' : !file ? 'missing' : !ALLOWED_FILE.test(file.name) ? 'type' : !file.size ? 'empty' : file.size > MAX_FILE_BYTES ? 'size' : '';
+      var problem = !file ? 'missing'
+        : !ALLOWED_FILE.test(file.name) ? 'type'
+        : !file.size ? 'empty'
+        : file.size > MAX_FILE_BYTES ? 'size'
+        : !ajaxUrl ? 'unavailable' : '';
       if (problem) {
-        e.preventDefault();
         showError(problem);
         input.focus({ preventScroll: true });
         return;
       }
       showError('');
-      returnTo.searchParams.set('lang', lang);
-      next.value = returnTo.href;
-      button.disabled = true;
-      button.textContent = t('جاري الإرسال…', 'Sending…');
+      setBusy(true);
+
+      var SEND_TIMEOUT_MS = 30000;
+      var controller = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+      var timer = setTimeout(function () { if (controller) controller.abort(); }, SEND_TIMEOUT_MS);
+      function stopClock() { clearTimeout(timer); }
+      function failed(why, detail) {
+        stopClock();
+        try { console.warn('[IS BUILT] FormSubmit: ' + why, detail); } catch (err) {}
+        setBusy(false);
+        showError('send');
+      }
+
+      fetch(ajaxUrl, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' },
+        signal: controller ? controller.signal : undefined
+      })
+        .then(function (res) {
+          return res.text().then(function (raw) {
+            stopClock();
+            var payload = null;
+            try { payload = JSON.parse(raw); } catch (err) {}
+            if (res.ok && payload && String(payload.success).toLowerCase() === 'true') {
+              showDone();
+              return;
+            }
+            failed('did not accept the application', { status: res.status, body: raw });
+          });
+        })
+        .catch(function (err) {
+          failed('request failed or timed out', (err && err.name ? err.name + ': ' : '') + (err && err.message ? err.message : String(err)));
+        });
     });
   }
 
