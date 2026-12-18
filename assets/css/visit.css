@@ -575,9 +575,10 @@ html[lang="ar"] .psheet h2{letter-spacing:0;font-size:9pt;text-transform:none}
 .psheet__note-line{font-size:8.8pt;color:#5f5a51;margin:3px 0 0}
 
 /* signature / reference block */
-.psheet__sign{display:flex;gap:0;margin-top:14px;border:1px solid #d9c9a8;break-inside:avoid}
-.psheet__sign div{flex:1;padding:8px 11px 10px;border-inline-end:1px solid #e8ddc9}
+.psheet__sign{display:flex;gap:0;margin-top:16px;border:0;background:none;break-inside:avoid}
+.psheet__sign div{flex:1;padding:6px 0 8px;border:0;border-inline-end:1px solid #eee6d8}
 .psheet__sign div:last-child{border-inline-end:0}
+.psheet__sign div+div{padding-inline-start:18px}
 .psheet__sign span{display:block;font-size:7.4pt;letter-spacing:.1em;text-transform:uppercase;color:#8a6d2f;margin-bottom:12px}
 html[lang="ar"] .psheet__sign span{letter-spacing:0;font-size:8.2pt;text-transform:none}
 .psheet__sign em{display:block;border-top:1px solid #b9ab92;font-style:normal;font-size:7.8pt;color:#8a8272;padding-top:3px}
