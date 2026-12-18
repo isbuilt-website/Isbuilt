@@ -516,7 +516,6 @@
     if (!box) return;
     box.removeAttribute('hidden');
     $('#preview').textContent = msg;
-    $('#waLink').href = waHref(msg);
     var mail = $('#mailLink');
     if (mail) {
       if (hasEmail()) { mail.hidden = false; mail.href = mailHref(mailSubject(), msg); }
@@ -852,6 +851,14 @@
       top.addEventListener('click', function () {
         var f = $('#visitForm');
         if (f && f.requestSubmit) { f.requestSubmit(); } else { send(); }
+      });
+    }
+
+    var again = $('#waLink');
+    if (again) {
+      again.addEventListener('click', function (e) {
+        e.preventDefault();
+        send();
       });
     }
 
