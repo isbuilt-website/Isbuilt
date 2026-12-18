@@ -634,3 +634,11 @@ html[lang="ar"] .psheet__sign span{letter-spacing:0;font-size:8.2pt;text-transfo
 
 /* step 7: review the PDF, then send */
 .reviewbtn{margin-bottom:10px;border-color:rgba(10,26,42,.35)}
+
+/* company number where the client sends */
+.sendto{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 2px;padding:10px 14px;border:1px solid var(--line-gold);background:#FBF7EF;border-radius:10px;font-size:13.5px;color:#3F4B57;text-align:start}
+.sendto__num{font-size:15px;letter-spacing:.04em;color:#0A1A2A}
+.sendto__copy{margin-inline-start:auto;padding:5px 12px;border:1px solid rgba(10,26,42,.28);background:#fff;border-radius:999px;font:inherit;font-size:12.5px;color:#0A1A2A;cursor:pointer}
+.sendto__copy:hover{border-color:var(--navy)}
+.result__to{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 0;font-size:13.5px;color:#4a5058;text-align:start}
+.result__to b{color:#0A1A2A;font-size:14.5px}
