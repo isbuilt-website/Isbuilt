@@ -336,7 +336,7 @@
     h.push('</div>');
     h.push('</header>');
 
-    /* ---------- body ---------- */
+    /* ---------- body: two balanced columns ---------- */
     h.push('<div class="psheet__body">');
 
     h.push('<section><h2>' + t('بيانات العميل', 'Client') + '</h2><dl>');
@@ -345,7 +345,13 @@
     h.push('<dt>' + t('المحافظة', 'Governorate') + '</dt><dd>' + (st('gov') || dash) + '</dd>');
     h.push('</dl>');
 
-    h.push('<h2>' + t('الوحدة', 'The unit') + '</h2><dl>');
+    h.push('<h2>' + t('التعاقد والتصميم', 'Contract and design') + '</h2><dl>');
+    h.push('<dt>' + t('نطاق التعاقد', 'Scope') + '</dt><dd>' + (val('sumScope') || dash) + '</dd>');
+    h.push('<dt>' + t('المحاسبة', 'Pricing') + '</dt><dd>' + (val('sumPricing') || dash) + '</dd>');
+    h.push('<dt>' + t('تصميم 3D', '3D design') + '</dt><dd>' + (val('sum3d') || dash) + '</dd>');
+    h.push('</dl></section>');
+
+    h.push('<section><h2>' + t('الوحدة', 'The unit') + '</h2><dl>');
     h.push('<dt>' + t('المكان', 'Location') + '</dt><dd>' + (fv('place') || dash) + '</dd>');
     h.push('<dt>' + t('نوع المشروع', 'Project type') + '</dt><dd>' + (pick('type') || dash) + '</dd>');
     h.push('<dt>' + t('الدور', 'Floor') + '</dt><dd>' + (fv('floor') || dash) + '</dd>');
@@ -354,18 +360,11 @@
     h.push('<dt>' + t('التقسيم', 'Layout') + '</dt><dd>' + ([pick('rooms'), pick('baths')].filter(Boolean).join(t(' — ', ' — ')) || dash) + '</dd>');
     h.push('<dt>' + t('الأسانسير', 'Lift') + '</dt><dd>' + (chips('lift') || dash) + '</dd>');
     h.push('<dt>' + t('الخدمات', 'Utilities') + '</dt><dd>' + (chips('util') || dash) + '</dd>');
-    h.push('</dl></section>');
-
-    h.push('<section><h2>' + t('التعاقد والتصميم', 'Contract and design') + '</h2><dl>');
-    h.push('<dt>' + t('نطاق التعاقد', 'Scope') + '</dt><dd>' + (val('sumScope') || dash) + '</dd>');
-    h.push('<dt>' + t('المحاسبة', 'Pricing') + '</dt><dd>' + (val('sumPricing') || dash) + '</dd>');
-    h.push('<dt>' + t('تصميم 3D', '3D design') + '</dt><dd>' + (val('sum3d') || dash) + '</dd>');
     h.push('</dl>');
-
     if (fv('notes')) {
       h.push('<h2>' + t('ملاحظات العميل', 'Client notes') + '</h2><p>' + fv('notes') + '</p>');
     }
-
+    h.push('</section>');
 
     h.push('</div>'); /* /body */
 
