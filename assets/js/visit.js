@@ -879,10 +879,24 @@
         c.textContent = t('اتنسخ ✓', 'Copied ✓');
         setTimeout(function () { c.textContent = label; }, 1800);
       }
+      function selectNumber() {
+        var box = c.parentElement ? c.parentElement.querySelector('.sendto__num, b') : null;
+        if (box && window.getSelection && document.createRange) {
+          var r = document.createRange();
+          r.selectNodeContents(box);
+          var s = window.getSelection();
+          s.removeAllRanges();
+          s.addRange(r);
+        }
+        c.textContent = t('الرقم محدد — اضغط انسخ', 'Number selected — press copy');
+        setTimeout(function () { c.textContent = label; }, 2600);
+      }
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(num).then(flash, function () { if (legacyCopy(num)) flash(); });
-      } else if (legacyCopy(num)) {
-        flash();
+        navigator.clipboard.writeText(num).then(flash, function () {
+          if (!legacyCopy(num)) selectNumber();
+        });
+      } else if (!legacyCopy(num)) {
+        selectNumber();
       }
     });
 
