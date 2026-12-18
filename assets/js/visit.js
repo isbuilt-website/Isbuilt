@@ -26,7 +26,7 @@
     items: {}
   };
   (V.items || []).forEach(function (it) {
-    S.items[it.id] = { on: false, spec: '', note: '' };
+    S.items[it.id] = { on: true, open: false, spec: '', note: '' };
   });
 
   /* =================================================================
@@ -243,11 +243,14 @@
         '<div class="item__row" data-act="toggle">' +
           '<span class="item__chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span>' +
           '<span class="item__name">' + (i + 1) + '. ' + txt(it) + '</span>' +
-        '</div>';
+        '</div>' +
+        ((it.spec || it.note)
+          ? '<button type="button" class="item__specbtn" data-act="spec">' + t('تحديد المواصفات', 'Set the spec') + '</button>'
+          : '');
 
       var body = '';
       if (it.spec || it.note) {
-        body = '<div class="item__body"' + (st.on ? '' : ' hidden') + '>';
+        body = '<div class="item__body" hidden>';
         if (it.spec) {
           body += '<div class="field"><label>' + txt(it.spec) + '</label><select data-k="spec">';
           body += '<option value="">' + t('اختر', 'Choose') + '</option>';
@@ -278,11 +281,17 @@
       if (!row) return;
       if (st.on) n++;
       row.classList.toggle('on', !!st.on);
+      row.classList.toggle('is-open', !!(st.on && st.open));
       var body = $('.item__body', row);
-      if (body) { if (st.on) { body.removeAttribute('hidden'); } else { body.setAttribute('hidden', ''); } }
+      if (body) { if (st.on && st.open) { body.removeAttribute('hidden'); } else { body.setAttribute('hidden', ''); } }
+      var specBtn = $('.item__specbtn', row);
+      if (specBtn) {
+        if (st.on) { specBtn.removeAttribute('hidden'); } else { specBtn.setAttribute('hidden', ''); }
+        specBtn.textContent = st.open ? t('إخفاء المواصفات', 'Hide the spec') : t('تحديد المواصفات', 'Set the spec');
+      }
     });
     var cnt = $('#itemCount');
-    if (cnt) cnt.textContent = isEn() ? (n + ' selected') : (n + ' بند مختار');
+    if (cnt) cnt.textContent = isEn() ? (n + ' of ' + (V.items || []).length + ' included') : (n + ' من ' + (V.items || []).length + ' بند مشمول');
   }
 
   /* =================================================================
@@ -427,20 +436,30 @@
     lines.push('• ' + (L ? 'Layout: ' : 'التقسيم: ') + (layoutBits || dash));
 
     lines.push('');
-    lines.push((L ? '*5. Work items (' : '*٥. البنود المطلوبة (') + chosen.length + ')*');
+    var allItems = V.items || [];
+    var removed = allItems.filter(function (it) { return !(S.items[it.id] && S.items[it.id].on); });
+    lines.push((L ? '*5. Work items included (' : '*٥. البنود المشمولة (') + chosen.length + (L ? ' of ' : ' من ') + allItems.length + ')*');
     if (!chosen.length) {
-      lines.push('• ' + (L ? 'No items ticked — to be agreed on site.' : 'مفيش بنود متعلمة — تتحدد في الزيارة.'));
+      lines.push('• ' + (L ? 'The client removed every item — to be agreed on site.' : 'العميل شال كل البنود — تتحدد في الزيارة.'));
+    } else if (!removed.length) {
+      lines.push('• ' + (L ? 'Every finishing item is included.' : 'كل بنود التشطيب مشمولة.'));
+    } else if (removed.length <= 10) {
+      lines.push('• ' + (L ? 'All items included except: ' : 'كل البنود مشمولة ما عدا: ') +
+        removed.map(function (it) { return txt(it); }).join(L ? ', ' : '، '));
     } else {
       chosen.forEach(function (it, i) {
-        var st = S.items[it.id];
-        var parts = [];
-        if (st.spec !== '' && st.spec != null && it.spec && it.spec.opts && it.spec.opts[st.spec]) {
-          parts.push(txt(it.spec.opts[st.spec]));
-        }
-        if (st.note) parts.push(st.note);
-        lines.push((i + 1) + '. ' + txt(it) + (parts.length ? ' — ' + parts.join(' — ') : ''));
+        lines.push((i + 1) + '. ' + txt(it));
       });
     }
+    chosen.forEach(function (it) {
+      var st = S.items[it.id];
+      var parts = [];
+      if (st.spec !== '' && st.spec != null && it.spec && it.spec.opts && it.spec.opts[st.spec]) {
+        parts.push(txt(it.spec.opts[st.spec]));
+      }
+      if (st.note) parts.push(st.note);
+      if (parts.length) lines.push('◦ ' + txt(it) + ' — ' + parts.join(' — '));
+    });
     lines.push('');
     lines.push(L ? 'Sent from the IS BUILT website' : 'مرسل من موقع IS BUILT');
     return lines.join('\n');
@@ -578,9 +597,15 @@
       items.addEventListener('click', function (e) {
         var row = e.target.closest ? e.target.closest('.item') : null;
         if (!row) return;
+        var id = row.getAttribute('data-id');
+        var spec = e.target.closest('[data-act="spec"]');
+        if (spec) {
+          S.items[id].open = !S.items[id].open;
+          syncItems();
+          return;
+        }
         var act = e.target.closest('[data-act="toggle"]');
         if (!act) return;
-        var id = row.getAttribute('data-id');
         S.items[id].on = !S.items[id].on;
         syncItems();
         updateSummary();
