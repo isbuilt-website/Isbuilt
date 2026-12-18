@@ -642,3 +642,7 @@ html[lang="ar"] .psheet__sign span{letter-spacing:0;font-size:8.2pt;text-transfo
 .sendto__copy:hover{border-color:var(--navy)}
 .result__to{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 0;font-size:13.5px;color:#4a5058;text-align:start}
 .result__to b{color:#0A1A2A;font-size:14.5px}
+
+/* phone numbers and codes read left to right inside RTL text */
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.sendto__num,.result__to b{direction:ltr;unicode-bidi:isolate}
