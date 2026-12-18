@@ -891,12 +891,16 @@
         c.textContent = t('الرقم محدد — اضغط انسخ', 'Number selected — press copy');
         setTimeout(function () { c.textContent = label; }, 2600);
       }
+      function fallback() {
+        if (!legacyCopy(num)) selectNumber();
+      }
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(num).then(flash, function () {
-          if (!legacyCopy(num)) selectNumber();
-        });
-      } else if (!legacyCopy(num)) {
-        selectNumber();
+        Promise.race([
+          navigator.clipboard.writeText(num),
+          new Promise(function (_, rej) { setTimeout(function () { rej(new Error('clip-timeout')); }, 400); })
+        ]).then(flash, fallback);
+      } else {
+        fallback();
       }
     });
 
