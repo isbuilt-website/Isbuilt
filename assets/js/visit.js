@@ -854,17 +854,35 @@
       });
     }
 
+    function legacyCopy(txt) {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = txt;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      } catch (e) { return false; }
+    }
+
     document.addEventListener('click', function (e) {
       var c = e.target.closest('[data-copy]');
       if (!c) return;
+      e.preventDefault();
       var num = c.getAttribute('data-copy');
-      var label = c.textContent;
+      var label = c.getAttribute('data-label') || c.textContent;
       function flash() {
         c.textContent = t('اتنسخ ✓', 'Copied ✓');
-        setTimeout(function () { c.textContent = label; }, 1600);
+        setTimeout(function () { c.textContent = label; }, 1800);
       }
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(num).then(flash, function () {});
+        navigator.clipboard.writeText(num).then(flash, function () { if (legacyCopy(num)) flash(); });
+      } else if (legacyCopy(num)) {
+        flash();
       }
     });
 
