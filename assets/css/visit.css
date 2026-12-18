@@ -626,3 +626,11 @@ html[lang="ar"] .psheet__sign span{letter-spacing:0;font-size:8.2pt;text-transfo
 .docview__skel{display:flex;align-items:center;justify-content:center;min-height:220px;font-size:13.5px;color:#8a8272;padding:20px;text-align:center}
 .docview__open{display:inline-block;margin-top:10px;font-size:13px;color:#8a6d2f;text-decoration:underline}
 @media (max-width:560px){.docview{padding:12px}.docview__frame{max-width:100%}}
+
+/* balanced sheet columns */
+.psheet__body{display:grid;grid-template-columns:1fr 1fr;column-gap:26px;align-items:start;margin-top:12px}
+.psheet__body section{break-inside:avoid}
+.psheet__body section>h2:first-child{margin-top:0}
+
+/* step 7: review the PDF, then send */
+.reviewbtn{margin-bottom:10px;border-color:rgba(10,26,42,.35)}
