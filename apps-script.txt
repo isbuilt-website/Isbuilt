@@ -1,30 +1,94 @@
-// IS BUILT — استقبال طلبات الموقع وإرسالها على إيميل الشركة مع ملف الـ PDF
-// الصق الكود ده كله في محرر Apps Script، وبعدين Deploy → Web app.
+// IS BUILT — mail endpoint for the visit request page.
+// Runs as the company Gmail account, at a public URL, so every limit below is enforced here.
+// Nothing from the request can choose the recipient, the sender or the subject prefix.
+
+var RECIPIENT     = 'isbuiltofficial@gmail.com';  // fixed in code, never read from the request
+var SENDER_NAME   = 'IS BUILT website';           // From stays the company account
+var MAX_CHARS     = 2500000;                      // whole request body incl. base64 PDF (~1.8 MB of PDF)
+var MAX_PDF_BYTES = 2000000;                      // decoded PDF ceiling
+var MIN_PDF_BYTES = 1000;
+var MAX_PER_HOUR  = 15;                           // sends allowed per rolling hour
+var MAX_PER_DAY   = 40;                           // sends allowed per day (Cairo date)
+var MAX_BODY      = 20000;                        // characters of summary text kept
+var REF_RE        = /^IB-\d{8}-\d{4}$/;
 
 function doGet() {
-  return ContentService.createTextOutput('IS BUILT mail endpoint is live');
+  return ContentService.createTextOutput('IS BUILT mail endpoint')
+    .setMimeType(ContentService.MimeType.TEXT);
+}
+
+function refuse(reason) {
+  return ContentService
+    .createTextOutput(JSON.stringify({ ok: false, error: reason }))
+    .setMimeType(ContentService.MimeType.JSON);
 }
 
 function doPost(e) {
+  // POST only, plain text only, size capped before anything is parsed
+  if (!e || !e.postData || typeof e.postData.contents !== 'string') return refuse('bad_request');
+  if (String(e.postData.type || '').indexOf('text/plain') !== 0) return refuse('bad_type');
+  var raw = e.postData.contents;
+  if (raw.length > MAX_CHARS) return refuse('too_large');
+
+  var data;
+  try { data = JSON.parse(raw); } catch (err) { return refuse('bad_json'); }
+  if (!data || typeof data !== 'object') return refuse('bad_json');
+
+  var name = String(data.name || '').trim();
+  var ref = String(data.ref || '').trim();
+  var file = String(data.filename || '');
+  var pdf = String(data.pdf || '');
+
+  if (name.length < 2 || name.length > 80) return refuse('bad_name');
+  if (!REF_RE.test(ref)) return refuse('bad_ref');
+  if (!pdf) return refuse('no_file');
+  if (file.indexOf(ref) === -1 || !/\.pdf$/i.test(file)) return refuse('bad_file');
+
+  if (!underLimit()) return refuse('rate_limited');
+
+  var bytes;
+  try { bytes = Utilities.base64Decode(pdf); } catch (err) { return refuse('bad_file'); }
+  if (!bytes || bytes.length < MIN_PDF_BYTES) return refuse('bad_file');
+  if (bytes.length > MAX_PDF_BYTES) return refuse('too_large');
+  var head = '';
+  for (var i = 0; i < 5 && i < bytes.length; i++) head += String.fromCharCode(bytes[i]);
+  if (head !== '%PDF-') return refuse('not_pdf');
+
+  var subject = (data.lang === 'en' ? 'Site visit request — ' : 'طلب زيارة — ') + name + ' — ' + ref;
+  var body = String(data.body || '').slice(0, MAX_BODY);
+
   try {
-    var data = JSON.parse((e && e.postData && e.postData.contents) || '{}');
-    var to = 'isbuiltofficial@gmail.com';
-    var subject = data.subject || 'IS BUILT request';
-    var body = data.body || '';
-    var atts = [];
-    if (data.pdf) {
-      atts.push(Utilities.newBlob(Utilities.base64Decode(data.pdf), 'application/pdf', data.filename || 'request.pdf'));
-    }
-    var msg = GmailApp.sendEmail(to, subject, body, {
-      attachments: atts,
-      name: 'IS BUILT website'
+    var msg = GmailApp.sendEmail(RECIPIENT, subject, body, {
+      name: SENDER_NAME,
+      attachments: [Utilities.newBlob(bytes, 'application/pdf', file)]
     });
+    bump();
     return ContentService
-      .createTextOutput(JSON.stringify({ ok: true, id: msg.getId(), attachments: atts.length }))
+      .createTextOutput(JSON.stringify({ ok: true, id: msg.getId() }))
       .setMimeType(ContentService.MimeType.JSON);
   } catch (err) {
-    return ContentService
-      .createTextOutput(JSON.stringify({ ok: false, error: String(err) }))
-      .setMimeType(ContentService.MimeType.JSON);
+    return refuse('send_failed');
   }
+}
+
+// ---- send caps: counters only, no request content is ever stored ----
+function hourKey() { return 'h' + Math.floor(new Date().getTime() / 3600000); }
+function dayKey() {
+  return 'd' + Utilities.formatDate(new Date(), 'Africa/Cairo', 'yyyyMMdd');
+}
+
+function underLimit() {
+  var cache = CacheService.getScriptCache();
+  var props = PropertiesService.getScriptProperties();
+  var hour = Number(cache.get(hourKey()) || 0);
+  var day = props.getProperty('day') === dayKey() ? Number(props.getProperty('count') || 0) : 0;
+  return hour < MAX_PER_HOUR && day < MAX_PER_DAY;
+}
+
+function bump() {
+  var cache = CacheService.getScriptCache();
+  var props = PropertiesService.getScriptProperties();
+  cache.put(hourKey(), String(Number(cache.get(hourKey()) || 0) + 1), 3600);
+  var day = props.getProperty('day') === dayKey() ? Number(props.getProperty('count') || 0) : 0;
+  props.setProperties({ day: dayKey(), count: String(day + 1) });
 }
