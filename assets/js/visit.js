@@ -620,6 +620,8 @@
 
   /* ---- send the request PDF to the company by email (FormSubmit, free, real attachment) ---- */
   var EMAIL_ENDPOINT = 'https://formsubmit.co/isbuiltofficial@gmail.com';
+  /* fast route: the company's own Google Apps Script web app; when set it replaces FormSubmit */
+  var MAIL_API = '';
   var EMAIL_WAIT_MS = 45000;
   var EMAIL_GIVE_UP_MS = 600000;
   var sending = false;
@@ -635,7 +637,39 @@
     return String(msg || '').replace(/\*/g, '').replace(/━+/g, '----');
   }
 
+  function apiSend(blob, name, ref, msg, hooks) {
+    hooks = hooks || {};
+    return new Promise(function (resolve) {
+      var reader = new FileReader();
+      reader.onerror = function () { resolve({ ok: false, reason: 'read' }); };
+      reader.onload = function () {
+        var b64 = String(reader.result || '').split(',')[1] || '';
+        var payload = {
+          subject: (isEn() ? 'Site visit request — IS BUILT — ' : 'طلب زيارة — IS BUILT — ') + ref,
+          body: emailBody(msg),
+          filename: name,
+          pdf: b64
+        };
+        var slow = setTimeout(function () { if (hooks.onSlow) hooks.onSlow(); }, 6000);
+        fetch(MAIL_API, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        }).then(function (r) { return r.json(); }).then(function (data) {
+          clearTimeout(slow);
+          if (data && data.ok) resolve({ ok: true, id: data.id || null });
+          else resolve({ ok: false, reason: (data && data.error) || 'api' });
+        }).catch(function () {
+          clearTimeout(slow);
+          resolve({ ok: false, reason: 'net' });
+        });
+      };
+      reader.readAsDataURL(blob);
+    });
+  }
+
   function emailSend(blob, name, ref, msg, hooks) {
+    if (MAIL_API) return apiSend(blob, name, ref, msg, hooks);
     hooks = hooks || {};
     return new Promise(function (resolve) {
       var frameName = 'isb_mail_' + Date.now();
@@ -736,47 +770,28 @@
   }
 
   function sendPendingState(ref, name, msg) {
-    var blob = pdfBlob;
     setResult(t('الطلب بيتبعت', 'Your request is on its way'),
-      t('الخدمة بتاخد وقت أطول من المعتاد. سيب الصفحة مفتوحة — لو ماوصلش إشعار، نزّل الملف وابعته على واتساب الشركة.',
-        'The service is slower than usual. Keep this page open — if no confirmation comes, download the file and send it on the company WhatsApp.'), ref, true);
+      t('الخدمة بتاخد وقت أطول من المعتاد. سيب الصفحة مفتوحة — لو ماوصلش إشعار، كلّمنا على 0127 117 9643.',
+        'The service is slower than usual. Keep this page open — if no confirmation comes, call 0127 117 9643.'), ref, true);
     var note = $('#resNote');
-    if (note) note.textContent = t('واتساب مش بياخد الملف لوحده — نزّله الأول وبعدين ارفقه في المحادثة.',
-      'WhatsApp does not take the file on its own — download it first, then attach it in the chat.');
-    var wc = $('#waCopyLink');
-    if (wc) wc.href = waHref(msg);
+    if (note) note.textContent = t('بنرد على كل طلب في نفس اليوم.', 'We answer every request the same day.');
     setPdfState('wait', '<b>' + t('لسه بيتبعت', 'Still sending') + '</b><span>' +
-      t('الملف بيتبعت على إيميل الشركة، بس بياخد وقت. سيب الصفحة مفتوحة، ولو حابب ابعت نسخة واتساب من تحت.',
-        'The file is going to the company by email, but it is slow. Keep this page open, or send a WhatsApp copy below.') + '</span>' +
-      '<span class="pdfstate__row">' +
-      (blob ? '<button type="button" class="btn btn--solid" id="dlBtn">' + t('نزّل ملف الطلب (PDF)', 'Download the request PDF') + '</button>' : '') +
-      '<a class="btn btn--ghost" href="' + waHref(msg) + '" target="_blank" rel="noopener">' + t('افتح واتساب الشركة', 'Open the company WhatsApp') + '</a>' +
-      '</span>');
-    var dl = $('#dlBtn');
-    if (dl && blob) dl.addEventListener('click', function () { download(blob, name); });
+      t('الملف بيتبعت على إيميل الشركة، بس بياخد وقت. سيب الصفحة مفتوحة.',
+        'The file is going to the company by email, but it is slow. Keep this page open.') + '</span>');
   }
 
   function sendFailedState(ref, name, msg) {
     var blob = pdfBlob;
-    setResult(t('مش قادرين نأكد إن الملف اتبعت', 'We could not confirm the file was sent'),
-      t('الطلب نفسه محفوظ هنا. نزّل ملف الـ PDF وابعته على واتساب الشركة على 0127 117 9643.',
-        'Your request is still here. Download the PDF and send it on the company WhatsApp at 0127 117 9643.'), ref, true);
+    setResult(t('مش قادرين نبعت الملف من هنا', 'We could not send the file from here'),
+      t('نزّل ملف الـ PDF وابعته على واتساب الشركة على 0127 117 9643.', 'Download the PDF and send it on the company WhatsApp at 0127 117 9643.'), ref, true);
     var note = $('#resNote');
-    if (note) note.textContent = t('واتساب مش بياخد الملف لوحده — نزّله الأول وبعدين ارفقه في المحادثة.',
-      'WhatsApp does not take the file on its own — download it first, then attach it in the chat.');
-    var wc = $('#waCopyLink');
-    if (wc) wc.href = waHref(msg);
+    if (note) note.textContent = t('بنرد على كل طلب في نفس اليوم.', 'We answer every request the same day.');
     setPdfState('alt', '<b>' + t('الإرسال ماوصلش', 'The send did not go through') + '</b><span>' +
-      t('ده مش خطأ منك. نزّل الملف وابعته على واتساب الشركة، والتفاصيل كلها موجودة تحت.',
-        'This is not your fault. Download the file and send it on the company WhatsApp; the full details are below.') + '</span>' +
-      '<span class="pdfstate__row">' +
-      (blob ? '<button type="button" class="btn btn--solid" id="dlBtn">' + t('نزّل ملف الطلب (PDF)', 'Download the request PDF') + '</button>' : '') +
-      '<a class="btn btn--ghost" href="' + waHref(msg) + '" target="_blank" rel="noopener">' + t('افتح واتساب الشركة', 'Open the company WhatsApp') + '</a>' +
-      '</span>');
+      t('ده مش خطأ منك. نزّل الملف وابعته على رقم الشركة 0127 117 9643.',
+        'This is not your fault. Download the file and send it to the company number 0127 117 9643.') + '</span>' +
+      (blob ? '<span class="pdfstate__row"><button type="button" class="btn btn--solid" id="dlBtn">' + t('نزّل ملف الطلب (PDF)', 'Download the request PDF') + '</button></span>' : ''));
     var dl = $('#dlBtn');
     if (dl && blob) dl.addEventListener('click', function () { download(blob, name); });
-    var box = $('#vresult');
-    if (box) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 
   /* ---- the PDF shown on step 7, and the exact file that gets shared ---- */
