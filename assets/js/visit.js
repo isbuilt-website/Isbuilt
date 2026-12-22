@@ -647,6 +647,9 @@
       reader.onload = function () {
         var b64 = String(reader.result || '').split(',')[1] || '';
         var payload = {
+          lang: isEn() ? 'en' : 'ar',
+          name: clientName,
+          ref: ref,
           subject: (isEn() ? 'Site visit request — IS BUILT — ' : 'طلب زيارة — IS BUILT — ') + ref,
           body: emailBody(msg),
           filename: name,
