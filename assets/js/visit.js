@@ -633,8 +633,10 @@
     catch (e) { return location.origin + location.pathname.replace(/[^/]*$/, '') + q; }
   }
 
-  function emailBody(msg) {
-    return String(msg || '').replace(/\*/g, '').replace(/━+/g, '----');
+  function emailBody(msg, clientName, ref) {
+    var head = (isEn() ? 'Client: ' : 'العميل: ') + (clientName || '') +
+               (ref ? '\n' + (isEn() ? 'Request no. ' : 'رقم الطلب: ') + ref : '') + '\n\n';
+    return head + String(msg || '').replace(/\*/g, '').replace(/━+/g, '----');
   }
 
   function apiSend(blob, name, ref, msg, hooks) {
@@ -690,7 +692,9 @@
         i.type = 'hidden'; i.name = n; i.value = v;
         form.appendChild(i);
       }
-      field('_subject', (isEn() ? 'Site visit request — IS BUILT — ' : 'طلب زيارة — IS BUILT — ') + ref);
+      var clientName = $('#name').value.trim();
+      field('_subject', (isEn() ? 'Site visit request — ' : 'طلب زيارة — ') + clientName +
+        (ref ? ' — ' + ref : ''));
       field('_captcha', 'false');
       field('_template', 'table');
       field('_honey', '');
@@ -698,7 +702,7 @@
       field('name', $('#name').value.trim());
       field('phone', normalizePhone($('#phone').value));
       field('reference', ref);
-      field('summary', emailBody(msg));
+      field('summary', emailBody(msg, clientName, ref));
 
       var input = document.createElement('input');
       input.type = 'file';
