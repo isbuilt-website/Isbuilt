@@ -774,8 +774,8 @@
 
   function sendPendingState(ref, name, msg) {
     setResult(t('الطلب بيتبعت', 'Your request is on its way'),
-      t('الخدمة بتاخد وقت أطول من المعتاد. سيب الصفحة مفتوحة — لو ماوصلش إشعار، كلّمنا على 0127 117 9643 أو 0155 800 4815.',
-        'The service is slower than usual. Keep this page open — if no confirmation comes, call 0127 117 9643 or 0155 800 4815.'), ref, true);
+      t('الخدمة بتاخد وقت أطول من المعتاد. سيب الصفحة مفتوحة — لو ماوصلش إشعار، كلّمنا على 0127 117 9643 أو 0101 360 2941.',
+        'The service is slower than usual. Keep this page open — if no confirmation comes, call 0127 117 9643 or 0101 360 2941.'), ref, true);
     var note = $('#resNote');
     if (note) note.textContent = t('بنرد على كل طلب خلال ٢٤ ساعة.', 'We answer every request within 24 hours.');
     setPdfState('wait', '<b>' + t('لسه بيتبعت', 'Still sending') + '</b><span>' +
@@ -786,12 +786,12 @@
   function sendFailedState(ref, name, msg) {
     var blob = pdfBlob;
     setResult(t('مش قادرين نبعت الملف من هنا', 'We could not send the file from here'),
-      t('نزّل ملف الـ PDF وابعته على واتساب الشركة على 0127 117 9643 أو 0155 800 4815.', 'Download the PDF and send it on the company WhatsApp at 0127 117 9643 or 0155 800 4815.'), ref, true);
+      t('نزّل ملف الـ PDF وابعته على واتساب الشركة على 0127 117 9643 أو 0101 360 2941.', 'Download the PDF and send it on the company WhatsApp at 0127 117 9643 or 0101 360 2941.'), ref, true);
     var note = $('#resNote');
     if (note) note.textContent = t('بنرد على كل طلب خلال ٢٤ ساعة.', 'We answer every request within 24 hours.');
     setPdfState('alt', '<b>' + t('الإرسال ماوصلش', 'The send did not go through') + '</b><span>' +
-      t('ده مش خطأ منك. نزّل الملف وابعته على رقم الشركة 0127 117 9643 أو 0155 800 4815.',
-        'This is not your fault. Download the file and send it to the company number 0127 117 9643 or 0155 800 4815.') + '</span>' +
+      t('ده مش خطأ منك. نزّل الملف وابعته على رقم الشركة 0127 117 9643 أو 0101 360 2941.',
+        'This is not your fault. Download the file and send it to the company number 0127 117 9643 or 0101 360 2941.') + '</span>' +
       (blob ? '<span class="pdfstate__row"><button type="button" class="btn btn--solid" id="dlBtn">' + t('نزّل ملف الطلب (PDF)', 'Download the request PDF') + '</button></span>' : ''));
     var dl = $('#dlBtn');
     if (dl && blob) dl.addEventListener('click', function () { download(blob, name); });

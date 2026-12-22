@@ -400,7 +400,7 @@
     h.push('<p class="psheet__promise">' + t('الزيارة والمقايسة الأولية مجانًا · بنرد على كل طلب خلال ٢٤ ساعة',
                                              'The visit and the first estimate are free · every request answered within 24 hours') + '</p>');
     h.push('<p class="psheet__contact">' +
-           '<span class="ltr">0127 117 9643</span> · <span class="ltr">0155 800 4815</span> · <span class="ltr">isbuiltofficial@gmail.com</span> · ' +
+           '<span class="ltr">0127 117 9643</span> · <span class="ltr">0101 360 2941</span> · <span class="ltr">isbuiltofficial@gmail.com</span> · ' +
            t('مدينة السادات و6 أكتوبر — مصر', 'Sadat City & 6th of October — Egypt') + '</p>');
     h.push('</footer>');
     h.push('<p class="psheet__foot"><span>IS BUILT · <span class="ltr">isbuilt-website.github.io/Isbuilt</span></span>' +
