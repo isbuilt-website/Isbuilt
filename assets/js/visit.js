@@ -620,7 +620,8 @@
 
   /* ---- send the request PDF to the company by email (FormSubmit, free, real attachment) ---- */
   var EMAIL_ENDPOINT = 'https://formsubmit.co/isbuiltofficial@gmail.com';
-  var EMAIL_WAIT_MS = 90000;
+  var EMAIL_WAIT_MS = 45000;
+  var EMAIL_GIVE_UP_MS = 600000;
   var sending = false;
   var sentOnce = false;
 
@@ -691,10 +692,11 @@
           settled = true; clearInterval(timer); resolve({ ok: true });
           return;
         }
+        if (Date.now() - started > EMAIL_GIVE_UP_MS) { clearInterval(timer); return; }
         if (settled) return;
         if (!slowShown && Date.now() - started > 12000) { slowShown = true; if (hooks.onSlow) hooks.onSlow(); }
         if (Date.now() - started > EMAIL_WAIT_MS) {
-          settled = true; clearInterval(timer); resolve({ ok: false, reason: 'timeout' });
+          settled = true; resolve({ ok: false, pending: true });
         }
       }, 1200);
 
@@ -731,6 +733,27 @@
     if (wc) wc.href = waHref(msg);
     var box = $('#vresult');
     if (box) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function sendPendingState(ref, name, msg) {
+    var blob = pdfBlob;
+    setResult(t('الطلب بيتبعت', 'Your request is on its way'),
+      t('الخدمة بتاخد وقت أطول من المعتاد. سيب الصفحة مفتوحة — لو ماوصلش إشعار، نزّل الملف وابعته على واتساب الشركة.',
+        'The service is slower than usual. Keep this page open — if no confirmation comes, download the file and send it on the company WhatsApp.'), ref, true);
+    var note = $('#resNote');
+    if (note) note.textContent = t('واتساب مش بياخد الملف لوحده — نزّله الأول وبعدين ارفقه في المحادثة.',
+      'WhatsApp does not take the file on its own — download it first, then attach it in the chat.');
+    var wc = $('#waCopyLink');
+    if (wc) wc.href = waHref(msg);
+    setPdfState('wait', '<b>' + t('لسه بيتبعت', 'Still sending') + '</b><span>' +
+      t('الملف بيتبعت على إيميل الشركة، بس بياخد وقت. سيب الصفحة مفتوحة، ولو حابب ابعت نسخة واتساب من تحت.',
+        'The file is going to the company by email, but it is slow. Keep this page open, or send a WhatsApp copy below.') + '</span>' +
+      '<span class="pdfstate__row">' +
+      (blob ? '<button type="button" class="btn btn--solid" id="dlBtn">' + t('نزّل ملف الطلب (PDF)', 'Download the request PDF') + '</button>' : '') +
+      '<a class="btn btn--ghost" href="' + waHref(msg) + '" target="_blank" rel="noopener">' + t('افتح واتساب الشركة', 'Open the company WhatsApp') + '</a>' +
+      '</span>');
+    var dl = $('#dlBtn');
+    if (dl && blob) dl.addEventListener('click', function () { download(blob, name); });
   }
 
   function sendFailedState(ref, name, msg) {
@@ -848,6 +871,7 @@
       });
     }).then(function (r) {
       if (r && r.ok) { sentState(ref, msg); }
+      else if (r && r.pending) { sendPendingState(ref, name, msg); }
       else { sendFailedState(ref, name, msg); }
     }).catch(function (e) {
       sendFailedState(ref, name, msg);
