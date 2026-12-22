@@ -381,6 +381,7 @@ html[dir="rtl"] .clist__v.ltr{text-align:right}
 .footer nav a:hover{color:var(--gold-lt)}
 .footer__tel{direction:ltr;font-size:13px;color:rgba(255,255,255,.8)}
 .footer__tel + .footer__tel{margin-inline-start:2px}
+.footer__tel + .footer__tel::before{content:"·";margin-inline-end:8px;color:rgba(255,255,255,.45);font-weight:400}
 .clist__nums{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}
 .footer__copy{
   width:100%;border-top:1px solid rgba(255,255,255,.08);
