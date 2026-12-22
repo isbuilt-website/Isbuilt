@@ -513,14 +513,9 @@
      ================================================================= */
   function showResult(msg) {
     var box = $('#vresult');
-    if (!box) return;
-    box.removeAttribute('hidden');
-    $('#preview').textContent = msg;
-    var mail = $('#mailLink');
-    if (mail) {
-      if (hasEmail()) { mail.hidden = false; mail.href = mailHref(mailSubject(), msg); }
-      else { mail.hidden = true; }
-    }
+    if (box) box.removeAttribute('hidden');
+    var pre = $('#preview');
+    if (pre) pre.textContent = msg;
   }
 
   /* =================================================================
@@ -623,39 +618,142 @@
     return ensureLibs().then(buildCanvas).then(canvasToPdf);
   }
 
-  function shareOrDownload(blob, name) {
-    var file = new File([blob], name, { type: 'application/pdf' });
-    var link = waHref('');
-    if (canShareFiles(file)) {
-      return navigator.share({
-        files: [file],
-        title: t('طلب زيارة — IS BUILT', 'Site visit request — IS BUILT')
-      }).then(function () {
-        setPdfState('ok', '<b>' + t('الملف اتبعت للواتساب', 'The file went to WhatsApp') + '</b>' +
-          '<span>' + t('لو ظهرت قائمة المشاركة واخترت واتساب، الملف بيوصل كـ PDF مرفق مش رسالة نصية.',
-                        'If the share sheet opened and you picked WhatsApp, the brief arrives as an attached PDF, not a text message.') + '</span>');
-      }).catch(function (err) {
-        if (err && err.name === 'AbortError') {
-          setPdfState('wait', '<b>' + t('الملف جاهز', 'The file is ready') + '</b>' +
-            '<span>' + t('قفلت قائمة المشاركة قبل ما تختار. اضغط الزرار تاني واختار واتساب.',
-                          'You closed the share sheet before choosing. Press the button again and pick WhatsApp.') + '</span>');
-          return;
-        }
-        download(blob, name);
-        setPdfState('alt', fallbackHtml(link, name));
-      });
-    }
-    download(blob, name);
-    setPdfState('alt', fallbackHtml(link, name));
-    return Promise.resolve();
+  /* ---- send the request PDF to the company by email (FormSubmit, free, real attachment) ---- */
+  var EMAIL_ENDPOINT = 'https://formsubmit.co/isbuiltofficial@gmail.com';
+  var EMAIL_WAIT_MS = 90000;
+  var sending = false;
+  var sentOnce = false;
+
+  function nextUrl(ref) {
+    var q = 'sent.html?ref=' + encodeURIComponent(ref || '');
+    try { return new URL(q, location.href).href; }
+    catch (e) { return location.origin + location.pathname.replace(/[^/]*$/, '') + q; }
   }
 
-  function fallbackHtml(link, name) {
-    return '<b>' + t('المتصفح ده مش بيدعم إرسال ملف من الصفحة', 'This browser cannot share a file from the page') + '</b>' +
-      '<span>' + t('نزّلنا ملف الـ PDF على جهازك (' + name + '). افتح واتساب الشركة وارفق الملف من علامة المشبك.',
-                    'We saved the PDF to your device (' + name + '). Open the company WhatsApp and attach the file with the paperclip.') + '</span>' +
-      '<span class="pdfstate__row"><a class="btn btn--solid" href="' + link + '" target="_blank" rel="noopener">' +
-      t('افتح واتساب الشركة', 'Open the company WhatsApp') + '</a></span>';
+  function emailBody(msg) {
+    return String(msg || '').replace(/\*/g, '').replace(/━+/g, '----');
+  }
+
+  function emailSend(blob, name, ref, msg, hooks) {
+    hooks = hooks || {};
+    return new Promise(function (resolve) {
+      var frameName = 'isb_mail_' + Date.now();
+      var frame = document.createElement('iframe');
+      frame.name = frameName;
+      frame.title = 'request-send';
+      frame.style.cssText = 'position:fixed;left:-9999px;top:0;width:2px;height:2px;border:0';
+      document.body.appendChild(frame);
+
+      var form = document.createElement('form');
+      form.method = 'POST';
+      form.action = EMAIL_ENDPOINT;
+      form.enctype = 'multipart/form-data';
+      form.target = frameName;
+      form.style.display = 'none';
+      function field(n, v) {
+        var i = document.createElement('input');
+        i.type = 'hidden'; i.name = n; i.value = v;
+        form.appendChild(i);
+      }
+      field('_subject', (isEn() ? 'Site visit request — IS BUILT — ' : 'طلب زيارة — IS BUILT — ') + ref);
+      field('_captcha', 'false');
+      field('_template', 'table');
+      field('_honey', '');
+      field('_next', nextUrl(ref));
+      field('name', $('#name').value.trim());
+      field('phone', normalizePhone($('#phone').value));
+      field('reference', ref);
+      field('summary', emailBody(msg));
+
+      var input = document.createElement('input');
+      input.type = 'file';
+      input.name = 'attachment';
+      var attached = false;
+      try {
+        var dt = new DataTransfer();
+        dt.items.add(new File([blob], name, { type: 'application/pdf' }));
+        input.files = dt.files;
+        attached = !!(input.files && input.files.length);
+      } catch (e) { attached = false; }
+      form.appendChild(input);
+
+      /* a submission without the file is never sent: the client would lose the brief */
+      if (!attached) { resolve({ ok: false, reason: 'nofile' }); return; }
+      document.body.appendChild(form);
+
+      var settled = false, slowShown = false;
+      var started = Date.now();
+      var timer = setInterval(function () {
+        var href = '';
+        try { href = frame.contentWindow.location.href; } catch (e) { href = ''; }
+        if (href && href.indexOf('sent.html') > -1) {
+          if (settled) { clearInterval(timer); if (hooks.onLate) hooks.onLate(); return; }
+          settled = true; clearInterval(timer); resolve({ ok: true });
+          return;
+        }
+        if (settled) return;
+        if (!slowShown && Date.now() - started > 12000) { slowShown = true; if (hooks.onSlow) hooks.onSlow(); }
+        if (Date.now() - started > EMAIL_WAIT_MS) {
+          settled = true; clearInterval(timer); resolve({ ok: false, reason: 'timeout' });
+        }
+      }, 1200);
+
+      try { form.submit(); }
+      catch (e) { settled = true; clearInterval(timer); resolve({ ok: false, reason: 'submit' }); }
+    });
+  }
+
+  function hideResult() {
+    var box = $('#vresult');
+    if (box) box.hidden = true;
+  }
+
+  function setResult(title, line, ref, showRef) {
+    var box = $('#vresult');
+    if (!box) return;
+    box.hidden = false;
+    var h = $('#resTitle'), l = $('#resLine'), row = $('#resRefRow'), r = $('#resRef');
+    if (h) h.textContent = title;
+    if (l) l.textContent = line;
+    if (row && r) { if (showRef && ref) { r.textContent = ref; row.hidden = false; } else { row.hidden = true; } }
+  }
+
+  function sentState(ref, msg) {
+    sentOnce = true;
+    setPdfState(null);
+    setResult(t('تم إرسال طلبك', 'Your request is sent'),
+      t('ملف الـ PDF بتاع طلبك وصل الشركة على الإيميل isbuiltofficial@gmail.com.',
+        'The PDF of your request reached the company at isbuiltofficial@gmail.com.'), ref, true);
+    var note = $('#resNote');
+    if (note) note.textContent = t('احتفظ برقم الطلب: بنرد على كل طلب في نفس اليوم. لو عايز نسخة، تقدر تطبع الملف تحت.',
+      'Keep the request number: we answer every request the same day. You can print the file below.');
+    var wc = $('#waCopyLink');
+    if (wc) wc.href = waHref(msg);
+    var box = $('#vresult');
+    if (box) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function sendFailedState(ref, name, msg) {
+    var blob = pdfBlob;
+    setResult(t('مش قادرين نأكد إن الملف اتبعت', 'We could not confirm the file was sent'),
+      t('الطلب نفسه محفوظ هنا. نزّل ملف الـ PDF وابعته على واتساب الشركة على 0127 117 9643.',
+        'Your request is still here. Download the PDF and send it on the company WhatsApp at 0127 117 9643.'), ref, true);
+    var note = $('#resNote');
+    if (note) note.textContent = t('واتساب مش بياخد الملف لوحده — نزّله الأول وبعدين ارفقه في المحادثة.',
+      'WhatsApp does not take the file on its own — download it first, then attach it in the chat.');
+    var wc = $('#waCopyLink');
+    if (wc) wc.href = waHref(msg);
+    setPdfState('alt', '<b>' + t('الإرسال ماوصلش', 'The send did not go through') + '</b><span>' +
+      t('ده مش خطأ منك. نزّل الملف وابعته على واتساب الشركة، والتفاصيل كلها موجودة تحت.',
+        'This is not your fault. Download the file and send it on the company WhatsApp; the full details are below.') + '</span>' +
+      '<span class="pdfstate__row">' +
+      (blob ? '<button type="button" class="btn btn--solid" id="dlBtn">' + t('نزّل ملف الطلب (PDF)', 'Download the request PDF') + '</button>' : '') +
+      '<a class="btn btn--ghost" href="' + waHref(msg) + '" target="_blank" rel="noopener">' + t('افتح واتساب الشركة', 'Open the company WhatsApp') + '</a>' +
+      '</span>');
+    var dl = $('#dlBtn');
+    if (dl && blob) dl.addEventListener('click', function () { download(blob, name); });
+    var box = $('#vresult');
+    if (box) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 
   /* ---- the PDF shown on step 7, and the exact file that gets shared ---- */
@@ -708,27 +806,52 @@
       if (err) err.scrollIntoView({ behavior: 'smooth', block: 'center' });
       return;
     }
-    var msg = composeMessage();
-    showResult(msg);
-    var res = $('#vresult');
-    if (res) res.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (sending) return;
+    sending = true;
 
+    var msg = composeMessage();
+    var ref = (typeof window.ISB_ref === 'function') ? window.ISB_ref() : '';
+    var name = (window.ISB_briefName ? window.ISB_briefName() : 'IS-BUILT-request.pdf');
     var btn = $('#submitBtn');
     var label = btn ? btn.innerHTML : '';
-    if (btn) { btn.disabled = true; btn.innerHTML = '<span>' + t('بنرسل الملف…', 'Sending the file…') + '</span>'; }
-    setPdfState('wait', '<b>' + t('بنجهّز ملف الطلب', 'Preparing the request file') + '</b><span>' +
-      t('ثانية واحدة — بنجهّز الـ PDF وبعدها بتختار واتساب.', 'One moment while we prepare the PDF, then you pick WhatsApp.') + '</span>');
+    if (btn) { btn.disabled = true; btn.innerHTML = '<span>' + t('بنبعت الطلب…', 'Sending the request…') + '</span>'; }
+    showResult(msg);
+    hideResult();
+    var wc = $('#waCopyLink');
+    if (wc) wc.href = waHref(msg);
+    setPdfState('wait', '<b>' + t('بنجهّز الملف ونبعته', 'Preparing the file and sending it') + '</b><span>' +
+      t('ثانية واحدة — الملف بيتبعت على إيميل الشركة لوحده، مش محتاج تختار حاجة.',
+        'One moment — the file is going to the company by email on its own. Nothing to pick.') + '</span>');
+
+    function done() {
+      sending = false;
+      if (!btn) return;
+      if (sentOnce) {
+        btn.disabled = true;
+        btn.innerHTML = '<span>' + t('تم إرسال الطلب ✓', 'Request sent ✓') + '</span>';
+        return;
+      }
+      btn.disabled = false;
+      btn.innerHTML = label;
+    }
 
     var ready = pdfBlob ? Promise.resolve(pdfBlob) : makePdf().then(function (b) { pdfBlob = b; return b; });
 
-    ready
-      .then(function (blob) { return shareOrDownload(blob, (window.ISB_briefName ? window.ISB_briefName() : 'IS-BUILT-request.pdf')); })
-      .catch(function (e) {
-        setPdfState('alt', '<b>' + t('مش عارفين نجهّز الملف هنا', 'We could not build the file here') + '</b><span>' +
-          t('استخدم «اطبع الملخص» واختار «حفظ كـ PDF»، وبعدها ارفق الملف على واتساب الشركة.',
-            'Use “Print the summary” and choose “Save as PDF”, then attach the file in the company WhatsApp.') + '</span>');
-      })
-      .then(function () { if (btn) { btn.disabled = false; btn.innerHTML = label; } });
+    ready.then(function (blob) {
+      return emailSend(blob, name, ref, msg, {
+        onSlow: function () {
+          setPdfState('wait', '<b>' + t('الإرسال بياخد وقت أطول شوية', 'This is taking a little longer') + '</b><span>' +
+            t('سيب الصفحة مفتوحة — الملف لسه بيتبعت. لو حابب، التفاصيل تحت جاهزة كنسخة واتساب.',
+              'Keep this page open — the file is still sending. If you prefer, the details below are ready as a WhatsApp copy.') + '</span>');
+        },
+        onLate: function () { sentState(ref, msg); }
+      });
+    }).then(function (r) {
+      if (r && r.ok) { sentState(ref, msg); }
+      else { sendFailedState(ref, name, msg); }
+    }).catch(function (e) {
+      sendFailedState(ref, name, msg);
+    }).then(done);
   }
 
   /* =================================================================
@@ -904,14 +1027,6 @@
       }
     });
 
-    var again = $('#waLink');
-    if (again) {
-      again.addEventListener('click', function (e) {
-        e.preventDefault();
-        send();
-      });
-    }
-
     var copy = $('#copyBtn');
     if (copy) {
       copy.addEventListener('click', function () {
@@ -1022,17 +1137,6 @@
     initDrawer();
     bindEvents();
     initMbar();
-    var alt = $('#formAlt');
-    if (alt) { if (hasEmail()) { alt.hidden = false; } else { alt.hidden = true; } }
-    var emailBtn = $('#emailBtn');
-    if (emailBtn && hasEmail()) {
-      emailBtn.addEventListener('click', function () {
-        if (!validate()) { return; }
-        var msg = composeMessage();
-        showResult(msg);
-        window.location.href = mailHref(mailSubject(), msg);
-      });
-    }
     var tel = intlPhone();
     $$('a[href^="tel:"]').forEach(function (a) { a.href = 'tel:' + tel; });
   }
