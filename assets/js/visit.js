@@ -757,12 +757,11 @@
   function sentState(ref, msg) {
     sentOnce = true;
     setPdfState(null);
-    setResult(t('تم إرسال طلبك', 'Your request is sent'),
-      t('ملف الـ PDF بتاع طلبك وصل الشركة على الإيميل isbuiltofficial@gmail.com.',
-        'The PDF of your request reached the company at isbuiltofficial@gmail.com.'), ref, true);
+    setResult(t('تم إرسال الطلب بنجاح', 'Your request was sent successfully'),
+      t('وسيقوم أحد مهندسينا بالتواصل معكم خلال ٢٤ ساعة.', 'One of our engineers will contact you within 24 hours.'), ref, true);
     var note = $('#resNote');
-    if (note) note.textContent = t('احتفظ برقم الطلب: بنرد على كل طلب في نفس اليوم. لو عايز نسخة، تقدر تطبع الملف تحت.',
-      'Keep the request number: we answer every request the same day. You can print the file below.');
+    if (note) note.textContent = t('احتفظ برقم الطلب — تقدر تطبع الملف تحت.',
+      'Keep the request number — you can print the file below.');
     var wc = $('#waCopyLink');
     if (wc) wc.href = waHref(msg);
     var box = $('#vresult');
