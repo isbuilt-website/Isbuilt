@@ -285,6 +285,7 @@ html[lang="ar"] .tile__soon{letter-spacing:0;font-size:10.5px;text-transform:non
 .visit__list svg{width:15px;height:15px;color:var(--gold-lt);flex:none;margin-top:4px}
 .visit__tel{display:inline-flex;align-items:center;gap:10px;margin-top:30px;color:var(--gold-lt);font-size:16px;letter-spacing:.04em;direction:ltr;font-weight:500}
 .visit__tel:hover{color:#fff}
+.visit__tel + .visit__tel{margin-top:10px}
 
 .form{background:var(--card);color:var(--ink);padding:clamp(22px,3vw,34px);border:1px solid rgba(226,198,141,.4)}
 .form__title{font-size:1.05rem;font-weight:700;margin-bottom:4px}
@@ -379,6 +380,8 @@ html[dir="rtl"] .clist__v.ltr{text-align:right}
 .footer nav{display:flex;gap:20px;font-size:12.5px;flex-wrap:wrap}
 .footer nav a:hover{color:var(--gold-lt)}
 .footer__tel{direction:ltr;font-size:13px;color:rgba(255,255,255,.8)}
+.footer__tel + .footer__tel{margin-inline-start:2px}
+.clist__nums{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}
 .footer__copy{
   width:100%;border-top:1px solid rgba(255,255,255,.08);
   margin-top:26px;padding-top:20px;font-size:11px;
