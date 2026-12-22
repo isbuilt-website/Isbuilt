@@ -1,0 +1,30 @@
+// IS BUILT — استقبال طلبات الموقع وإرسالها على إيميل الشركة مع ملف الـ PDF
+// الصق الكود ده كله في محرر Apps Script، وبعدين Deploy → Web app.
+
+function doGet() {
+  return ContentService.createTextOutput('IS BUILT mail endpoint is live');
+}
+
+function doPost(e) {
+  try {
+    var data = JSON.parse((e && e.postData && e.postData.contents) || '{}');
+    var to = 'isbuiltofficial@gmail.com';
+    var subject = data.subject || 'IS BUILT request';
+    var body = data.body || '';
+    var atts = [];
+    if (data.pdf) {
+      atts.push(Utilities.newBlob(Utilities.base64Decode(data.pdf), 'application/pdf', data.filename || 'request.pdf'));
+    }
+    var msg = GmailApp.sendEmail(to, subject, body, {
+      attachments: atts,
+      name: 'IS BUILT website'
+    });
+    return ContentService
+      .createTextOutput(JSON.stringify({ ok: true, id: msg.getId(), attachments: atts.length }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService
+      .createTextOutput(JSON.stringify({ ok: false, error: String(err) }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}
