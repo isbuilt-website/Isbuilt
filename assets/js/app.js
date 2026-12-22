@@ -86,7 +86,7 @@
     }
 
     var tel = intlPhone();
-    $$('a[href^="tel:"]').forEach(function (a) { a.href = 'tel:' + tel; });
+    $$('a[href^="tel:"]:not([data-tel="alt"])').forEach(function (a) { a.href = 'tel:' + tel; });
   }
 
   /* ---------------------------------------------------------------
