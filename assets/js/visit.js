@@ -773,7 +773,7 @@
       t('الخدمة بتاخد وقت أطول من المعتاد. سيب الصفحة مفتوحة — لو ماوصلش إشعار، كلّمنا على 0127 117 9643.',
         'The service is slower than usual. Keep this page open — if no confirmation comes, call 0127 117 9643.'), ref, true);
     var note = $('#resNote');
-    if (note) note.textContent = t('بنرد على كل طلب في نفس اليوم.', 'We answer every request the same day.');
+    if (note) note.textContent = t('بنرد على كل طلب خلال ٢٤ ساعة.', 'We answer every request within 24 hours.');
     setPdfState('wait', '<b>' + t('لسه بيتبعت', 'Still sending') + '</b><span>' +
       t('الملف بيتبعت على إيميل الشركة، بس بياخد وقت. سيب الصفحة مفتوحة.',
         'The file is going to the company by email, but it is slow. Keep this page open.') + '</span>');
@@ -784,7 +784,7 @@
     setResult(t('مش قادرين نبعت الملف من هنا', 'We could not send the file from here'),
       t('نزّل ملف الـ PDF وابعته على واتساب الشركة على 0127 117 9643.', 'Download the PDF and send it on the company WhatsApp at 0127 117 9643.'), ref, true);
     var note = $('#resNote');
-    if (note) note.textContent = t('بنرد على كل طلب في نفس اليوم.', 'We answer every request the same day.');
+    if (note) note.textContent = t('بنرد على كل طلب خلال ٢٤ ساعة.', 'We answer every request within 24 hours.');
     setPdfState('alt', '<b>' + t('الإرسال ماوصلش', 'The send did not go through') + '</b><span>' +
       t('ده مش خطأ منك. نزّل الملف وابعته على رقم الشركة 0127 117 9643.',
         'This is not your fault. Download the file and send it to the company number 0127 117 9643.') + '</span>' +
