@@ -10,10 +10,10 @@
 <meta property="og:description" content="تفاصيل الوحدة، نطاق التعاقد، وبنود التشطيب اللي محتاجها — في طلب واحد.">
 <meta property="og:image" content="assets/img/logo.jpg">
 <meta property="og:type" content="website">
-<link rel="icon" href="assets/img/favicon.png?v=20261219n" type="image/png">
-<link rel="apple-touch-icon" href="assets/img/favicon.png?v=20261219n">
-<link rel="stylesheet" href="assets/css/styles.css?v=20261219n">
-<link rel="stylesheet" href="assets/css/visit.css?v=20261219n">
+<link rel="icon" href="assets/img/favicon.png?v=20261222a" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/favicon.png?v=20261222a">
+<link rel="stylesheet" href="assets/css/styles.css?v=20261222a">
+<link rel="stylesheet" href="assets/css/visit.css?v=20261222a">
 <script>
 (function(){
   var l='ar', fromUrl=false;
@@ -38,7 +38,7 @@
 <header class="header">
   <div class="wrap header__inner">
     <a class="brand" href="index.html" aria-label="IS BUILT">
-      <img src="assets/img/logo-mark-128.png?v=20261219n" alt="شعار IS BUILT" width="42" height="42">
+      <img src="assets/img/logo-mark-128.png?v=20261222a" alt="شعار IS BUILT" width="42" height="42">
       <span class="brand__txt">
         <span class="brand__name">IS BUILT</span>
         <span class="brand__sub" data-en="Interior · Finishing · Construction">ديكور · تشطيبات · مقاولات</span>
@@ -372,7 +372,7 @@
         <div class="step__head">
           <span class="step__num">07</span>
           <div>
-            <h2 class="step__t" id="s7t" data-en="Check the request, then it goes to WhatsApp.">راجع الطلب، وبعده يطلع على واتساب.</h2>
+            <h2 class="step__t" id="s7t" data-en="Check the request, then it goes to the company by email.">راجع الطلب، وبعده بيتبعت للشركة على الإيميل.</h2>
             <p class="step__s" data-en="Each line below takes you back to its step if something needs changing.">كل سطر تحت بترجع منه للخطوة بتاعته لو فيه حاجة تتغير.</p>
           </div>
           
@@ -398,27 +398,26 @@
             <span data-en="Send the request">إرسال الطلب</span>
           </button>
           <div class="sendto">
-            <span class="sendto__lbl" data-en="Press Send, WhatsApp opens, pick the company chat on">اضغط إرسال الطلب، واتساب هيفتح، اختار محادثة الشركة على</span>
+            <span class="sendto__lbl" data-en="Prefer WhatsApp? Send the same details as a message on">تفضل واتساب؟ ابعت نفس التفاصيل كرسالة على</span>
             <b class="sendto__num ltr">0127 117 9643</b>
-            <span class="sendto__lbl" data-en="and send the file.">وابعت الملف.</span>
             <button type="button" class="sendto__copy" data-copy="01271179643" data-en="Copy the number">انسخ الرقم</button>
           </div>
-          <p class="submitblock__note" data-en="We build a one-page PDF of your request and hand it to your phone to share. You pick WhatsApp, the file goes as an attachment, and you press send. Nothing is sent automatically and nothing is stored on a server.">
-            بنجهّز ملف PDF من صفحة واحدة لطلبك، وبنسلّمه لموبايلك يشاركه. تختار واتساب، الملف بيروح مرفق، وانت اللي بتضغط إرسال. مفيش حاجة بتتبعت لوحدها ومفيش بيانات بتتخزن على سيرفر.
+          <p class="submitblock__note" data-en="We build a one-page PDF of your request and email it to the company for you, with the request number in the subject line and in the file name. Nothing else to press, and nothing is stored on a server.">
+            بنجهّز ملف PDF من صفحة واحدة لطلبك وبتبعته للشركة على الإيميل بدل منك، ورقم الطلب بيكون في عنوان الرسالة وفي اسم الملف. مفيش أي خطوة تانية، ومفيش بيانات بتتخزن على سيرفر.
           </p>
           <div class="pdfstate" id="pdfState" hidden aria-live="polite"></div>
-          <p class="form__alt" id="formAlt" hidden><span data-en="Not on WhatsApp?">مش على واتساب؟</span> <button type="button" id="emailBtn" data-en="Send the same details by email">ابعت نفس البيانات على الإيميل</button></p>
+          <p class="form__alt" id="formAlt"><span data-en="Or send the same details as a WhatsApp message:">أو ابعت نفس التفاصيل كرسالة واتساب:</span> <a href="https://wa.me/201271179643" target="_blank" rel="noopener" id="waAlt" data-en="open the company chat">افتح محادثة الشركة</a></p>
 
           <div class="vresult" id="vresult" hidden aria-live="polite">
             <div class="result show">
-              <h4 data-en="Your request file is ready">ملف طلبك جاهز</h4>
-              <p class="result__line" data-en="The file is ready. Pick WhatsApp in the share sheet and press send.">الملف جاهز. اختار واتساب من قائمة المشاركة واضغط إرسال.</p>
-              <p class="result__to"><span data-en="Send it to the company number">ابعته على رقم الشركة</span> <b class="ltr">0127 117 9643</b> <button type="button" class="sendto__copy" data-copy="01271179643" data-en="Copy the number">انسخ الرقم</button></p>
+              <h4 id="resTitle" data-en="Your request is sent">تم إرسال طلبك</h4>
+              <p class="result__line" id="resLine" data-en="The PDF of your request reached the company by email.">ملف الـ PDF بتاع طلبك وصل الشركة على الإيميل.</p>
+              <p class="result__to" id="resRefRow" hidden><span data-en="Request no.">رقم الطلب</span> <b class="ltr" id="resRef"></b></p>
               <div class="result__row">
-                <button class="btn btn--ghost" type="button" id="waLink" data-en="Send the request again">ابعت الطلب تاني</button>
                 <button class="btn btn--ghost" type="button" id="printBtn2" data-en="Print the PDF file">طباعة الملف PDF</button>
+                <a class="btn btn--ghost" id="waCopyLink" href="https://wa.me/201271179643" target="_blank" rel="noopener" data-en="Send a copy on WhatsApp">ابعت نسخة على واتساب</a>
               </div>
-              <p class="form__note" style="text-align:start" data-en="On a phone, the PDF goes straight to the share sheet. If it did not, the note above says exactly what to do.">على الموبايل، ملف الـ PDF بيروح على قائمة المشاركة مباشرة. لو محصلش، الملاحظة اللي فوق بتقولك تعمل إيه بالظبط.</p>
+              <p class="form__note" id="resNote" style="text-align:start" data-en="Keep the request number: we answer every request the same day.">احتفظ برقم الطلب: بنرد على كل طلب في نفس اليوم.</p>
               <details class="result__more">
                 <summary data-en="Show the full message">اعرض الرسالة كاملة</summary>
                 <pre id="preview"></pre>
@@ -468,7 +467,7 @@
 <footer class="footer">
   <div class="wrap footer__inner">
     <div class="footer__brand">
-      <img src="assets/img/logo-mark-128.png?v=20261219n" alt="" width="34" height="34" loading="lazy">
+      <img src="assets/img/logo-mark-128.png?v=20261222a" alt="" width="34" height="34" loading="lazy">
       <b>IS BUILT</b>
     </div>
     <nav aria-label="روابط">
@@ -492,11 +491,11 @@
   </div>
 </footer>
 
-<script src="assets/js/config.js?v=20261219n"></script>
-<script src="assets/js/visit-config.js?v=20261219n"></script>
-<script src="assets/js/social.js?v=20261219n" defer></script>
-<script src="assets/js/visit.js?v=20261219n" defer></script>
-<script src="assets/js/wizard.js?v=20261219n" defer></script>
+<script src="assets/js/config.js?v=20261222a"></script>
+<script src="assets/js/visit-config.js?v=20261222a"></script>
+<script src="assets/js/social.js?v=20261222a" defer></script>
+<script src="assets/js/visit.js?v=20261222a" defer></script>
+<script src="assets/js/wizard.js?v=20261222a" defer></script>
 <div id="printsheet" aria-hidden="true"></div>
 
 </body>
