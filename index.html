@@ -1,377 +1,613 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title data-en="IS BUILT — Interior Design, Finishing &amp; Construction in Egypt">IS BUILT — تصميم داخلي وتشطيبات ومقاولات في مصر</title>
-<meta name="description" content="IS BUILT شركة مصرية للتصميم الداخلي والتشطيبات والمقاولات: تصميم، إشراف، رخص وتراخيص، حصر كميات، مكتب فني، وجداول زمنية.">
-<meta name="theme-color" content="#0A1A2A">
-<meta property="og:title" content="IS BUILT — تصميم داخلي وتشطيبات ومقاولات">
-<meta property="og:description" content="من التصميم للتسليم: تصميم داخلي، تشطيبات، رخص، حصر كميات، مكتب فني، وجداول زمنية.">
-<meta property="og:image" content="assets/img/logo.jpg">
-<meta property="og:type" content="website">
-<link rel="icon" href="assets/img/favicon.png?v=20261222i" type="image/png">
-<link rel="apple-touch-icon" href="assets/img/favicon.png?v=20261222i">
-<link rel="stylesheet" href="assets/css/styles.css?v=20261222i">
-<script>
-(function(){
-  var l='ar', fromUrl=false;
-  try{
-    var q=new URLSearchParams(location.search).get('lang');
-    if(q==='ar'||q==='en'){ l=q; fromUrl=true; localStorage.setItem('isbuilt-lang',q); }
-    else { var st=localStorage.getItem('isbuilt-lang'); l = st || ((navigator.language||'ar').slice(0,2).toLowerCase()==='ar'?'ar':'en'); }
-  }catch(e){}
-  window.__isbFromUrl=fromUrl;
-  var d=document.documentElement;
-  d.lang=l; d.dir=(l==='ar'?'rtl':'ltr');
-  if(l!=='ar'){ d.className+=' i18n-pending'; setTimeout(function(){ d.className=d.className.replace(' i18n-pending',''); },800); }
-  window.__isbLang=l;
-})();
-</script>
-<!-- JSON-LD: organisation data for search engines. Only details already public on the site. -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "IS BUILT",
-  "alternateName": "IS BUILT — تصميم داخلي وتشطيبات ومقاولات",
-  "url": "https://isbuilt-website.github.io/Isbuilt/",
-  "logo": "https://isbuilt-website.github.io/Isbuilt/assets/img/logo.jpg",
-  "image": "https://isbuilt-website.github.io/Isbuilt/assets/img/logo.jpg",
-  "description": "شركة مصرية للتصميم الداخلي والتشطيبات والمقاولات، بتاخد المشروع من التصميم والترخيص لحد التنفيذ والتسليم.",
-  "email": "isbuiltofficial@gmail.com",
-  "telephone": ["+201271179643", "+201013602941"],
-  "areaServed": [
-    { "@type": "City", "name": "Sadat City" },
-    { "@type": "City", "name": "6th of October" },
-    { "@type": "Country", "name": "Egypt" }
-  ],
-  "sameAs": [
-    "https://www.facebook.com/isbuiltofficial",
-    "https://www.instagram.com/isbuilt_design/"
-  ]
-}
-</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101719">
+
+  <title>IS BUILT | Interior Design & Finishing</title>
+  <meta name="description" content="IS BUILT - من التصميم إلى التنفيذ، نقدم حلول التصميم الداخلي والتشطيبات والإشراف الكامل بجودة تبنى لتدوم.">
+  <meta name="keywords" content="IS BUILT, تشطيبات, ديكور, تصميم داخلي, Interior Design, Finishing, Egypt">
+  <meta name="author" content="IS BUILT">
+
+  <meta property="og:title" content="IS BUILT | Interior Design & Finishing">
+  <meta property="og:description" content="من التصميم إلى التنفيذ... جودة تبنى لتدوم.">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
 
-<a class="skip" href="#main" style="position:absolute;inset-inline-start:-9999px">المحتوى</a>
+  <!-- LOADER -->
+  <div class="loader" id="loader">
+    <div class="loader-brand">
+      <span class="loader-logo">IB</span>
+      <span>IS BUILT</span>
+      <small>INTERIOR DESIGN & FINISHING</small>
+    </div>
+    <div class="loader-line"><span></span></div>
+  </div>
 
-<!-- ================= HEADER ================= -->
-<header class="header">
-  <div class="wrap header__inner">
-    <a class="brand" href="#top" aria-label="IS BUILT">
-      <img src="assets/img/logo-mark-128.png?v=20261222i" alt="شعار IS BUILT" width="42" height="42">
-      <span class="brand__txt">
-        <span class="brand__name">IS BUILT</span>
-        <span class="brand__sub" data-en="Interior · Finishing · Construction">ديكور · تشطيبات · مقاولات</span>
-      </span>
+  <!-- HEADER -->
+  <header class="site-header" id="header">
+    <div class="container nav-container">
+
+      <a href="#home" class="brand" aria-label="IS BUILT Home">
+        <span class="brand-mark">IB</span>
+        <span class="brand-copy">
+          <strong>IS BUILT</strong>
+          <small>INTERIOR DESIGN & FINISHING</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="mainNav">
+        <a href="#home" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+        <a href="#about" data-ar="من نحن" data-en="About">من نحن</a>
+        <a href="#services" data-ar="خدماتنا" data-en="Services">خدماتنا</a>
+        <a href="#projects" data-ar="مشروعاتنا" data-en="Projects">مشروعاتنا</a>
+        <a href="#process" data-ar="مراحل العمل" data-en="Our Process">مراحل العمل</a>
+        <a href="#contact" data-ar="تواصل معنا" data-en="Contact">تواصل معنا</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="lang-btn" id="langBtn" type="button" aria-label="Change language">EN</button>
+        <a href="#contact" class="nav-cta" data-ar="ابدأ مشروعك" data-en="Start Your Project">ابدأ مشروعك</a>
+        <button class="burger" id="burger" type="button" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- MOBILE DRAWER -->
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+
+  <aside class="drawer" id="drawer">
+    <button class="drawer-close" id="drawerClose" type="button" aria-label="Close menu">×</button>
+    <div class="drawer-brand">IS BUILT</div>
+
+    <nav>
+      <a href="#home">الرئيسية</a>
+      <a href="#about">من نحن</a>
+      <a href="#services">خدماتنا</a>
+      <a href="#projects">مشروعاتنا</a>
+      <a href="#process">مراحل العمل</a>
+      <a href="#contact">تواصل معنا</a>
+    </nav>
+
+    <a href="https://wa.me/201271179643" class="drawer-whatsapp" target="_blank" rel="noopener">
+      تواصل عبر واتساب
     </a>
-    <nav class="nav" aria-label="روابط الموقع">
-      <a href="#services" data-en="Services">الخدمات</a>
-      <a href="#projects" data-en="Work">أعمالنا</a>
-      <a href="#about" data-en="About">عن الشركة</a>
-    <a href="careers.html" data-en="Careers">وظائف</a>
-      <a href="#contact" data-en="Contact">تواصل</a>
-    </nav>
-    <div class="header__actions">
-      <button class="lang" id="langBtn" type="button" aria-label="تغيير اللغة">EN</button>
-      <a class="btn btn--solid" href="visit.html" data-en="Book a visit">احجز زيارة</a>
-      <button class="burger" id="burger" type="button" aria-label="القائمة" aria-expanded="false"><span></span></button>
-    </div>
-  </div>
-</header>
+  </aside>
 
-<!-- ================= MOBILE DRAWER ================= -->
-<div class="drawer" id="drawer" aria-hidden="true">
-  <div class="drawer__top">
-    <span class="drawer__brand">IS BUILT</span>
-    <button class="drawer__close" id="drawerClose" type="button" aria-label="إغلاق">&times;</button>
-  </div>
-  <nav aria-label="روابط الموقع">
-    <a href="#services" data-en="Services">الخدمات</a>
-    <a href="#projects" data-en="Work">أعمالنا</a>
-    <a href="#about" data-en="About">عن الشركة</a>
-    <a href="careers.html" data-en="Careers">وظائف</a>
-    <a href="visit.html" data-en="Book a visit">احجز زيارة</a>
-    <a href="#contact" data-en="Contact">تواصل</a>
-  </nav>
-  <div class="drawer__foot">
-    <a class="btn btn--gold btn--block" href="visit.html" data-en="Request a site visit">اطلب زيارة موقع</a>
-    <a class="drawer__tel" href="tel:+201271179643" dir="ltr">0127 117 9643</a>
-    <a class="drawer__tel" href="tel:+201013602941" data-tel="alt" dir="ltr">0101 360 2941</a>
-  </div>
-</div>
+  <main>
 
-<main id="main">
+    <!-- HERO -->
+    <section class="hero" id="home">
 
-<!-- ================= HERO ================= -->
-<section class="hero" id="top">
-  <div class="wrap hero__grid">
-    <div class="hero__copy">
-      <p class="eyebrow" data-en="Design · Finishing · Construction">تصميم · تشطيب · إنشاء</p>
-      <h1 class="display" data-html data-en="We design and build your space, <em>with full engineering supervision</em>.">نصمّم وننفّذ مساحتك <em>بإشراف هندسي كامل</em>.</h1>
-      <p class="lead hero__lead" data-en="IS BUILT is an Egyptian company for interior design, finishing and construction. We take the project from drawings and permits, through quantities and schedules, to execution and handover — with one team answerable for the result.">
-        IS BUILT شركة مصرية للتصميم الداخلي والتشطيبات والمقاولات. بنمسك المشروع من الرسمة والترخيص، مرورًا بحصر الكميات والجدول الزمني، لحد التنفيذ والتسليم — بفريق واحد مسؤول عن النتيجة.
-      </p>
-      <div class="hero__cta">
-        <a class="btn btn--solid" href="visit.html" data-en="Request a site visit">اطلب زيارة موقع</a>
-        <a class="btn btn--ghost" href="#services" data-en="What we do">شوف خدماتنا</a>
+      <div class="hero-media">
+        <video class="hero-video" autoplay muted loop playsinline poster="assets/images/hero.jpg">
+          <source src="assets/videos/hero.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
       </div>
-      <div class="hero__meta">
-        <span><i></i><span data-en="Sadat City &amp; 6th of October">مدينة السادات و6 أكتوبر</span></span>
-        <span><i></i><a href="tel:+201271179643" dir="ltr" style="unicode-bidi:isolate">0127 117 9643</a></span>
-        <span><i></i><a href="tel:+201013602941" data-tel="alt" dir="ltr" style="unicode-bidi:isolate">0101 360 2941</a></span>
+
+      <div class="container hero-content">
+        <div class="hero-eyebrow" data-ar="نصنع المساحات التي تعكس أسلوب حياتك" data-en="CRAFTING SPACES THAT REFLECT YOUR LIFESTYLE">
+          نصنع المساحات التي تعكس أسلوب حياتك
+        </div>
+
+        <h1 data-ar="من التصميم<br>إلى التنفيذ." data-en="FROM DESIGN<br>TO REALITY.">
+          من التصميم<br>إلى التنفيذ.
+        </h1>
+
+        <p data-ar="نحوّل الأفكار إلى مساحات استثنائية، بتصميم مدروس وتنفيذ دقيق واهتمام بكل تفصيلة." data-en="We transform ideas into exceptional spaces through thoughtful design, precise execution and attention to every detail.">
+          نحوّل الأفكار إلى مساحات استثنائية، بتصميم مدروس وتنفيذ دقيق واهتمام بكل تفصيلة.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary" data-ar="اكتشف مشروعاتنا" data-en="Explore Projects">اكتشف مشروعاتنا</a>
+          <a href="#contact" class="btn btn-outline" data-ar="ابدأ رحلتك معنا" data-en="Start Your Journey">ابدأ رحلتك معنا</a>
+        </div>
       </div>
-    </div>
-    <figure class="hero__mark">
-      <img src="assets/img/logo-mark.png?v=20261222i" alt="IS BUILT" width="300" height="300">
-      <figcaption data-en="Interior design · Finishing · Construction">تصميم داخلي · تشطيبات · مقاولات</figcaption>
-    </figure>
-  </div>
-</section>
 
-<!-- ================= KEYWORD STRIP ================= -->
-<div class="strip" aria-hidden="true">
-  <div class="strip__track" id="stripTrack">
-    <div class="strip__set">
-      <span data-en="Architectural &amp; structural">تصميم معماري وإنشائي</span>
-      <span data-en="Interior design 2D/3D">تصميم داخلي 2D/3D</span>
-      <span data-en="BIM for structure">BIM للمنشأ</span>
-      <span data-en="BIM coordination">BIM coordinator</span>
-      <span data-en="Architectural finishing">تشطيب معماري</span>
-      <span data-en="Concrete execution">تنفيذ خرسانات</span>
-      <span data-en="Site supervision">إشراف على التنفيذ</span>
-      <span data-en="Permits">تراخيص</span>
-      <span data-en="Schedules">جداول زمنية</span>
-      <span data-en="Technical office &amp; quantities">مكتب فني وحصر كميات</span>
-    </div>
-  </div>
-</div>
-
-<!-- ================= SERVICES ================= -->
-<section class="section" id="services" aria-labelledby="services-title">
-  <div class="wrap">
-    <div class="section__head">
-      <p class="eyebrow" data-en="What we do">خدماتنا</p>
-      <h2 class="display" id="services-title" data-en="Our services cover a project end to end.">خدماتنا بتغطي المشروع من أوله لآخره.</h2>
-      <p class="lead" data-en="Choose one service or combine several under one scope of work. Either way, one engineer is responsible for your project file and is your point of contact for decisions and updates.">تقدر تطلب خدمة واحدة أو تجمع أكتر من خدمة في نطاق شغل واحد. في الحالتين، معاك مهندس واحد مسؤول عن ملف مشروعك، ترجع له في القرارات ومتابعة الشغل.</p>
-    </div>
-    <div class="svc-core">
-      <article class="svc-block svc-block--lead">
-        <div class="svc-block__head">
-          <span class="svc-block__num" dir="ltr" aria-hidden="true">01</span>
-          <h3 data-en="Architectural, structural and interior design">التصميم المعماري والإنشائي والداخلي</h3>
-        </div>
-        <div class="svc-block__copy">
-          <p data-en="We prepare architectural and structural drawings to the applicable Egyptian or Saudi code, depending on where the project is located.">بنجهّز الرسومات المعمارية والإنشائية على الكود المصري أو السعودي، حسب مكان المشروع.</p>
-          <p data-en="For interiors, we prepare 2D layouts and furniture plans, plus 3D views so you can review the look and materials before work starts.">في التصميم الداخلي، بنجهّز مخططات توزيع وفرش ثنائية الأبعاد ومشاهد ثلاثية الأبعاد، عشان تراجع الشكل والخامات قبل التنفيذ.</p>
-        </div>
-      </article>
-      <article class="svc-block">
-        <div class="svc-block__head">
-          <span class="svc-block__num" dir="ltr" aria-hidden="true">02</span>
-          <h3 data-en="Construction and finishing">التنفيذ والتشطيبات</h3>
-        </div>
-        <div class="svc-block__copy">
-          <p data-en="Before work starts, we agree the materials and scope with you in a written bill of quantities. We then manage materials, labour and work on site.">بنتفق معاك على الخامات وبنود الشغل في حصر كميات مكتوب قبل ما نبدأ. وبندير توريد الخامات والعمالة والشغل في الموقع.</p>
-          <p data-en="If something changes, we put the effect on cost and timing in a written change order for your approval before carrying it out.">لو فيه تعديل، بنوضح تأثيره على التكلفة والمدة في أمر تغيير مكتوب، وناخد موافقتك قبل تنفيذه.</p>
-        </div>
-      </article>
-      <article class="svc-block">
-        <div class="svc-block__head">
-          <span class="svc-block__num" dir="ltr" aria-hidden="true">03</span>
-          <h3 data-en="Technical office and site supervision">المكتب الفني والإشراف</h3>
-        </div>
-        <div class="svc-block__copy">
-          <p data-en="We prepare shop drawings, measure and price the quantities item by item, and set out the work in a project schedule.">بنجهّز الرسومات التنفيذية، ونحصر الكميات ونسعّرها بند بند، ونرتّب مراحل الشغل في جدول زمني.</p>
-          <p data-en="On agreed site visits, the engineer checks work against the drawings and specifications and records findings and sign-off item by item.">في زيارات الموقع المتفق عليها، المهندس بيراجع الشغل على الرسومات والمواصفات، وبيوثّق الملاحظات واعتماد البنود بند بند.</p>
-        </div>
-      </article>
-    </div>
-    <div class="svc-more">
-      <h3 id="services-more-title" data-en="Additional services">خدمات إضافية</h3>
-      <ul class="svc-more__list" aria-labelledby="services-more-title">
-        <li data-en="Electrical, plumbing and HVAC design">تصميم الكهرباء والصحي والتكييف</li>
-        <li data-en="Concrete works: excavation to frame">تنفيذ الخرسانات من الحفر للهيكل</li>
-        <li data-en="Structural BIM modelling">نمذجة المنشأ بتقنية BIM</li>
-        <li data-en="BIM coordination across disciplines">تنسيق النماذج بين التخصصات</li>
-        <li data-en="Permit drawings and follow-up">تجهيز ومتابعة طلبات التراخيص</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- ================= PROJECTS ================= -->
-<section class="section section--paper" id="projects">
-  <div class="wrap">
-    <div class="section__head--row">
-      <div class="section__head">
-        <p class="eyebrow" data-en="Gallery">صور المشاريع</p>
-        <h2 class="display" data-en="Projects">المشاريع</h2>
+      <div class="hero-bottom">
+        <span>IS BUILT — INTERIOR DESIGN & FINISHING</span>
+        <a href="#about" class="scroll-indicator">
+          <span data-ar="اكتشف المزيد" data-en="SCROLL TO EXPLORE">اكتشف المزيد</span>
+          <span class="scroll-arrow">↓</span>
+        </a>
+        <span>EST. IN QUALITY</span>
       </div>
-      <p class="lead" style="max-width:40ch" data-en="Project photos are being added. Meanwhile, tell us what you are building and we will send you the closest references on WhatsApp.">
-        صور المشاريع بتتضاف دلوقتي. في الوقت ده، قولنا بتعمل إيه وهنبعتلك أقرب أعمال ليك على واتساب.
-      </p>
-    </div>
-    <div class="gallery" id="gallery"></div>
-  </div>
-</section>
 
-<!-- ================= VISIT REQUEST ================= -->
-<section class="section visit" id="visit">
-  <div class="wrap visit__grid">
-    <div class="visit__copy">
-      <p class="eyebrow" data-en="Site visit">زيارة موقع</p>
-      <h2 class="display" data-en="Book a visit to your project.">احجز زيارة لمشروعك.</h2>
-      <p data-en="We ask a few questions before we come, so the first estimate is close to the real number. The visit is by appointment, and we arrive with the drawings and a tape measure.">
-        بنسأل شوية أسئلة قبل ما نيجي، عشان أول مقايسة تبقى قريبة من الرقم الحقيقي. الزيارة بموعد مسبق، وبنوصل ومعانا المخططات والمقاسات.
-      </p>
-      <ul class="visit__list">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 6L9 17l-5-5"/></svg><span data-en="Site inspection and measurements">معاينة المكان وأخذ المقاسات</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 6L9 17l-5-5"/></svg><span data-en="A conversation about design and budget">كلام واضح عن التصميم والميزانية</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 6L9 17l-5-5"/></svg><span data-en="A written offer with price and duration">عرض مكتوب بالسعر والمدة</span></li>
-      </ul>
-      <a class="visit__tel" href="tel:+201271179643">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h3l2 5-2 1a12 12 0 006 6l1-2 5 2v3a2 2 0 01-2 2A17 17 0 014 5a2 2 0 012-2z"/></svg>
-        0127 117 9643
-      </a>
-      <a class="visit__tel" href="tel:+201013602941" data-tel="alt">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h3l2 5-2 1a12 12 0 006 6l1-2 5 2v3a2 2 0 01-2 2A17 17 0 014 5a2 2 0 012-2z"/></svg>
-        0101 360 2941
-      </a>
-    </div>
+    </section>
 
-    <div class="form visitcard">
-      <p class="form__title" data-en="Request a site visit">طلب زيارة موقع</p>
-      <p class="form__hint" data-en="One page, about two minutes. At the end the request goes to the company by email on its own.">
-        صفحة واحدة، دقيقتين تقريبًا. في الآخر الطلب بيتبعت للشركة على الإيميل لوحده.
-      </p>
-      <ul class="visit__points">
-        <li data-en="Your details and the date that suits you">بياناتك والميعاد اللي يناسبك</li>
-        <li data-en="Full execution or supervision only, and how the work is priced">تنفيذ متكامل أو إشراف فقط، ونظام المحاسبة</li>
-        <li data-en="Optional 3D design and the style you prefer">تصميم 3D اختياري والطراز اللي تحبه</li>
-        <li data-en="The unit: location, floor, lift, utilities, area, state, rooms and bathrooms">الوحدة: المكان، الدور، الأسانسير، الخدمات، المساحة، الحالة، الغرف والحمامات</li>
-        <li data-en="A checklist of finishing items — tick what you need">قائمة بنود التشطيب — علّم على اللي محتاجه</li>
-        <li data-en="A live summary of the whole request as you fill it">ملخص بيتحدّث معاك وانت بتملأ</li>
-      </ul>
-      <a class="btn btn--gold btn--block" href="visit.html" data-en="Start the visit request">ابدأ طلب الزيارة</a>
-      <p class="form__note" data-en="Nothing is sent automatically, and nothing is stored on a server.">مفيش حاجة بتتبعت لوحدها، ومفيش بيانات بتتخزن على سيرفر.</p>
-    </div>
-  </div>
-</section>
+    <!-- INTRO -->
+    <section class="intro section-padding" id="about">
+      <div class="container">
 
-<!-- ================= ABOUT ================= -->
-<section class="section" id="about">
-  <div class="wrap about__grid">
-    <div class="about__body">
-      <p class="eyebrow" data-en="About">عن الشركة</p>
-      <h2 class="display" data-en="Organised work, clear cost, written dates.">شغل منظّم، تكلفة واضحة، ومواعيد مكتوبة.</h2>
-      <p class="lead" style="margin-top:18px" data-en="IS BUILT is an Egyptian company working in interior design, finishing and construction, based between Sadat City and 6th of October, on residential, commercial and office projects.">
-        IS BUILT شركة مصرية بتشتغل في التصميم الداخلي والتشطيبات والمقاولات، مقرها بين مدينة السادات و6 أكتوبر، على مشاريع سكنية وتجارية وإدارية.
-      </p>
-      <p class="lead" style="margin-top:14px" data-en="We work on one idea: the client deals with one party. The same team that draws is the team that measures and supervises, so mistakes and delays are caught while they are still cheap to fix.">
-        بنشتغل على فكرة واحدة: العميل يتعامل مع جهة واحدة. نفس الفريق اللي بيرسم هو اللي بيحصر ويشرف، فالأخطاء والتأخير بيتلمّوا بدري وهم لسه تصليحهم سهل.
-      </p>
-      <ul class="principles">
-        <li><i>01</i><div><b data-en="Cost known up front">التكلفة معروفة من الأول</b><p data-en="A measured bill of quantities before work starts, and clear payment certificates after.">حصر كميات ومقايسة قبل بدء الشغل، ومستخلصات واضحة بعده.</p></div></li>
-        <li><i>02</i><div><b data-en="One engineer on the file">مهندس مسؤول عن الملف</b><p data-en="One person carries the project from design to handover, and you can call him directly.">شخص واحد بيمسك المشروع من التصميم للتسليم، وتقدر تكلمه مباشرة.</p></div></li>
-        <li><i>03</i><div><b data-en="Dates in writing">مواعيد مكتوبة</b><p data-en="A programme with phases and dates, and a weekly update on where the work actually stands.">جدول بمراحل وتواريخ، وتحديث أسبوعي بوضع الشغل الحقيقي.</p></div></li>
-      </ul>
-    </div>
-    <div class="about__panel">
-      <img src="assets/img/logo-mark.png?v=20261222i" alt="IS BUILT" width="168" height="168" loading="lazy">
-      <p class="q" data-en="The small detail is what separates acceptable work from work that lasts.">التفصيلة الصغيرة هي الفرق بين شغل مقبول وشغل يعيش.</p>
-      <p class="s">IS BUILT</p>
-    </div>
-  </div>
-</section>
+        <div class="section-kicker" data-ar="01 — من نحن" data-en="01 — WHO WE ARE">01 — من نحن</div>
 
-<!-- ================= CAREERS BAND ================= -->
-<section class="cband">
-  <div class="wrap cband__in">
-    <div class="cband__txt">
-      <p class="eyebrow" data-en="Careers">وظائف</p>
-      <p class="cband__line" data-en="Looking for work in design or construction? Send your CV to our email.">بتبحث عن شغل في التصميم أو التنفيذ؟ ابعت سيرتك على إيميل الشركة.</p>
-    </div>
-    <a class="btn btn--ghost" href="careers.html" data-en="Send your CV">ابعت سيرتك</a>
-  </div>
-</section>
+        <div class="intro-grid">
+          <div class="intro-heading reveal">
+            <span class="gold-line"></span>
+            <h2 data-ar="التفاصيل تصنع الفرق.<br>والجودة تصنع الاستمرار." data-en="DETAILS MAKE THE DIFFERENCE.<br>QUALITY MAKES IT LAST.">
+              التفاصيل تصنع الفرق.<br>والجودة تصنع الاستمرار.
+            </h2>
+          </div>
 
-<!-- ================= CONTACT ================= -->
-<section class="section contact" id="contact">
-  <div class="wrap contact__grid">
-    <div>
-      <h2 class="display" data-en="Get in touch.">تواصل معانا</h2>
-      <ul class="clist">
-        <li class="clist__i">
-          <span class="clist__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3.6h3l1.5 3.8-2 1.4a12.2 12.2 0 0 0 5.1 5.1l1.4-2 3.8 1.5v3a2 2 0 0 1-2.2 2A17.2 17.2 0 0 1 4.6 5.8a2 2 0 0 1 2-2.2z"/></svg></span>
-          
-          <span class="clist__nums"><a class="clist__v ltr" href="tel:+201271179643">0127 117 9643</a><a class="clist__v ltr" href="tel:+201013602941" data-tel="alt">0101 360 2941</a></span>
-        </li>
-        <li class="clist__i">
-          <span class="clist__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.53 0-3.03-.41-4.34-1.19l-.31-.18-3.12.82.83-3.04-.2-.32a8.19 8.19 0 0 1-1.26-4.33c0-4.54 3.7-8.23 8.24-8.23 4.54 0 8.23 3.69 8.23 8.23 0 4.54-3.69 8.24-8.23 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.4-.12-.56.12-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.24-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.44.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.12.17 1.75 2.79 4.25 3.8 2.5 1.01 2.5.67 2.95.63.45-.04 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.11-.23-.17-.48-.29z"/></svg></span>
-          
-          <a class="clist__v ltr" id="waDirect" href="https://wa.me/201271179643" target="_blank" rel="noopener noreferrer">0127 117 9643</a>
-        </li>
-        <li class="clist__i" id="emailCard" hidden>
-          <span class="clist__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.6 6.6l8.4 5.9 8.4-5.9"/></svg></span>
-          
-          <a class="clist__v ltr" id="mailDirect" href="#"></a>
-        </li>
-        <li class="clist__i" id="locationCard">
-          <span class="clist__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.7 7-11a7 7 0 1 0-14 0c0 5.3 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
-          
-          <a class="clist__v" href="https://www.google.com/maps/search/?api=1&amp;query=Sadat%20City%2C%20Egypt" target="_blank" rel="noopener" data-en="Sadat City &amp; 6th of October — Egypt">مدينة السادات و6 أكتوبر — مصر</a>
-        </li>
-      </ul>
-      <div class="social social--contact" data-social>
-        <span class="social__label" data-en="Follow us">تابعنا على</span>
-      <a class="social__link" data-key="facebook" href="https://www.facebook.com/isbuiltofficial" target="_blank" rel="noopener noreferrer" aria-label="IS BUILT على فيسبوك"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.8h2.7l.4-3.1h-3.1V8.1c0-.9.26-1.5 1.56-1.5h1.64V3.8c-.8-.1-1.7-.16-2.6-.16-2.6 0-4.36 1.58-4.36 4.48v2.05H7v3.1h2.74V21h3.76z"/></svg></a>
-      <a class="social__link" data-key="instagram" href="https://www.instagram.com/isbuilt_design/" target="_blank" rel="noopener noreferrer" aria-label="IS BUILT على إنستجرام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="4.6"/><circle cx="12" cy="12" r="3.85"/><circle cx="16.9" cy="7.1" r="1.05" fill="currentColor" stroke="none"/></svg></a>
+          <div class="intro-text reveal">
+            <p data-ar="في IS BUILT نؤمن أن كل مساحة تحمل قصة، وأن التصميم الحقيقي لا يقتصر على المظهر، بل يجمع بين الجمال والوظيفة والجودة." data-en="At IS BUILT, we believe every space tells a story. Great design is not only about appearance; it brings together beauty, function and quality.">
+              في IS BUILT نؤمن أن كل مساحة تحمل قصة، وأن التصميم الحقيقي لا يقتصر على المظهر، بل يجمع بين الجمال والوظيفة والجودة.
+            </p>
+
+            <p data-ar="نرافقك في كل خطوة، بداية من الفكرة والتخطيط، مرورًا بالتصميم والتنفيذ، وصولًا إلى التفاصيل النهائية." data-en="We accompany you at every step, from the first idea and planning, through design and execution, to the final details.">
+              نرافقك في كل خطوة، بداية من الفكرة والتخطيط، مرورًا بالتصميم والتنفيذ، وصولًا إلى التفاصيل النهائية.
+            </p>
+
+            <a href="#contact" class="text-link" data-ar="تعرّف علينا أكثر ↗" data-en="GET TO KNOW US ↗">تعرّف علينا أكثر ↗</a>
+          </div>
+        </div>
+
+        <div class="intro-image reveal">
+          <img src="assets/images/about.jpg" alt="Luxury interior design by IS BUILT" loading="lazy">
+          <div class="image-caption">
+            <span>IS BUILT</span>
+            <span data-ar="تصميم يليق بتطلعاتك" data-en="DESIGNED AROUND YOU">تصميم يليق بتطلعاتك</span>
+          </div>
+        </div>
+
       </div>
-    </div>
-    <div class="contact__cta">
-      <img src="assets/img/logo-mark-128.png?v=20261222i" alt="" width="88" height="88" loading="lazy">
-      <p style="color:#fff;font-size:1.05rem;margin-top:0" data-en="Book a site visit">احجز زيارة موقع</p>
-      <p data-en="Send us your project details and we will call you on WhatsApp.">ابعتلنا بيانات مشروعك وهنكلمك على واتساب.</p>
-      <a class="btn btn--gold" href="visit.html" data-en="Request a visit">اطلب زيارة</a>
-    </div>
-  </div>
-</section>
+    </section>
 
-</main>
+    <!-- SERVICES -->
+    <section class="services section-padding" id="services">
+      <div class="container">
 
-<!-- ================= FOOTER ================= -->
-<footer class="footer">
-  <div class="wrap footer__inner">
-    <div class="footer__brand">
-      <img src="assets/img/logo-mark-128.png?v=20261222i" alt="" width="34" height="34" loading="lazy">
-      <b>IS BUILT</b>
-    </div>
-    <nav aria-label="روابط">
-      <a href="#services" data-en="Services">الخدمات</a>
-      <a href="#projects" data-en="Work">أعمالنا</a>
-      <a href="#about" data-en="About">عن الشركة</a>
-    <a href="careers.html" data-en="Careers">وظائف</a>
-      <a href="visit.html" data-en="Book a visit">احجز زيارة</a>
-    </nav>
-    <a class="footer__tel" href="tel:+201271179643">0127 117 9643</a>
-    <a class="footer__tel" href="tel:+201013602941" data-tel="alt">0101 360 2941</a>
-    <div class="social" data-social data-social-label="none">
-      <a class="social__link" data-key="facebook" href="https://www.facebook.com/isbuiltofficial" target="_blank" rel="noopener noreferrer" aria-label="IS BUILT على فيسبوك"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.8h2.7l.4-3.1h-3.1V8.1c0-.9.26-1.5 1.56-1.5h1.64V3.8c-.8-.1-1.7-.16-2.6-.16-2.6 0-4.36 1.58-4.36 4.48v2.05H7v3.1h2.74V21h3.76z"/></svg></a>
-      <a class="social__link" data-key="instagram" href="https://www.instagram.com/isbuilt_design/" target="_blank" rel="noopener noreferrer" aria-label="IS BUILT على إنستجرام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="4.6"/><circle cx="12" cy="12" r="3.85"/><circle cx="16.9" cy="7.1" r="1.05" fill="currentColor" stroke="none"/></svg></a>
-      <a class="social__link" data-key="whatsapp" href="https://wa.me/201271179643" target="_blank" rel="noopener noreferrer" aria-label="IS BUILT على واتساب"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.53 0-3.03-.41-4.34-1.19l-.31-.18-3.12.82.83-3.04-.2-.32a8.19 8.19 0 0 1-1.26-4.33c0-4.54 3.7-8.23 8.24-8.23 4.54 0 8.23 3.69 8.23 8.23 0 4.54-3.69 8.24-8.23 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.4-.12-.56.12-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.24-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.44.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.12.17 1.75 2.79 4.25 3.8 2.5 1.01 2.5.67 2.95.63.45-.04 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.11-.23-.17-.48-.29z"/></svg></a>
-    </div>
-    <div class="footer__copy">
-      <span class="footer__loc" data-en="Sadat City · 6th of October · Egypt">مدينة السادات · 6 أكتوبر · مصر</span>
-      <span class="footer__rights" data-en="© 2026 IS BUILT. All rights reserved.">© 2026 IS BUILT. كل الحقوق محفوظة.</span>
-    </div>
-  </div>
-</footer>
+        <div class="section-header">
+          <div>
+            <div class="section-kicker" data-ar="02 — خدماتنا" data-en="02 — WHAT WE DO">02 — خدماتنا</div>
+            <h2 data-ar="حلول متكاملة.<br>من الفكرة إلى الواقع." data-en="COMPLETE SOLUTIONS.<br>FROM CONCEPT TO REALITY.">
+              حلول متكاملة.<br>من الفكرة إلى الواقع.
+            </h2>
+          </div>
 
-<script src="assets/js/config.js?v=20261222i"></script>
-<script src="assets/js/social.js?v=20261222i" defer></script>
-<script src="assets/js/app.js?v=20261222i" defer></script>
+          <p data-ar="نقدم مجموعة متكاملة من الخدمات لنحول رؤيتك إلى مساحة عملية وأنيقة." data-en="We offer an integrated range of services to turn your vision into a practical and elegant space.">
+            نقدم مجموعة متكاملة من الخدمات لنحول رؤيتك إلى مساحة عملية وأنيقة.
+          </p>
+        </div>
+
+        <div class="services-grid">
+
+          <article class="service-card reveal">
+            <div class="service-image">
+              <img src="assets/images/service-design.jpg" alt="Interior design" loading="lazy">
+              <span class="service-number">01</span>
+            </div>
+            <div class="service-info">
+              <h3 data-ar="التصميم الداخلي" data-en="INTERIOR DESIGN">التصميم الداخلي</h3>
+              <p data-ar="تصميمات مدروسة تجمع بين الهوية البصرية والراحة والاستغلال الأمثل للمساحات." data-en="Thoughtful designs combining visual identity, comfort and efficient use of space.">
+                تصميمات مدروسة تجمع بين الهوية البصرية والراحة والاستغلال الأمثل للمساحات.
+              </p>
+              <a href="#contact" aria-label="Ask about interior design">↗</a>
+            </div>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-image">
+              <img src="assets/images/service-finishing.jpg" alt="Finishing and execution" loading="lazy">
+              <span class="service-number">02</span>
+            </div>
+            <div class="service-info">
+              <h3 data-ar="التشطيبات والتنفيذ" data-en="FINISHING & EXECUTION">التشطيبات والتنفيذ</h3>
+              <p data-ar="تنفيذ احترافي بخامات مناسبة ومتابعة دقيقة لمراحل العمل والتفاصيل." data-en="Professional execution with suitable materials and careful supervision of every stage.">
+                تنفيذ احترافي بخامات مناسبة ومتابعة دقيقة لمراحل العمل والتفاصيل.
+              </p>
+              <a href="#contact" aria-label="Ask about finishing">↗</a>
+            </div>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-image">
+              <img src="assets/images/service-supervision.jpg" alt="Project supervision" loading="lazy">
+              <span class="service-number">03</span>
+            </div>
+            <div class="service-info">
+              <h3 data-ar="الإشراف الكامل" data-en="FULL SUPERVISION">الإشراف الكامل</h3>
+              <p data-ar="إدارة ومتابعة مراحل المشروع لضمان الالتزام بالمواصفات والجودة المتفق عليها." data-en="Project management and supervision to ensure compliance with agreed specifications and quality.">
+                إدارة ومتابعة مراحل المشروع لضمان الالتزام بالمواصفات والجودة المتفق عليها.
+              </p>
+              <a href="#contact" aria-label="Ask about supervision">↗</a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <section class="marquee-section">
+      <div class="marquee-track">
+        <span>DESIGN WITH PURPOSE</span><i>✦</i>
+        <span>BUILD WITH PRECISION</span><i>✦</i>
+        <span>QUALITY THAT LASTS</span><i>✦</i>
+        <span>DESIGN WITH PURPOSE</span><i>✦</i>
+        <span>BUILD WITH PRECISION</span><i>✦</i>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="projects section-padding" id="projects">
+      <div class="container">
+
+        <div class="section-header">
+          <div>
+            <div class="section-kicker" data-ar="03 — مشروعاتنا" data-en="03 — SELECTED PROJECTS">03 — مشروعاتنا</div>
+            <h2 data-ar="مساحات تحمل<br>بصمتنا." data-en="SPACES THAT<br>BEAR OUR SIGNATURE.">
+              مساحات تحمل<br>بصمتنا.
+            </h2>
+          </div>
+
+          <p data-ar="اكتشف نماذج من التصميمات والمساحات التي تلهمنا، ومشروعاتنا التي نعمل على إضافتها إلى معرض أعمالنا." data-en="Explore design inspirations and spaces that reflect our vision, alongside projects we will add to our portfolio.">
+            اكتشف نماذج من التصميمات والمساحات التي تلهمنا، ومشروعاتنا التي نعمل على إضافتها إلى معرض أعمالنا.
+          </p>
+        </div>
+
+        <div class="project-filters" id="projectFilters">
+          <button class="filter-btn active" data-filter="all" data-ar="الكل" data-en="ALL">الكل</button>
+          <button class="filter-btn" data-filter="residential" data-ar="سكني" data-en="RESIDENTIAL">سكني</button>
+          <button class="filter-btn" data-filter="commercial" data-ar="تجاري" data-en="COMMERCIAL">تجاري</button>
+          <button class="filter-btn" data-filter="interior" data-ar="تصميم داخلي" data-en="INTERIOR">تصميم داخلي</button>
+        </div>
+
+        <div class="projects-grid" id="gallery">
+
+          <article class="project-card reveal" data-category="residential">
+            <div class="project-image">
+              <img src="assets/images/project-1.jpg" alt="Modern luxury living room" loading="lazy">
+              <span class="project-overlay">VIEW PROJECT ↗</span>
+            </div>
+            <div class="project-details">
+              <span>RESIDENTIAL / 01</span>
+              <h3 data-ar="مساحة معاصرة" data-en="CONTEMPORARY LIVING">مساحة معاصرة</h3>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-category="interior">
+            <div class="project-image">
+              <img src="assets/images/project-2.jpg" alt="Luxury bedroom interior" loading="lazy">
+              <span class="project-overlay">VIEW PROJECT ↗</span>
+            </div>
+            <div class="project-details">
+              <span>INTERIOR / 02</span>
+              <h3 data-ar="أناقة التفاصيل" data-en="ELEGANT DETAILS">أناقة التفاصيل</h3>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-category="commercial">
+            <div class="project-image">
+              <img src="assets/images/project-3.jpg" alt="Modern commercial interior" loading="lazy">
+              <span class="project-overlay">VIEW PROJECT ↗</span>
+            </div>
+            <div class="project-details">
+              <span>COMMERCIAL / 03</span>
+              <h3 data-ar="هوية المكان" data-en="SPACE IDENTITY">هوية المكان</h3>
+            </div>
+          </article>
+
+        </div>
+
+        <div class="projects-note" data-ar="الصور الحالية لأغراض العرض والتصور، وسيتم استبدالها بصور المشروعات الفعلية." data-en="Current images are for presentation purposes and will be replaced with actual completed projects.">
+          الصور الحالية لأغراض العرض والتصور، وسيتم استبدالها بصور المشروعات الفعلية.
+        </div>
+
+      </div>
+    </section>
+
+    <!-- BEFORE / AFTER -->
+    <section class="transformation section-padding">
+      <div class="container">
+
+        <div class="section-kicker" data-ar="04 — التحول" data-en="04 — THE TRANSFORMATION">04 — التحول</div>
+
+        <div class="transformation-grid">
+          <div class="transformation-copy">
+            <h2 data-ar="كل مساحة لديها<br>إمكانيات أكبر." data-en="EVERY SPACE<br>HAS MORE POTENTIAL.">
+              كل مساحة لديها<br>إمكانيات أكبر.
+            </h2>
+            <p data-ar="من خلال التخطيط الصحيح والرؤية التصميمية، نحول المساحات العادية إلى أماكن تعبر عن أصحابها." data-en="With the right planning and design vision, ordinary spaces can become places that reflect their owners.">
+              من خلال التخطيط الصحيح والرؤية التصميمية، نحول المساحات العادية إلى أماكن تعبر عن أصحابها.
+            </p>
+            <a href="#contact" class="btn btn-primary" data-ar="ناقش مشروعك معنا" data-en="DISCUSS YOUR PROJECT">ناقش مشروعك معنا</a>
+          </div>
+
+          <div class="transformation-visual">
+            <div class="transform-before">
+              <img src="assets/images/before.jpg" alt="Before transformation" loading="lazy">
+              <span data-ar="قبل" data-en="BEFORE">قبل</span>
+            </div>
+            <div class="transform-after">
+              <img src="assets/images/after.jpg" alt="After transformation" loading="lazy">
+              <span data-ar="بعد" data-en="AFTER">بعد</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="process section-padding" id="process">
+      <div class="container">
+
+        <div class="section-header">
+          <div>
+            <div class="section-kicker" data-ar="05 — مراحل العمل" data-en="05 — HOW WE WORK">05 — مراحل العمل</div>
+            <h2 data-ar="رحلة واضحة.<br>ونتيجة تستحق." data-en="A CLEAR JOURNEY.<br>A RESULT WORTH IT.">
+              رحلة واضحة.<br>ونتيجة تستحق.
+            </h2>
+          </div>
+          <p data-ar="نعمل وفق خطوات منظمة تضمن وضوح الرؤية والتنسيق في كل مرحلة." data-en="We follow an organized process to ensure clarity and coordination at every stage.">
+            نعمل وفق خطوات منظمة تضمن وضوح الرؤية والتنسيق في كل مرحلة.
+          </p>
+        </div>
+
+        <div class="process-grid">
+
+          <article class="process-item reveal">
+            <span class="process-number">01</span>
+            <h3 data-ar="الاستماع والتخطيط" data-en="DISCOVERY & PLANNING">الاستماع والتخطيط</h3>
+            <p data-ar="نفهم احتياجاتك وميزانيتك وطبيعة المساحة." data-en="We understand your needs, budget and space requirements.">
+              نفهم احتياجاتك وميزانيتك وطبيعة المساحة.
+            </p>
+          </article>
+
+          <article class="process-item reveal">
+            <span class="process-number">02</span>
+            <h3 data-ar="التصميم والتصور" data-en="DESIGN & CONCEPT">التصميم والتصور</h3>
+            <p data-ar="نضع الرؤية التصميمية والحلول المناسبة للمشروع." data-en="We develop the design vision and suitable project solutions.">
+              نضع الرؤية التصميمية والحلول المناسبة للمشروع.
+            </p>
+          </article>
+
+          <article class="process-item reveal">
+            <span class="process-number">03</span>
+            <h3 data-ar="التنفيذ والمتابعة" data-en="EXECUTION & FOLLOW-UP">التنفيذ والمتابعة</h3>
+            <p data-ar="ننفذ الأعمال ونتابع الجودة والتفاصيل." data-en="We execute the work and monitor quality and details.">
+              ننفذ الأعمال ونتابع الجودة والتفاصيل.
+            </p>
+          </article>
+
+          <article class="process-item reveal">
+            <span class="process-number">04</span>
+            <h3 data-ar="المراجعة والتسليم" data-en="REVIEW & HANDOVER">المراجعة والتسليم</h3>
+            <p data-ar="نراجع الأعمال ونجهز المشروع للتسليم." data-en="We review the work and prepare the project for handover.">
+              نراجع الأعمال ونجهز المشروع للتسليم.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- BRAND STATEMENT -->
+    <section class="statement">
+      <div class="statement-background">
+        <img src="assets/images/statement.jpg" alt="" loading="lazy">
+      </div>
+      <div class="statement-overlay"></div>
+
+      <div class="container statement-content">
+        <span>IS BUILT</span>
+        <h2 data-ar="من التصميم إلى التنفيذ<br>جودة تبنى لتدوم." data-en="FROM DESIGN TO EXECUTION<br>QUALITY BUILT TO LAST.">
+          من التصميم إلى التنفيذ<br>جودة تبنى لتدوم.
+        </h2>
+      </div>
+    </section>
+
+    <!-- WHY US -->
+    <section class="why-us section-padding">
+      <div class="container">
+
+        <div class="section-kicker" data-ar="06 — لماذا IS BUILT؟" data-en="06 — WHY IS BUILT?">06 — لماذا IS BUILT؟</div>
+
+        <div class="why-grid">
+          <div class="why-heading">
+            <h2 data-ar="الجودة ليست اختيارًا.<br>بل أساس كل خطوة." data-en="QUALITY IS NOT AN OPTION.<br>IT IS THE FOUNDATION.">
+              الجودة ليست اختيارًا.<br>بل أساس كل خطوة.
+            </h2>
+          </div>
+
+          <div class="why-features">
+
+            <div class="why-feature reveal">
+              <span>01</span>
+              <div>
+                <h3 data-ar="اهتمام بالتفاصيل" data-en="ATTENTION TO DETAIL">اهتمام بالتفاصيل</h3>
+                <p data-ar="كل تفصيلة لها دور في النتيجة النهائية." data-en="Every detail contributes to the final result.">
+                  كل تفصيلة لها دور في النتيجة النهائية.
+                </p>
+              </div>
+            </div>
+
+            <div class="why-feature reveal">
+              <span>02</span>
+              <div>
+                <h3 data-ar="وضوح في التعامل" data-en="TRANSPARENT COMMUNICATION">وضوح في التعامل</h3>
+                <p data-ar="تواصل مستمر ووضوح في نطاق الأعمال والتوقعات." data-en="Continuous communication and clarity in project scope and expectations.">
+                  تواصل مستمر ووضوح في نطاق الأعمال والتوقعات.
+                </p>
+              </div>
+            </div>
+
+            <div class="why-feature reveal">
+              <span>03</span>
+              <div>
+                <h3 data-ar="حلول متكاملة" data-en="INTEGRATED SOLUTIONS">حلول متكاملة</h3>
+                <p data-ar="التصميم والتنفيذ والإشراف ضمن رؤية واحدة." data-en="Design, execution and supervision under one vision.">
+                  التصميم والتنفيذ والإشراف ضمن رؤية واحدة.
+                </p>
+              </div>
+            </div>
+
+            <div class="why-feature reveal">
+              <span>04</span>
+              <div>
+                <h3 data-ar="التزام بالجودة" data-en="COMMITMENT TO QUALITY">التزام بالجودة</h3>
+                <p data-ar="الحرص على جودة الخامات والأعمال والتفاصيل." data-en="Care for material, workmanship and finishing quality.">
+                  الحرص على جودة الخامات والأعمال والتفاصيل.
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONTACT CTA -->
+    <section class="contact-cta section-padding" id="contact">
+      <div class="container">
+
+        <div class="contact-box">
+          <div class="section-kicker" data-ar="07 — لنبدأ معًا" data-en="07 — LET'S START">07 — لنبدأ معًا</div>
+
+          <h2 data-ar="لديك مساحة تحلم بها؟<br>دعنا نبنيها معًا." data-en="HAVE A SPACE IN MIND?<br>LET'S BUILD IT TOGETHER.">
+            لديك مساحة تحلم بها؟<br>دعنا نبنيها معًا.
+          </h2>
+
+          <p data-ar="أخبرنا عن مشروعك، وسنتواصل معك لمناقشة احتياجاتك والخطوة التالية." data-en="Tell us about your project, and we'll get in touch to discuss your needs and the next step.">
+            أخبرنا عن مشروعك، وسنتواصل معك لمناقشة احتياجاتك والخطوة التالية.
+          </p>
+
+          <a href="https://wa.me/201271179643" target="_blank" rel="noopener" class="btn btn-primary" data-ar="تواصل معنا الآن ↗" data-en="CONTACT US NOW ↗">
+            تواصل معنا الآن ↗
+          </a>
+        </div>
+
+        <!-- VISIT REQUEST FORM -->
+        <div class="visit-form-wrapper">
+          <div class="visit-form-heading">
+            <h3 data-ar="اطلب معاينة أو استشارة" data-en="REQUEST A VISIT OR CONSULTATION">اطلب معاينة أو استشارة</h3>
+            <p data-ar="أرسل تفاصيلك وسنساعدك في تحديد الخطوة المناسبة." data-en="Share your details and we'll help you plan the next step.">
+              أرسل تفاصيلك وسنساعدك في تحديد الخطوة المناسبة.
+            </p>
+          </div>
+
+          <form id="visitForm">
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name" data-ar="الاسم" data-en="YOUR NAME">الاسم</label>
+                <input id="name" name="name" type="text" placeholder="الاسم بالكامل" data-placeholder-ar="الاسم بالكامل" data-placeholder-en="Full name" required>
+              </div>
+
+              <div class="form-group">
+                <label for="phone" data-ar="رقم الهاتف" data-en="PHONE NUMBER">رقم الهاتف</label>
+                <input id="phone" name="phone" type="tel" placeholder="01xxxxxxxxx" required>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="gov" data-ar="المحافظة" data-en="GOVERNORATE">المحافظة</label>
+                <select id="gov" name="governorate" required>
+                  <option value="" data-ar="اختر المحافظة" data-en="Select governorate">اختر المحافظة</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="type" data-ar="نوع المشروع" data-en="PROJECT TYPE">نوع المشروع</label>
+                <select id="type" name="projectType" required>
+                  <option value="" data-ar="اختر نوع المشروع" data-en="Select project type">اختر نوع المشروع</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="notes" data-ar="تفاصيل إضافية" data-en="PROJECT DETAILS">تفاصيل إضافية</label>
+              <textarea id="notes" name="notes" rows="4" placeholder="اكتب تفاصيل مشروعك..." data-placeholder-ar="اكتب تفاصيل مشروعك..." data-placeholder-en="Tell us about your project..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary form-submit" data-ar="إرسال الطلب عبر واتساب ↗" data-en="SEND REQUEST VIA WHATSAPP ↗">
+              إرسال الطلب عبر واتساب ↗
+            </button>
+
+            <p id="result" class="form-result" aria-live="polite"></p>
+
+          </form>
+        </div>
+
+        <div class="contact-links">
+          <a href="https://wa.me/201271179643" target="_blank" rel="noopener" id="waDirect">
+            <span>WHATSAPP</span>
+            <strong>+20 127 117 9643</strong>
+          </a>
+
+          <a href="mailto:isbuiltofficial@gmail.com" id="emailCard">
+            <span>EMAIL</span>
+            <strong>isbuiltofficial@gmail.com</strong>
+          </a>
+
+          <a href="https://facebook.com/IsBuiltofficial" target="_blank" rel="noopener">
+            <span>FACEBOOK</span>
+            <strong>IS BUILT</strong>
+          </a>
+
+          <a href="https://instagram.com/Isbuild_finishing" target="_blank" rel="noopener">
+            <span>INSTAGRAM</span>
+            <strong>@Isbuild_finishing</strong>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+
+      <div class="footer-main">
+        <a href="#home" class="brand footer-brand">
+          <span class="brand-mark">IB</span>
+          <span class="brand-copy">
+            <strong>IS BUILT</strong>
+            <small>INTERIOR DESIGN & FINISHING</small>
+          </span>
+        </a>
+
+        <p data-ar="من التصميم إلى التنفيذ ... جودة تبنى لتدوم." data-en="From design to execution ... Quality built to last.">
+          من التصميم إلى التنفيذ ... جودة تبنى لتدوم.
+        </p>
+
+        <a href="#home" class="back-top" aria-label="Back to top">↑</a>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> IS BUILT. ALL RIGHTS RESERVED.</span>
+        <span data-ar="صُمم بشغف للتفاصيل." data-en="CRAFTED WITH PASSION FOR DETAILS.">صُمم بشغف للتفاصيل.</span>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP -->
+  <a href="https://wa.me/201271179643" class="floating-whatsapp" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <span>WA</span>
+  </a>
+
+  <!-- SCRIPTS -->
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+
 </body>
 </html>
