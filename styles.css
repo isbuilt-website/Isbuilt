@@ -392,6 +392,14 @@ body[dir="ltr"] .drawer {
   transform: translateX(0);
 }
 
+html[dir="rtl"] .drawer {
+  transform: translateX(-110%);
+}
+
+html[dir="rtl"] .drawer.active {
+  transform: translateX(0);
+}
+
 .drawer-close {
   position: absolute;
   top: 18px;

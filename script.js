@@ -40,7 +40,7 @@
   function hideLoader() {
     if (!loader) return;
 
-    loader.classList.add("is-hidden");
+    loader.classList.add("hidden");
 
     setTimeout(() => {
       loader.style.display = "none";
@@ -61,7 +61,7 @@
     if (!header) return;
 
     header.classList.toggle(
-      "is-scrolled",
+      "scrolled",
       window.scrollY > 40
     );
   }
@@ -84,29 +84,29 @@
   function openMenu() {
     if (!drawer) return;
 
-    drawer.classList.add("is-open");
-    overlay?.classList.add("is-visible");
+    drawer.classList.add("active");
+    overlay?.classList.add("active");
 
-    burger?.classList.add("is-active");
+    burger?.classList.add("active");
 
     drawer.setAttribute("aria-hidden", "false");
     burger?.setAttribute("aria-expanded", "true");
 
-    document.body.classList.add("menu-open");
+    document.body.classList.add("no-scroll");
   }
 
   function closeMenu() {
     if (!drawer) return;
 
-    drawer.classList.remove("is-open");
-    overlay?.classList.remove("is-visible");
+    drawer.classList.remove("active");
+    overlay?.classList.remove("active");
 
-    burger?.classList.remove("is-active");
+    burger?.classList.remove("active");
 
     drawer.setAttribute("aria-hidden", "true");
     burger?.setAttribute("aria-expanded", "false");
 
-    document.body.classList.remove("menu-open");
+    document.body.classList.remove("no-scroll");
   }
 
   burger?.addEventListener("click", openMenu);
@@ -155,7 +155,7 @@
       entries => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
+            entry.target.classList.add("visible");
             revealObserver.unobserve(entry.target);
           }
         });
@@ -171,7 +171,7 @@
     });
   } else {
     revealElements.forEach(element => {
-      element.classList.add("is-visible");
+      element.classList.add("visible");
     });
   }
 
@@ -192,8 +192,13 @@
       lang === "ar" ? "rtl" : "ltr";
 
     $$("[data-ar][data-en]").forEach(element => {
-      element.textContent =
-        element.dataset[lang];
+      const value = element.dataset[lang];
+
+      if (value && value.indexOf("<br>") !== -1) {
+        element.innerHTML = value;
+      } else {
+        element.textContent = value;
+      }
     });
 
     $$("[data-ar-placeholder][data-en-placeholder]")
@@ -250,7 +255,7 @@
      10. PROJECT FILTERS
   --------------------------------------------------------- */
 
-  const filterButtons = $$(".project-filter");
+  const filterButtons = $$(".filter-btn");
   const projectCards = $$(".project-card");
 
   filterButtons.forEach(button => {
